@@ -1,0 +1,131 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Created Function mk_side.
+├── ✓ Created Function mk_side_rtx.
+└── ✓ Created Function mk_ncu.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+weights loaded in 264 s | 50.9 GB on the GPU
+copy bandwidth 2932 GB/s | whole-model floor 2.47 ms (bf16) | 1.26 ms (W8)
+[W1209 16:51:33.791369060 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 704643072 bytes (free: 127074304, total: 85031190528).
+W8: quantized in place | 27.0 GB on the GPU
+==============================================================================
+aqr {'XPF': 0, 'XPFB': 0, 'EVF': 1, 'RR': 0, 'WPROF': 0, 'MOEF': 0, 'MLAS': 1, 'W8': 1, 'ROT': 1, 'LD2': 0, 'MINB': 2, 'CBAR': 1, 'FUZZY': 1, 'VEC': 1, 'PRE': 0, 'TAIL': 1, 'MLAF': 1} | built in 63 s | grid 264 (2/SM possible) | 64 regs | 280 B spill
+  machine code: _Z9bar_benchPji 1.8 KB | _Z6eka_mk2KP 450.1 KB
+  stages Mamba (us, mean per layer): in_proj 22.8 | scan 5.9 | out_proj 17.3
+  stages MoE   (us, mean per layer): shGU+router+L1 23.2 | shD+expGU 35.7 | expD 14.0 | L2 9.2
+  stages MLA   (us, mean per layer): qkv_down 8.7 | q_fused 8.7 | attn 14.4 | merge+v_up 12.2 | o_proj 12.0
+  stages lm    (us, mean per layer): lm_head 324.6 | argmax 3.3
+  GEMV imbalance causes (us per layer; critical path = slowest block, first GEMV start to arrival)
+    stage                      n      MB      now  eq-split    dynamic bytes max/mean   rate cv
+    step totals: now 0 us | equal static split 0 us (saves 0) | dynamic balancing 0 us (saves 0)
+  per-block breakdown (globaltimer step 250 ns; us, mean per layer of that type)
+    stage                      n      wall      work  prologue      gemv  gemv_max  epilogue imbalance   barrier    spreadentry_skew
+    embed/embed                1      2.00      0.78      0.00      0.00      0.00      0.78      0.25      1.25      0.00      0.50
+    M/in_proj                 23     22.85     19.27      2.58     16.33     18.49      0.36      2.13      1.22      0.11      0.50
+    M/scan                    23      5.93      3.44      0.00      0.00      0.00      3.44      1.05      1.21      0.17      0.47
+    M/out_proj                23     17.33     12.53      6.97      5.31      8.66      0.24      3.29      1.27      0.23      0.46
+    E/shGU+router+L1          23     23.21     17.43      2.96     14.30     18.72      0.18      4.40      1.21      0.14      0.48
+    E/shD+expGU               23     35.74     27.65      6.02     20.53     27.50      1.09      6.74      1.09      0.25      0.45
+    E/expD                    23     14.10     11.30      3.11      7.41      9.08      0.78      1.48      1.15      0.25      0.50
+    E/L2                      23      8.99      5.96      2.74      2.61      4.68      0.62      1.57      1.28      0.09      0.52
+    */qkv_down                 6      8.67      6.41      3.47      2.77      4.04      0.16      0.75      1.42     -0.04      0.50
+    */q_fused                  6      8.83      5.99      1.67      4.12      4.83      0.20      1.21      1.25      0.04      0.46
+    */attn                     6     14.33      6.50      0.00      0.00      0.00      6.50      6.17      1.29      0.04      0.50
+    */merge+v_up               6     12.21      9.83      8.10      1.41      2.17      0.32      0.79      1.29      0.17      0.38
+    */o_proj                   6     11.96      6.83      0.78      5.80      9.54      0.25      3.67      1.17      0.17      0.58
+    lm/lm_head                 1    324.00    313.33      0.00      0.00      0.00    313.33      9.50      1.25     -0.50      0.50
+    lm/argmax                  1      4.00      0.46      0.00      0.00      0.00      0.46      2.00      1.25      0.00      0.50
+    TOTAL per step (us)      194    3613.2    2772.5     644.7    1613.8    2127.5     514.0     562.5     236.0      30.2      93.5
+  empty barrier: 1.81 us each (launch err 0) -> x194 barriers = 0.35 ms/step
+aqr | 3.594 ms/step (278 tok/s) | teacher-forced agreement 99.80% | per layer: Mamba 45.9 us (floor 14.0), MoE 82.2 (28.7), MLA 56.1 (6.7), lm_head 328 (236)
+==============================================================================
+aqrl {'XPF': 0, 'XPFB': 0, 'EVF': 1, 'RR': 0, 'WPROF': 0, 'MOEF': 0, 'MLAS': 1, 'W8': 1, 'ROT': 1, 'LD2': 1, 'MINB': 2, 'CBAR': 1, 'FUZZY': 1, 'VEC': 1, 'PRE': 0, 'TAIL': 1, 'MLAF': 1} | built in 41 s | grid 264 (2/SM possible) | 64 regs | 392 B spill
+  machine code: _Z9bar_benchPji 1.8 KB | _Z6eka_mk2KP 623.8 KB
+  stages Mamba (us, mean per layer): in_proj 29.8 | scan 6.1 | out_proj 20.8
+  stages MoE   (us, mean per layer): shGU+router+L1 32.0 | shD+expGU 38.7 | expD 19.6 | L2 12.0
+  stages MLA   (us, mean per layer): qkv_down 13.2 | q_fused 12.0 | attn 15.4 | merge+v_up 12.7 | o_proj 14.9
+  stages lm    (us, mean per layer): lm_head 279.7 | argmax 2.9
+  GEMV imbalance causes (us per layer; critical path = slowest block, first GEMV start to arrival)
+    stage                      n      MB      now  eq-split    dynamic bytes max/mean   rate cv
+    step totals: now 0 us | equal static split 0 us (saves 0) | dynamic balancing 0 us (saves 0)
+  per-block breakdown (globaltimer step 250 ns; us, mean per layer of that type)
+    stage                      n      wall      work  prologue      gemv  gemv_max  epilogue imbalance   barrier    spreadentry_skew
+    embed/embed                1      2.50      0.99      0.00      0.00      0.00      0.99      0.50      1.25     -0.25      0.25
+    M/in_proj                 23     30.04     27.23      3.97     22.89     24.36      0.36      1.10      1.36      0.24      0.45
+    M/scan                    23      5.92      3.65      0.00      0.00      0.00      3.65      0.95      1.17      0.12      0.46
+    M/out_proj                23     20.96     14.91      7.33      7.24     11.74      0.34      4.50      1.25      0.23      0.50
+    E/shGU+router+L1          23     32.10     26.34      3.62     22.55     26.87      0.17      4.17      1.34      0.25      0.47
+    E/shD+expGU               23     38.55     31.15      6.25     24.41     30.71      0.49      5.91      1.36      0.17      0.47
+    E/expD                    23     19.53     16.90      4.16     12.42     13.96      0.32      0.98      1.37      0.13      0.50
+    E/L2                      23     11.92      7.98      2.89      4.76      7.30      0.34      2.39      1.35      0.09      0.54
+    */qkv_down                 6     13.08     10.01      4.27      5.57      7.50      0.16      1.46      1.62      0.12      0.50
+    */q_fused                  6     11.92      9.26      1.90      7.16      8.08      0.21      0.88      1.50      0.12      0.50
+    */attn                     6     15.54      6.95      0.00      0.00      0.00      6.95      7.21      1.33      0.17      0.54
+    */merge+v_up               6     12.42     10.31      8.42      1.49      2.08      0.39      0.88      1.21     -0.04      0.38
+    */o_proj                   6     15.21      8.79      0.91      7.54     12.46      0.34      4.67      1.08      0.33      0.50
+    lm/lm_head                 1    279.75    270.76      0.00      0.00      0.00    270.76      7.75      1.00      0.00      0.50
+    lm/argmax                  1      3.75      0.58      0.00      0.00      0.00      0.58      1.75      1.00      0.75      0.50
+    TOTAL per step (us)      194    4352.8    3492.0     742.1    2298.8    2824.2     451.0     560.5     255.2      33.0      93.5
+  empty barrier: 1.82 us each (launch err 0) -> x194 barriers = 0.35 ms/step
+aqrl | 4.335 ms/step (231 tok/s) | teacher-forced agreement 99.80% | per layer: Mamba 56.7 us (floor 14.0), MoE 102.2 (28.7), MLA 68.4 (6.7), lm_head 283 (236)
+==============================================================================
+aqrl1 {'XPF': 0, 'XPFB': 0, 'EVF': 1, 'RR': 0, 'WPROF': 0, 'MOEF': 0, 'MLAS': 1, 'W8': 1, 'ROT': 1, 'LD2': 1, 'MINB': 1, 'CBAR': 1, 'FUZZY': 1, 'VEC': 1, 'PRE': 0, 'TAIL': 1, 'MLAF': 1} | built in 47 s | grid 132 (1/SM possible) | 128 regs | 120 B spill
+  machine code: _Z9bar_benchPji 1.8 KB | _Z6eka_mk2KP 594.8 KB
+  stages Mamba (us, mean per layer): in_proj 20.1 | scan 6.0 | out_proj 14.6
+  stages MoE   (us, mean per layer): shGU+router+L1 22.2 | shD+expGU 31.7 | expD 11.3 | L2 9.5
+  stages MLA   (us, mean per layer): qkv_down 7.4 | q_fused 8.7 | attn 12.2 | merge+v_up 8.2 | o_proj 10.8
+  stages lm    (us, mean per layer): lm_head 289.1 | argmax 2.4
+  GEMV imbalance causes (us per layer; critical path = slowest block, first GEMV start to arrival)
+    stage                      n      MB      now  eq-split    dynamic bytes max/mean   rate cv
+    step totals: now 0 us | equal static split 0 us (saves 0) | dynamic balancing 0 us (saves 0)
+  per-block breakdown (globaltimer step 250 ns; us, mean per layer of that type)
+    stage                      n      wall      work  prologue      gemv  gemv_max  epilogue imbalance   barrier    spreadentry_skew
+    embed/embed                1      2.00      0.78      0.00      0.00      0.00      0.78      0.50      1.00     -0.25      0.00
+    M/in_proj                 23     20.14     17.35      1.75     15.25     16.79      0.35      1.43      1.12      0.02      0.26
+    M/scan                    23      6.32      4.06      0.00      0.00      0.00      4.06      0.76      1.15      0.32      0.28
+    M/out_proj                23     14.47     11.62      5.48      5.98      7.74      0.16      1.76      1.17      0.15      0.33
+    E/shGU+router+L1          23     22.01     16.65      1.74     14.77     18.95      0.15      4.05      1.20      0.08      0.33
+    E/shD+expGU               23     31.73     26.55      4.65     21.48     25.62      0.41      3.74      1.24      0.10      0.29
+    E/expD                    23     11.46      9.19      1.41      7.48      8.43      0.30      0.93      1.12      0.24      0.27
+    E/L2                      23      9.22      6.45      2.34      3.75      5.70      0.36      1.64      1.16     -0.01      0.26
+    */qkv_down                 6      7.75      5.11      1.58      3.45      4.50      0.08      0.75      1.33      0.21      0.33
+    */q_fused                  6      8.71      6.73      1.25      5.36      5.83      0.11      0.54      1.25      0.21      0.33
+    */attn                     6     12.38      5.56      0.00      0.00      0.00      5.56      5.04      1.38      0.38      0.25
+    */merge+v_up               6      8.21      6.40      4.53      1.63      2.00      0.24      0.67      1.21      0.21      0.25
+    */o_proj                   6     10.71      7.45      0.48      6.77      8.83      0.19      2.25      1.00      0.29      0.08
+    lm/lm_head                 1    289.25    279.13      0.00      0.00      0.00    279.13      9.00      1.00     -0.25      0.00
+    lm/argmax                  1      2.50      0.53      0.00      0.00      0.00      0.53      0.00      1.25      0.00      0.25
+    TOTAL per step (us)      194    3233.0    2580.9     446.5    1683.8    2041.2     450.6     394.5     228.0      27.8      54.2
+  empty barrier: 1.43 us each (launch err 0) -> x194 barriers = 0.28 ms/step
+aqrl1 | 3.230 ms/step (310 tok/s) | teacher-forced agreement 99.61% | per layer: Mamba 40.8 us (floor 14.0), MoE 74.6 (28.7), MLA 47.5 (6.7), lm_head 291 (236)
+==============================================================================
+var     ms/step    tok/s  Mamba us    MoE us    MLA us     lm us      agree x vLLM(5.36)
+aqr       3.594      278      45.9      82.2      56.1       328     99.80%        1.49x
+aqrl      4.335      231      56.7     102.2      68.4       283     99.80%        1.24x
+aqrl1     3.230      310      40.8      74.6      47.5       291     99.61%        1.66x
+floors: Mamba 27.1 | MoE 56.4 | MLA 12.8 | lm_head 469 us | first vLLM bench: 4.54 ms/step
+W8 floors: Mamba 14.0 | MoE 28.7 | MLA 6.7 | lm_head 236 us
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-09T22:25:44+0530 Timed out waiting for final app logs.
+✓ App completed. View run at 
+<modal-run-url>

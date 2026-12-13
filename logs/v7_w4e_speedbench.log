@@ -1,0 +1,177 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Created Function mk_side.
+├── ✓ Created Function mk_side_rtx.
+└── ✓ Created Function mk_ncu.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+weights loaded in 23 s | 50.9 GB on the GPU
+copy bandwidth 2941 GB/s | whole-model floor 2.46 ms (bf16) | 1.25 ms (W8)
+W8: quantized in place | 27.1 GB on the GPU
+==============================================================================
+aqn {'XPF': 0, 'XPFB': 0, 'EVF': 1, 'RR': 0, 'WPROF': 0, 'MOEF': 0, 'MLAS': 1, 'W8': 1, 'ROT': 1, 'LD2': 1, 'CPQ': 0, 'MR': 0, 'NFX': 1, 'BPF': 0, 'PFD': 0, 'PRD': 0, 'LPF': 0, 'W4E': 0, 'MINB': 1, 'CBAR': 1, 'FUZZY': 1, 'VEC': 1, 'PRE': 0, 'TAIL': 1, 'MLAF': 1} | built in 30 s | grid 132 (1/SM possible) | 128 regs | 128 B spill
+  machine code: _Z9bar_benchPji 1.8 KB | _Z6eka_mk2KP 589.9 KB
+  agreement with vLLM bf16 over 16 refs x 1024 tokens: 96.54% | low_entropy 97.31% high_entropy 95.76%
+  prompt  0 (low_entropy, 1024 tokens): 3.230 ms/step
+  prompt  1 (high_entropy, 1024 tokens): 3.230 ms/step
+  prompt  2 (low_entropy, 1024 tokens): 3.230 ms/step
+  prompt  3 (high_entropy, 1024 tokens): 3.230 ms/step
+  prompt  4 (low_entropy, 1024 tokens): 3.230 ms/step
+  prompt  5 (high_entropy, 1024 tokens): 3.231 ms/step
+  prompt  6 (low_entropy, 1024 tokens): 3.229 ms/step
+  prompt  7 (high_entropy, 1024 tokens): 3.231 ms/step
+  prompt  8 (low_entropy, 1024 tokens): 3.229 ms/step
+  prompt  9 (high_entropy, 1024 tokens): 3.231 ms/step
+  prompt 10 (low_entropy, 1024 tokens): 3.230 ms/step
+  prompt 11 (high_entropy, 1024 tokens): 3.230 ms/step
+  prompt 12 (low_entropy, 1024 tokens): 3.230 ms/step
+  prompt 13 (high_entropy, 1024 tokens): 3.231 ms/step
+  prompt 14 (low_entropy, 1024 tokens): 3.230 ms/step
+  prompt 15 (high_entropy, 1024 tokens): 3.231 ms/step
+  SPEED-Bench decode: 3.230 ms/step mean over 16 prompts | low_entropy 3.230 high_entropy 3.231
+  stages Mamba (us, mean per layer): in_proj 20.4 | scan 7.8 | out_proj 12.6
+  stages MoE   (us, mean per layer): shGU+router+L1 22.1 | shD+expGU 31.0 | expD 11.5 | L2 9.8
+  stages MLA   (us, mean per layer): qkv_down 7.3 | q_fused 8.8 | attn 12.3 | merge+v_up 9.0 | o_proj 11.2
+  stages lm    (us, mean per layer): lm_head 288.7 | argmax 2.4
+  GEMV imbalance causes (us per layer; critical path = slowest block, first GEMV start to arrival)
+    stage                      n      MB      now  eq-split    dynamic bytes max/mean   rate cv
+    step totals: now 0 us | equal static split 0 us (saves 0) | dynamic balancing 0 us (saves 0)
+  per-block breakdown (globaltimer step 250 ns; us, mean per layer of that type)
+    stage                      n      wall      work  prologue      gemv  gemv_max  epilogue imbalance   barrier    spreadentry_skew
+    embed/embed                1      1.50      0.77      0.00      0.00      0.00      0.77      0.50      1.00     -0.25      0.00
+    M/in_proj                 23     20.46     17.69      1.73     15.60     17.05      0.36      1.51      1.13      0.15      0.23
+    M/scan                    23      7.77      5.32      0.00      0.00      0.00      5.32      1.17      1.17      0.12      0.29
+    M/out_proj                23     12.57      9.58      3.33      6.03      7.89      0.23      1.64      1.18      0.04      0.27
+    E/shGU+router+L1          23     22.38     16.75      1.76     14.87     18.88      0.13      4.01      1.26      0.32      0.25
+    E/shD+expGU               23     30.86     26.44      6.47     19.54     22.93      0.43      3.15      1.24      0.20      0.28
+    E/expD                    23     11.43      9.14      1.38      7.48      8.61      0.28      1.03      1.17      0.13      0.26
+    E/L2                      23      9.78      6.77      2.36      4.09      5.91      0.31      1.61      1.25      0.15      0.29
+    */qkv_down                 6      7.17      4.83      1.43      3.29      4.21      0.11      0.83      1.29      0.12      0.25
+    */q_fused                  6      8.92      6.80      1.44      5.20      5.71      0.16      0.67      1.25      0.29      0.29
+    */attn                     6     12.17      5.60      0.00      0.00      0.00      5.60      5.21      1.25      0.21      0.25
+    */merge+v_up               6      8.83      7.03      5.22      1.59      1.88      0.22      0.79      1.17      0.00      0.29
+    */o_proj                   6     11.38      7.78      0.48      7.12      9.29      0.18      2.08      1.21      0.21      0.25
+    lm/lm_head                 1    289.00    281.13      0.00      0.00      0.00    281.13      6.25      1.00      0.75      0.25
+    lm/argmax                  1      1.50      0.27      0.00      0.00      0.00      0.27      0.50      1.25     -0.25      0.25
+    TOTAL per step (us)      194    3233.5    2583.3     443.0    1658.2    1996.0     482.1     389.8     233.8      30.8      51.8
+  empty barrier: 1.47 us each (launch err 0) -> x194 barriers = 0.28 ms/step
+aqn | 3.230 ms/step (310 tok/s) | teacher-forced agreement 96.54% | per layer: Mamba 40.8 us (floor 13.9), MoE 74.4 (28.6), MLA 48.5 (6.7), lm_head 291 (235)
+experts now int4 g64 | 16.8 GB on the GPU
+==============================================================================
+aqn4 {'XPF': 0, 'XPFB': 0, 'EVF': 1, 'RR': 0, 'WPROF': 0, 'MOEF': 0, 'MLAS': 1, 'W8': 1, 'ROT': 1, 'LD2': 1, 'CPQ': 0, 'MR': 0, 'NFX': 1, 'BPF': 0, 'PFD': 0, 'PRD': 0, 'LPF': 0, 'W4E': 1, 'MINB': 1, 'CBAR': 1, 'FUZZY': 1, 'VEC': 1, 'PRE': 0, 'TAIL': 1, 'MLAF': 1} | built in 31 s | grid 132 (1/SM possible) | 128 regs | 200 B spill
+  machine code: _Z9bar_benchPji 1.8 KB | _Z6eka_mk2KP 555.0 KB
+[gpu-health] [WARN] GPU-f9920046-37eb-6a6f-eaed-a09e97e0ddf0: XID: NVRM: Xid (PCI:0000:23:00): 43, pid=3735612, name=gvisor_sentry, channel 0x00000002
+
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/eka_mk_v7.py", line 2142, in mk_side
+    return _mk_body(variants, speed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/eka_mk_v7.py", line 2601, in _mk_body
+    torch.cuda.synchronize()
+  File "/usr/local/lib/python3.11/site-packages/torch/cuda/__init__.py", line 1219, in synchronize
+    return torch._C._cuda_synchronize()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+[W1209 19:13:57.172061679 CUDAEvent.h:57] Warning: CUDA warning: unspecified launch failure (function ~CUDAEvent)
+[W1209 19:13:57.172101828 CUDAEvent.h:57] Warning: CUDA warning: unspecified launch failure (function ~CUDAEvent)
+Stopping app - uncaught exception raised locally: AcceleratorError("CUDA error: unspecified launch failure\nSearch for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\n").
+Runner terminated.
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ <local-path> in main                   │
+│                                                                             │
+│   2740 │   │   # eka_sb_refs16.json (eka_sb_refs.py): the same 16 prompts w │
+│ > 2741 │   │   fn.remote(vs, speed=dict(refs="/vol/out/eka_sb_refs16.json", │
+│   2742 │   else:                                                            │
+│                                                                             │
+│ <local-path> │
+│ dal\_object.py:49 in wrapped                                                │
+│                                                                             │
+│    48 │   │   await self.hydrate()                                          │
+│ >  49 │   │   return await method(self, *args, **kwargs)                    │
+│    50                                                                       │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:2115 in remote                                            │
+│                                                                             │
+│   2114 │   │                                                                │
+│ > 2115 │   │   return await self._call_function(args, kwargs)               │
+│   2116                                                                      │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:2050 in _call_function                                    │
+│                                                                             │
+│   2049 │   │                                                                │
+│ > 2050 │   │   return await invocation.run_function()                       │
+│   2051                                                                      │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:527 in run_function                                       │
+│                                                                             │
+│    526 │   │   │   # No more retries left.                                  │
+│ >  527 │   │   │   return await _process_result(                            │
+│    528 │   │   │   │   await_response.output.result, await_response.output. │
+│                                                                             │
+│ <local-path> │
+│ dal\_utils\function_utils.py:572 in _process_result                         │
+│                                                                             │
+│   571 │   │   │                                                             │
+│ > 572 │   │   │   raise exc_with_hints(exc)                                 │
+│   573                                                                       │
+│                                                                             │
+│     ...Remote call to Modal Function (<modal-id>)...     │
+│                                                                             │
+│ /root/eka_mk_v7.py:2142 in mk_side                                          │
+│                                                                             │
+│ > 2142 return _mk_body(variants, speed)                                     │
+│                                                                             │
+│                                                                             │
+│ /root/eka_mk_v7.py:2601 in _mk_body                                         │
+│                                                                             │
+│ > 2601 torch.cuda.synchronize()                                             │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.11/site-packages/torch/cuda/__init__.py:1219 in      │
+│ synchronize                                                                 │
+│                                                                             │
+│ > 1219 return torch._C._cuda_synchronize()                                  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+AcceleratorError: CUDA error: unspecified launch failure
+Search for `cudaErrorLaunchFailure' in 
+https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for 
+more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so 
+the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+

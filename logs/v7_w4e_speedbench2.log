@@ -1,0 +1,135 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Created Function mk_side.
+├── ✓ Created Function mk_side_rtx.
+└── ✓ Created Function mk_ncu.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+weights loaded in 24 s | 50.9 GB on the GPU
+copy bandwidth 2941 GB/s | whole-model floor 2.46 ms (bf16) | 1.25 ms (W8)
+W8: quantized in place | 27.1 GB on the GPU
+==============================================================================
+aqn {'XPF': 0, 'XPFB': 0, 'EVF': 1, 'RR': 0, 'WPROF': 0, 'MOEF': 0, 'MLAS': 1, 'W8': 1, 'ROT': 1, 'LD2': 1, 'CPQ': 0, 'MR': 0, 'NFX': 1, 'BPF': 0, 'PFD': 0, 'PRD': 0, 'LPF': 0, 'W4E': 0, 'MINB': 1, 'CBAR': 1, 'FUZZY': 1, 'VEC': 1, 'PRE': 0, 'TAIL': 1, 'MLAF': 1} | built in 29 s | grid 132 (1/SM possible) | 128 regs | 128 B spill
+  machine code: _Z9bar_benchPji 1.8 KB | _Z6eka_mk2KP 589.9 KB
+  agreement with vLLM bf16 over 16 refs x 1024 tokens: 96.46% | low_entropy 97.16% high_entropy 95.76%
+  prompt  0 (low_entropy, 1024 tokens): 3.235 ms/step
+  prompt  1 (high_entropy, 1024 tokens): 3.235 ms/step
+  prompt  2 (low_entropy, 1024 tokens): 3.235 ms/step
+  prompt  3 (high_entropy, 1024 tokens): 3.235 ms/step
+  prompt  4 (low_entropy, 1024 tokens): 3.234 ms/step
+  prompt  5 (high_entropy, 1024 tokens): 3.235 ms/step
+  prompt  6 (low_entropy, 1024 tokens): 3.235 ms/step
+  prompt  7 (high_entropy, 1024 tokens): 3.236 ms/step
+  prompt  8 (low_entropy, 1024 tokens): 3.235 ms/step
+  prompt  9 (high_entropy, 1024 tokens): 3.235 ms/step
+  prompt 10 (low_entropy, 1024 tokens): 3.234 ms/step
+  prompt 11 (high_entropy, 1024 tokens): 3.235 ms/step
+  prompt 12 (low_entropy, 1024 tokens): 3.234 ms/step
+  prompt 13 (high_entropy, 1024 tokens): 3.235 ms/step
+  prompt 14 (low_entropy, 1024 tokens): 3.235 ms/step
+  prompt 15 (high_entropy, 1024 tokens): 3.235 ms/step
+  SPEED-Bench decode: 3.235 ms/step mean over 16 prompts | low_entropy 3.235 high_entropy 3.235
+  stages Mamba (us, mean per layer): in_proj 20.4 | scan 8.0 | out_proj 12.4
+  stages MoE   (us, mean per layer): shGU+router+L1 22.2 | shD+expGU 30.9 | expD 11.5 | L2 10.2
+  stages MLA   (us, mean per layer): qkv_down 7.4 | q_fused 8.5 | attn 12.5 | merge+v_up 9.1 | o_proj 11.5
+  stages lm    (us, mean per layer): lm_head 289.6 | argmax 2.3
+  GEMV imbalance causes (us per layer; critical path = slowest block, first GEMV start to arrival)
+    stage                      n      MB      now  eq-split    dynamic bytes max/mean   rate cv
+    step totals: now 0 us | equal static split 0 us (saves 0) | dynamic balancing 0 us (saves 0)
+  per-block breakdown (globaltimer step 250 ns; us, mean per layer of that type)
+    stage                      n      wall      work  prologue      gemv  gemv_max  epilogue imbalance   barrier    spreadentry_skew
+    embed/embed                1      3.50      0.93      0.00      0.00      0.00      0.93      1.00      1.25      0.25      0.25
+    M/in_proj                 23     20.35     17.57      1.69     15.45     17.14      0.43      1.43      1.14      0.04      0.29
+    M/scan                    23      8.07      5.38      0.00      0.00      0.00      5.38      1.28      1.13      0.08      0.32
+    M/out_proj                23     12.48      9.37      3.32      5.85      7.63      0.19      1.75      1.14      0.18      0.28
+    E/shGU+router+L1          23     22.20     16.68      1.73     14.81     18.97      0.14      4.12      1.24      0.13      0.24
+    E/shD+expGU               23     30.98     26.47      6.42     19.63     22.91      0.42      3.07      1.20      0.24      0.30
+    E/expD                    23     11.58      9.11      1.40      7.39      8.53      0.32      1.01      1.17      0.33      0.32
+    E/L2                      23      9.93      6.98      2.36      4.30      6.26      0.32      1.62      1.32      0.09      0.32
+    */qkv_down                 6      7.08      4.96      1.47      3.40      4.42      0.08      0.83      1.25      0.00      0.33
+    */q_fused                  6      8.75      6.54      1.35      5.08      5.50      0.11      0.62      1.25      0.08      0.33
+    */attn                     6     12.33      5.70      0.00      0.00      0.00      5.70      5.25      1.25      0.08      0.29
+    */merge+v_up               6      9.71      7.06      5.25      1.59      1.96      0.23      1.12      1.17      0.50      0.38
+    */o_proj                   6     10.92      8.02      0.49      7.36      9.42      0.17      2.04      1.33     -0.08      0.25
+    lm/lm_head                 1    289.00    280.91      0.00      0.00      0.00    280.91      7.25      1.25      0.00      0.25
+    lm/argmax                  1      3.00      0.38      0.00      0.00      0.00      0.38      1.00      1.25      0.50      0.25
+    TOTAL per step (us)      194    3246.5    2581.6     440.6    1655.4    2001.0     485.6     397.0     233.0      29.2      57.8
+  empty barrier: 1.46 us each (launch err 0) -> x194 barriers = 0.28 ms/step
+aqn | 3.235 ms/step (309 tok/s) | teacher-forced agreement 96.46% | per layer: Mamba 40.8 us (floor 13.9), MoE 74.7 (28.6), MLA 49.1 (6.7), lm_head 292 (235)
+experts now int4 g64 | 16.8 GB on the GPU
+==============================================================================
+aqn4 {'XPF': 0, 'XPFB': 0, 'EVF': 1, 'RR': 0, 'WPROF': 0, 'MOEF': 0, 'MLAS': 1, 'W8': 1, 'ROT': 1, 'LD2': 1, 'CPQ': 0, 'MR': 0, 'NFX': 1, 'BPF': 0, 'PFD': 0, 'PRD': 0, 'LPF': 0, 'W4E': 1, 'MINB': 1, 'CBAR': 1, 'FUZZY': 1, 'VEC': 1, 'PRE': 0, 'TAIL': 1, 'MLAF': 1} | built in 29 s | grid 132 (1/SM possible) | 128 regs | 200 B spill
+  machine code: _Z9bar_benchPji 1.8 KB | _Z6eka_mk2KP 547.9 KB
+  agreement with vLLM bf16 over 16 refs x 1024 tokens: 93.96% | low_entropy 95.19% high_entropy 92.72%
+  prompt  0 (low_entropy, 1024 tokens): 3.504 ms/step
+  prompt  1 (high_entropy, 1024 tokens): 3.507 ms/step
+  prompt  2 (low_entropy, 1024 tokens): 3.508 ms/step
+  prompt  3 (high_entropy, 1024 tokens): 3.504 ms/step
+  prompt  4 (low_entropy, 1024 tokens): 3.505 ms/step
+  prompt  5 (high_entropy, 1024 tokens): 3.503 ms/step
+  prompt  6 (low_entropy, 1024 tokens): 3.504 ms/step
+  prompt  7 (high_entropy, 1024 tokens): 3.506 ms/step
+  prompt  8 (low_entropy, 1024 tokens): 3.507 ms/step
+  prompt  9 (high_entropy, 1024 tokens): 3.504 ms/step
+  prompt 10 (low_entropy, 1024 tokens): 3.508 ms/step
+  prompt 11 (high_entropy, 1024 tokens): 3.505 ms/step
+  prompt 12 (low_entropy, 1024 tokens): 3.505 ms/step
+  prompt 13 (high_entropy, 1024 tokens): 3.501 ms/step
+  prompt 14 (low_entropy, 1024 tokens): 3.506 ms/step
+  prompt 15 (high_entropy, 1024 tokens): 3.504 ms/step
+  SPEED-Bench decode: 3.505 ms/step mean over 16 prompts | low_entropy 3.506 high_entropy 3.504
+  stages Mamba (us, mean per layer): in_proj 20.4 | scan 8.5 | out_proj 13.1
+  stages MoE   (us, mean per layer): shGU+router+L1 23.6 | shD+expGU 37.0 | expD 12.4 | L2 9.7
+  stages MLA   (us, mean per layer): qkv_down 10.5 | q_fused 11.2 | attn 14.3 | merge+v_up 9.7 | o_proj 14.5
+  stages lm    (us, mean per layer): lm_head 261.0 | argmax 2.5
+  GEMV imbalance causes (us per layer; critical path = slowest block, first GEMV start to arrival)
+    stage                      n      MB      now  eq-split    dynamic bytes max/mean   rate cv
+    step totals: now 0 us | equal static split 0 us (saves 0) | dynamic balancing 0 us (saves 0)
+  per-block breakdown (globaltimer step 250 ns; us, mean per layer of that type)
+    stage                      n      wall      work  prologue      gemv  gemv_max  epilogue imbalance   barrier    spreadentry_skew
+    embed/embed                1      3.00      0.66      0.00      0.00      0.00      0.66      1.00      1.25      0.50      0.25
+    M/in_proj                 23     20.50     17.35      1.80     15.24     17.08      0.31      1.66      1.10      0.26      0.27
+    M/scan                    23      8.34      5.53      0.00      0.00      0.00      5.53      1.64      1.14      0.14      0.33
+    M/out_proj                23     13.07      9.90      3.33      6.27      8.29      0.30      1.86      1.16      0.08      0.30
+    E/shGU+router+L1          23     23.73     18.21      1.84     16.21     20.22      0.16      3.97      1.20      0.24      0.32
+    E/shD+expGU               23     36.87     30.91      6.29     23.82     28.55      0.80      4.64      1.17      0.14      0.29
+    E/expD                    23     12.49     10.27      1.51      8.34      9.49      0.43      0.88      1.13      0.23      0.25
+    E/L2                      23      9.60      6.64      2.43      3.89      5.75      0.31      1.73      1.23      0.07      0.27
+    */qkv_down                 6     10.79      7.60      1.95      5.55      6.96      0.10      1.33      1.42      0.38      0.29
+    */q_fused                  6     10.96      9.01      1.60      7.28      8.04      0.14      0.54      1.42      0.12      0.25
+    */attn                     6     14.33      6.71      0.00      0.00      0.00      6.71      6.08      1.29      0.17      0.33
+    */merge+v_up               6      9.71      7.95      5.85      1.85      2.25      0.25      0.46      1.08      0.17      0.33
+    */o_proj                   6     14.38     10.27      0.47      9.65     12.58      0.15      2.79      1.17      0.12      0.25
+    lm/lm_head                 1    261.50    249.10      0.00      0.00      0.00    249.10     10.25      1.00      0.50      0.25
+    lm/argmax                  1      2.25      0.56      0.00      0.00      0.00      0.56      0.50      1.00      0.00      0.50
+    TOTAL per step (us)      194    3493.2    2772.4     454.8    1842.5    2234.8     475.0     455.8     228.5      33.2      56.5
+  empty barrier: 1.46 us each (launch err 0) -> x194 barriers = 0.28 ms/step
+aqn4 | 3.505 ms/step (285 tok/s) | teacher-forced agreement 93.96% | per layer: Mamba 41.9 us (floor 13.9), MoE 82.7 (28.6), MLA 60.2 (6.7), lm_head 263 (235)
+==============================================================================
+var     ms/step    tok/s  Mamba us    MoE us    MLA us     lm us      agree x vLLM(4.56)
+aqn       3.235      309      40.8      74.7      49.1       292     96.46%        1.41x
+aqn4      3.505      285      41.9      82.7      60.2       263     93.96%        1.30x
+floors: Mamba 27.0 | MoE 56.3 | MLA 12.8 | lm_head 468 us | first vLLM bench: 4.54 ms/step
+W8 floors: Mamba 13.9 | MoE 28.6 | MLA 6.7 | lm_head 235 us
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+<modal-run-url>
