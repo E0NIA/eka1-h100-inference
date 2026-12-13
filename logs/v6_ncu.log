@@ -1,0 +1,87 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Created Function mk_side.
+├── ✓ Created Function mk_side_rtx.
+└── ✓ Created Function mk_ncu.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+ncu: /usr/local/cuda/bin/ncu
+============================================================================== 
+ ma /usr/local/cuda/bin/ncu -k regex:^eka_mk --launch-count 1 --clock-control none --cache-control none --metrics regex:^smsp__average_warps_issue_stalled_.*_per_issue_active\.ratio$,smsp__inst_executed.sum,smsp__cycles_active.avg,gpu__time_duration.sum --csv --page raw
+  ==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.
+  ==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+  ==PROF== Connected to process 47 (/usr/local/bin/python)
+    machine code: _Z9bar_benchPji 1.8 KB | _Z6eka_mk2KP 348.1 KB
+    prompt  0 (low_entropy, 1024 tokens): 4.384 ms/step
+    empty barrier: 1.83 us each (launch err 0) -> x171 barriers = 0.31 ms/step
+  ma | 4.384 ms/step (228 tok/s) | teacher-forced agreement 96.63% | per layer: Mamba 55.6 us (floor 26.8), MoE 98.9 (55.8), MLA 60.9 (12.7), lm_head 478 (464)
+  var     ms/step    tok/s  Mamba us    MoE us    MLA us     lm us      agree x vLLM(4.56)
+  floors: Mamba 26.8 | MoE 55.8 | MLA 12.7 | lm_head 464 us | first vLLM bench: 4.54 ms/step
+  ==PROF== Disconnected from process 47
+  stderr tail: 
+  kernel time 8928603488 ns | inst 1833892804211 | active cycles 17780873937.71
+  stall cycles per issued instruction (share of all stalls):
+    long_scoreboard         22.190   54.3%
+    barrier                 11.210   27.4%
+    wait                     2.160    5.3%
+    short_scoreboard         2.000    4.9%
+    no_instruction           1.130    2.8%
+    selected                 1.000    2.4%
+    branch_resolving         0.440    1.1%
+    not_selected             0.370    0.9%
+    math_pipe_throttle       0.130    0.3%
+    mio_throttle             0.090    0.2%
+    membar                   0.080    0.2%
+    dispatch_stall           0.080    0.2%
+    lg_throttle              0.020    0.0%
+============================================================================== 
+ map /usr/local/cuda/bin/ncu -k regex:^eka_mk --launch-count 1 --clock-control none --cache-control none --metrics regex:^smsp__average_warps_issue_stalled_.*_per_issue_active\.ratio$,smsp__inst_executed.sum,smsp__cycles_active.avg,gpu__time_duration.sum --csv --page raw
+  ==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.
+  ==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+  ==PROF== Connected to process 122 (/usr/local/bin/python)
+    machine code: _Z9bar_benchPji 1.9 KB | _Z6eka_mk2KP 528.5 KB
+    prompt  0 (low_entropy, 1024 tokens): 4.745 ms/step
+    empty barrier: 1.81 us each (launch err 0) -> x171 barriers = 0.31 ms/step
+  map | 4.745 ms/step (211 tok/s) | teacher-forced agreement 96.29% | per layer: Mamba 62.7 us (floor 26.8), MoE 106.7 (55.7), MLA 65.3 (12.7), lm_head 475 (464)
+  var     ms/step    tok/s  Mamba us    MoE us    MLA us     lm us      agree x vLLM(4.56)
+  floors: Mamba 26.8 | MoE 55.7 | MLA 12.7 | lm_head 464 us | first vLLM bench: 4.54 ms/step
+  ==PROF== Disconnected from process 122
+  stderr tail: 
+  kernel time 9666541344 ns | inst 1942125055878 | active cycles 19259127325.94
+  stall cycles per issued instruction (share of all stalls):
+    long_scoreboard         20.780   49.7%
+    barrier                 11.390   27.2%
+    short_scoreboard         3.610    8.6%
+    wait                     2.250    5.4%
+    no_instruction           1.350    3.2%
+    selected                 1.000    2.4%
+    branch_resolving         0.460    1.1%
+    not_selected             0.340    0.8%
+    mio_throttle             0.300    0.7%
+    math_pipe_throttle       0.110    0.3%
+    membar                   0.090    0.2%
+    dispatch_stall           0.090    0.2%
+    lg_throttle              0.030    0.1%
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+<modal-run-url>

@@ -1,0 +1,67 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at <modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function mk_side.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+weights loaded in 28 s | 50.9 GB on the GPU
+copy bandwidth 2984 GB/s | whole-model floor 2.43 ms
+==============================================================================
+v3 {'MINB': 2, 'CBAR': 0, 'PRE': 0, 'TAIL': 0, 'MLAF': 0} | built in 31 s | grid 264 (2/SM possible) | 64 regs | 440 B spill
+  stages Mamba (us, mean per layer): in_proj 33.1 | scan 5.8 | out_proj 19.3
+  stages MoE   (us, mean per layer): shGU+router+L1 32.2 | shD+expGU 42.8 | expD 22.6 | L2 13.2
+  stages MLA   (us, mean per layer): qkv_down 12.1 | q_up 9.0 | absorb 7.1 | attn 33.7 | merge 11.1 | v_up 6.8 | o_proj 14.4
+  stages lm    (us, mean per layer): lm_head 461.9 | argmax 4.0
+  empty barrier: 1.37 us each (launch err 0) -> x206 barriers = 0.28 ms/step
+v3 | 4.934 ms/step (203 tok/s) | teacher-forced agreement 99.22% | per layer: Mamba 58.3 us (floor 26.6), MoE 110.8 (55.5), MLA 93.8 (12.6), lm_head 465 (461)
+==============================================================================
+v5a {'MINB': 2, 'CBAR': 1, 'PRE': 0, 'TAIL': 0, 'MLAF': 0} | built in 31 s | grid 264 (2/SM possible) | 64 regs | 400 B spill
+  stages Mamba (us, mean per layer): in_proj 31.5 | scan 6.5 | out_proj 18.5
+  stages MoE   (us, mean per layer): shGU+router+L1 30.5 | shD+expGU 42.1 | expD 22.7 | L2 13.0
+  stages MLA   (us, mean per layer): qkv_down 12.5 | q_up 8.8 | absorb 7.0 | attn 33.9 | merge 11.3 | v_up 7.5 | o_proj 14.5
+  stages lm    (us, mean per layer): lm_head 460.0 | argmax 3.9
+  empty barrier: 2.14 us each (launch err 0) -> x206 barriers = 0.44 ms/step
+v5a | 4.847 ms/step (206 tok/s) | teacher-forced agreement 99.22% | per layer: Mamba 56.6 us (floor 26.6), MoE 108.3 (55.5), MLA 95.5 (12.6), lm_head 464 (461)
+==============================================================================
+v5b {'MINB': 2, 'CBAR': 1, 'PRE': 0, 'TAIL': 0, 'MLAF': 1} | built in 31 s | grid 264 (2/SM possible) | 64 regs | 400 B spill
+  stages Mamba (us, mean per layer): in_proj 31.4 | scan 6.4 | out_proj 18.7
+  stages MoE   (us, mean per layer): shGU+router+L1 30.5 | shD+expGU 42.3 | expD 22.6 | L2 13.2
+  stages MLA   (us, mean per layer): qkv_down 12.2 | q_fused 10.4 | attn 36.8 | merge 11.3 | v_up 7.3 | o_proj 13.8
+  stages lm    (us, mean per layer): lm_head 463.3 | argmax 4.0
+  empty barrier: 2.14 us each (launch err 0) -> x200 barriers = 0.43 ms/step
+v5b | 4.830 ms/step (207 tok/s) | teacher-forced agreement 99.02% | per layer: Mamba 56.4 us (floor 26.6), MoE 108.6 (55.5), MLA 91.5 (12.6), lm_head 467 (461)
+==============================================================================
+v5c {'MINB': 2, 'CBAR': 1, 'PRE': 0, 'TAIL': 1, 'MLAF': 1} | built in 30 s | grid 264 (2/SM possible) | 64 regs | 272 B spill
+  stages Mamba (us, mean per layer): in_proj 31.0 | scan 6.6 | out_proj 19.2
+  stages MoE   (us, mean per layer): shGU+router+L1 30.3 | shD+expGU 43.3 | expD 21.7 | L2 12.4
+  stages MLA   (us, mean per layer): qkv_down 11.9 | q_fused 10.2 | attn 36.9 | merge 10.2 | v_up 6.5 | o_proj 13.8
+  stages lm    (us, mean per layer): lm_head 457.0 | argmax 2.8
+  empty barrier: 2.15 us each (launch err 0) -> x200 barriers = 0.43 ms/step
+v5c | 4.793 ms/step (209 tok/s) | teacher-forced agreement 99.02% | per layer: Mamba 56.7 us (floor 26.6), MoE 107.7 (55.5), MLA 89.2 (12.6), lm_head 460 (461)
+==============================================================================
+var     ms/step    tok/s  Mamba us    MoE us    MLA us     lm us      agree x vLLM(5.36)
+v3        4.934      203      58.3     110.8      93.8       465     99.22%        1.09x
+v5a       4.847      206      56.6     108.3      95.5       464     99.22%        1.11x
+v5b       4.830      207      56.4     108.6      91.5       467     99.02%        1.11x
+v5c       4.793      209      56.7     107.7      89.2       460     99.02%        1.12x
+floors: Mamba 26.6 | MoE 55.5 | MLA 12.6 | lm_head 461 us | first vLLM bench: 4.54 ms/step
+Stopping app - local entrypoint completed.
+✓ App completed. View run at <modal-run-url>
+EXIT 0

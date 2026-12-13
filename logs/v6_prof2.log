@@ -1,0 +1,45 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function mk_side.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+weights loaded in 38 s | 50.9 GB on the GPU
+copy bandwidth 2940 GB/s | whole-model floor 2.46 ms
+==============================================================================
+e {'XPF': 0, 'XPFB': 0, 'EVF': 1, 'MINB': 2, 'CBAR': 1, 'FUZZY': 1, 'VEC': 1, 'PRE': 0, 'TAIL': 1, 'MLAF': 1} | built in 35 s | grid 264 (2/SM possible) | 64 regs | 304 B spill
+  prompt  0 (low_entropy, 1024 tokens): 4.575 ms/step
+  prompt  1 (high_entropy, 1024 tokens): 4.574 ms/step
+  stages Mamba (us, mean per layer): in_proj 28.8 | scan 6.2 | out_proj 19.4
+  stages MoE   (us, mean per layer): shGU+router+L1 27.1 | shD+expGU 42.7 | expD 22.2 | L2 10.7
+  stages MLA   (us, mean per layer): qkv_down 9.0 | q_fused 10.0 | attn 31.2 | merge 11.4 | v_up 5.6 | o_proj 13.8
+  stages lm    (us, mean per layer): lm_head 476.5 | argmax 3.4
+  !! per-block stage stamps incomplete; breakdown skipped
+  empty barrier: 1.87 us each (launch err 0) -> x200 barriers = 0.37 ms/step
+e | 4.574 ms/step (219 tok/s) | teacher-forced agreement 96.29% | per layer: Mamba 54.5 us (floor 27.0), MoE 102.6 (56.3), MLA 81.0 (12.8), lm_head 480 (468)
+==============================================================================
+var     ms/step    tok/s  Mamba us    MoE us    MLA us     lm us      agree x vLLM(4.56)
+e         4.574      219      54.5     102.6      81.0       480     96.29%        1.00x
+floors: Mamba 27.0 | MoE 56.3 | MLA 12.8 | lm_head 468 us | first vLLM bench: 4.54 ms/step
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-06T18:41:14+0530 Timed out waiting for final app logs.
+✓ App completed. View run at 
+<modal-run-url>

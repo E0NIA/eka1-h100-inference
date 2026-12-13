@@ -1,0 +1,48 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at <modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function mk_side.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+weights loaded in 30 s | 50.9 GB on the GPU
+copy bandwidth 4092 GB/s | whole-model floor 1.77 ms
+==============================================================================
+v3 {'MINB': 2, 'CBAR': 0, 'PRE': 0, 'TAIL': 0, 'MLAF': 0} | built in 30 s | grid 264 (2/SM possible) | 64 regs | 432 B spill
+v3 | 4.196 ms/step (238 tok/s) | teacher-forced agreement 99.22% | per layer: Mamba 48.9 us (floor 19.4), MoE 94.9 (40.4), MLA 88.3 (9.2), lm_head 343 (336)
+==============================================================================
+v4a {'MINB': 1, 'CBAR': 1, 'PRE': 0, 'TAIL': 0, 'MLAF': 0} | built in 29 s | grid 132 (1/SM possible) | 128 regs | 112 B spill
+v4a | 4.538 ms/step (220 tok/s) | teacher-forced agreement 99.22% | per layer: Mamba 54.3 us (floor 19.4), MoE 105.2 (40.4), MLA 72.7 (9.2), lm_head 415 (336)
+==============================================================================
+v4b {'MINB': 1, 'CBAR': 1, 'PRE': 1, 'TAIL': 1, 'MLAF': 0} | built in 35 s | grid 132 (1/SM possible) | 128 regs | 688 B spill
+v4b | 6.037 ms/step (166 tok/s) | teacher-forced agreement 99.02% | per layer: Mamba 74.4 us (floor 19.4), MoE 140.6 (40.4), MLA 105.7 (9.2), lm_head 440 (336)
+==============================================================================
+v4c {'MINB': 1, 'CBAR': 1, 'PRE': 1, 'TAIL': 1, 'MLAF': 1} | built in 34 s | grid 132 (1/SM possible) | 128 regs | 688 B spill
+v4c | 5.977 ms/step (167 tok/s) | teacher-forced agreement 99.02% | per layer: Mamba 74.0 us (floor 19.4), MoE 139.7 (40.4), MLA 99.5 (9.2), lm_head 440 (336)
+==============================================================================
+var     ms/step    tok/s  Mamba us    MoE us    MLA us     lm us      agree x vLLM(5.36)
+v3        4.196      238      48.9      94.9      88.3       343     99.22%        1.28x
+v4a       4.538      220      54.3     105.2      72.7       415     99.22%        1.18x
+v4b       6.037      166      74.4     140.6     105.7       440     99.02%        0.89x
+v4c       5.977      167      74.0     139.7      99.5       440     99.02%        0.90x
+floors: Mamba 19.4 | MoE 40.4 | MLA 9.2 | lm_head 336 us | first vLLM bench: 4.54 ms/step
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at <modal-run-url>
+EXIT 0
