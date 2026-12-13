@@ -1,0 +1,73 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Uploaded <local-path>
+├── ✓ Created Function _bake.
+└── ✓ Created Function bench.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+vllm 0.31.0 at /usr/local/lib/python3.11/site-packages/vllm/__init__.py
+1. registry.py
+  PASS  EkaV1ForCausalLM is a supported architecture
+  PASS  vllm.model_executor.models.eka_v1 imports
+  PASS  EkaV1ForCausalLM is a hybrid (Mamba) model
+  PASS  EkaV1ForCausalLM supports pipeline parallel
+2. config.py
+  PASS  MODELS_CONFIG_MAP['EkaV1ForCausalLM'] is EkaV1ForCausalLMConfig
+  PASS  missing mamba_chunk_size defaults to 128
+  PASS  an explicit mamba_chunk_size is kept
+3. model_arch_config_convertor.py
+  PASS  eka_v1 has its own arch config convertor
+  PASS  eka_v1 with kv_lora_rank uses MLA
+  PASS  eka_v1 without kv_lora_rank does not
+  PASS  unrelated models are unchanged
+4. kernel fixes (vllm-v0.31.0-eka-kernels.patch)
+  PASS  FusedMoEConfig has apply_router_weight_on_activation
+  PASS  only the Triton experts claim router-weight-on-activation
+  PASS  causal_conv1d uses the Megatron fp32 FMA / fast-math SiLU
+  PASS  SSD chunk-cumsum autotune has no BLOCK_SIZE_H=2 (got [4, 8, 16, 32, 64])
+
+ALL PASSED
+  eka_v1_mtp imports: EkaV1MTP
+SPEED-Bench 1k: 16 prompts of 1024 EKA tokens, 1024 greedy tokens each (ignore_eos)
+==============================================================================
+k = 0 (no drafting)
+  engine load 55 s | 16384 tokens over 16 prompts | decode 220.7 tok/s (4.53 ms/token)
+==============================================================================
+k = 1 (MTP drafts per pass)
+  engine load 54 s | 16384 tokens over 16 prompts | decode 300.7 tok/s (3.33 ms/token)
+  drafts 9081, draft tokens 9081, accepted 7292 -> acceptance 80.3%, tokens per verify pass 1.80
+  accepted per draft position (of all passes): 0.803 | conditional on the previous: 0.803
+==============================================================================
+k = 2 (MTP drafts per pass)
+  engine load 40 s | 16384 tokens over 16 prompts | decode 263.7 tok/s (3.79 ms/token)
+  drafts 8147, draft tokens 16294, accepted 8234 -> acceptance 50.5%, tokens per verify pass 2.01
+  accepted per draft position (of all passes): 0.785 0.225 | conditional on the previous: 0.785 0.287
+==============================================================================
+k        tok/s   ms/token   speedup  acceptance     tok/pass    same as k=0
+0        220.7       4.53     1.00x           -            -              -
+1        300.7       3.33     1.36x       80.3%         1.80           5.5%
+2        263.7       3.79     1.19x       50.5%         2.01           4.4%
+(same as k=0 = share of k=0's greedy tokens reproduced before the first divergence)
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+<modal-run-url>
