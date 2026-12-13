@@ -1,0 +1,67 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function mk_side.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+weights loaded (W8) in 32 s | 26.3 GB on the GPU
+copy bandwidth 2941 GB/s
+==============================================================================
+NB1_G8 | built in 39 s | grid 132 (1/SM possible) | 128 regs | 208 B spill
+  agreement with vLLM bf16 over 2 refs: 95.65% | low_entropy 96.68% high_entropy 94.63%
+  stages Mamba: in_proj 20.2 | scan 8.9 | out_proj 12.7
+  stages MoE  : shGU+rt+L1 22.3 | shD+expGU 32.3 | expD 11.5 | L2 9.2
+  stages MLA  : qkv_down 7.6 | q_fused 9.1 | attn 11.6 | merge+v_up 8.9 | o_proj 12.6
+  stages lm   : lm_head 270.7 | argmax 2.3
+  per pass: Mamba 41.8 us x23 | MoE 75.2 x23 | MLA 49.8 x6 | lm_head+argmax 273
+NB1_G8 | 3.268 ms per pass of 1 tokens (3.268 ms per token) | agreement 95.65%
+==============================================================================
+NB1_G8_tma2_hyb | built in 36 s | grid 132 (1/SM possible) | 128 regs | 112 B spill
+  agreement with vLLM bf16 over 2 refs: 95.75% | low_entropy 96.19% high_entropy 95.31%
+  stages Mamba: in_proj 21.5 | scan 10.7 | out_proj 15.8
+  stages MoE  : shGU+rt+L1 21.8 | shD+expGU 37.7 | expD 13.0 | L2 12.4
+  stages MLA  : qkv_down 9.1 | q_fused 10.1 | attn 13.3 | merge+v_up 10.6 | o_proj 13.4
+  stages lm   : lm_head 291.0 | argmax 2.4
+  per pass: Mamba 48.0 us x23 | MoE 84.9 x23 | MLA 56.6 x6 | lm_head+argmax 293
+NB1_G8_tma2_hyb | 3.691 ms per pass of 1 tokens (3.691 ms per token) | agreement 95.75%
+==============================================================================
+NB2_G4_tma2_hyb | built in 51 s | grid 132 (1/SM possible) | 128 regs | 192 B spill
+  agreement with vLLM bf16 over 2 refs: 95.46% | low_entropy 95.61% high_entropy 95.31%
+  stages Mamba: in_proj 28.0 | scan 12.8 | out_proj 20.7
+  stages MoE  : shGU+rt+L1 27.8 | shD+expGU 48.4 | expD 20.6 | L2 16.6
+  stages MLA  : qkv_down 11.4 | q_fused 12.0 | attn 23.6 | merge+v_up 18.7 | o_proj 16.1
+  stages lm   : lm_head 320.4 | argmax 2.3
+  per pass: Mamba 61.3 us x23 | MoE 113.5 x23 | MLA 81.8 x6 | lm_head+argmax 322
+NB2_G4_tma2_hyb | 4.858 ms per pass of 2 tokens (2.429 ms per token) | agreement 95.46%
+==============================================================================
+NB2_G4_tma3_hyb | built in 43 s | grid 132 (1/SM possible) | 128 regs | 208 B spill
+  agreement with vLLM bf16 over 2 refs: 96.04% | low_entropy 96.19% high_entropy 95.90%
+  stages Mamba: in_proj 28.6 | scan 15.6 | out_proj 20.5
+  stages MoE  : shGU+rt+L1 29.2 | shD+expGU 49.8 | expD 20.9 | L2 17.3
+  stages MLA  : qkv_down 11.4 | q_fused 12.2 | attn 24.1 | merge+v_up 19.9 | o_proj 16.4
+  stages lm   : lm_head 322.2 | argmax 2.1
+  per pass: Mamba 64.4 us x23 | MoE 117.5 x23 | MLA 84.0 x6 | lm_head+argmax 324
+NB2_G4_tma3_hyb | 5.032 ms per pass of 2 tokens (2.516 ms per token) | agreement 96.04%
+NB=2 vs NB=1 same predicted token at 1993 of 2048 positions (97.314%) | 2-token pass costs 1.49x a 1-token pass
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+<modal-run-url>

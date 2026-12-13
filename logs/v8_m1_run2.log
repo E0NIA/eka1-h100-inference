@@ -1,0 +1,45 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function mk_side.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+weights loaded (W8) in 43 s | 26.3 GB on the GPU
+copy bandwidth 2985 GB/s
+==============================================================================
+NB1_G8 | built in 29 s | grid 132 (1/SM possible) | 128 regs | 208 B spill
+  agreement with vLLM bf16 over 4 refs: 97.05% | low_entropy 97.56% high_entropy 96.53%
+  per pass: Mamba 41.6 us x23 | MoE 72.5 x23 | MLA 51.1 x6 | lm_head+argmax 264
+NB1_G8 | 3.199 ms per pass of 1 tokens (3.199 ms per token) | agreement 97.05%
+==============================================================================
+NB2_G8 | built in 31 s | grid 132 (1/SM possible) | 128 regs | 688 B spill
+  agreement with vLLM bf16 over 4 refs: 96.83% | low_entropy 97.07% high_entropy 96.58%
+  per pass: Mamba 61.4 us x23 | MoE 143.6 x23 | MLA 85.3 x6 | lm_head+argmax 295
+NB2_G8 | 5.497 ms per pass of 2 tokens (2.748 ms per token) | agreement 96.83%
+==============================================================================
+NB2_G4 | built in 31 s | grid 132 (1/SM possible) | 128 regs | 488 B spill
+  agreement with vLLM bf16 over 4 refs: 96.92% | low_entropy 97.27% high_entropy 96.58%
+  per pass: Mamba 56.4 us x23 | MoE 127.6 x23 | MLA 80.4 x6 | lm_head+argmax 305
+NB2_G4 | 4.974 ms per pass of 2 tokens (2.487 ms per token) | agreement 96.92%
+NB=2 vs NB=1 same predicted token at 4018 of 4096 positions (98.096%) | 2-token pass costs 1.55x a 1-token pass
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+<modal-run-url>

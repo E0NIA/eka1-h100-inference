@@ -1,0 +1,49 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function mk_side.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+weights loaded (W8) in 31 s | 26.3 GB on the GPU
+copy bandwidth 2984 GB/s
+==============================================================================
+NB1_G8_psplit | built in 27 s | grid 132 (1/SM possible) | 128 regs | 72 B spill
+  agreement with vLLM bf16 over 4 refs: 96.56% | low_entropy 96.97% high_entropy 96.14%
+  stages Mamba: in_proj 19.6 | scan 6.5 | out_proj 11.8
+  stages MoE  : shGU+rt+L1 20.0 | shD+expGU 36.9 | expD 11.2 | L2 9.8
+  stages MLA  : qkv_down 6.7 | q_fused 8.5 | attn 12.1 | merge+v_up 8.7 | o_proj 10.7
+  stages lm   : lm_head 280.5 | argmax 2.8
+  per pass: Mamba 37.8 us x23 | MoE 77.8 x23 | MLA 46.7 x6 | lm_head+argmax 283
+NB1_G8_psplit | 3.231 ms per pass of 1 tokens (3.231 ms per token) | agreement 96.56%
+==============================================================================
+NB2_G4_psplit | built in 34 s | grid 132 (1/SM possible) | 128 regs | 104 B spill
+  agreement with vLLM bf16 over 4 refs: 97.22% | low_entropy 97.41% high_entropy 97.02%
+  stages Mamba: in_proj 24.8 | scan 8.0 | out_proj 17.5
+  stages MoE  : shGU+rt+L1 24.2 | shD+expGU 47.8 | expD 15.6 | L2 11.6
+  stages MLA  : qkv_down 8.2 | q_fused 10.2 | attn 22.3 | merge+v_up 16.2 | o_proj 12.3
+  stages lm   : lm_head 286.1 | argmax 2.1
+  per pass: Mamba 50.3 us x23 | MoE 99.4 x23 | MLA 69.2 x6 | lm_head+argmax 288
+NB2_G4_psplit | 4.199 ms per pass of 2 tokens (2.100 ms per token) | agreement 97.22%
+NB=2 vs NB=1 same predicted token at 4031 of 4096 positions (98.413%) | 2-token pass costs 1.30x a 1-token pass
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-10T12:56:16+0530 Timed out waiting for final app logs.
+✓ App completed. View run at 
+<modal-run-url>

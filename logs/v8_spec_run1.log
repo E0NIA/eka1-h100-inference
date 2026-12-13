@@ -1,0 +1,104 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function mk_side.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/eka_mk_v8.py", line 1787, in mk_side
+    return _body(nbs, refs, n_agree, n_speed, n_spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/eka_mk_v8.py", line 1555, in _body
+    load_layer(table[l], "model.decoder.layers.%d." % l, ty)
+  File "/root/eka_mk_v8.py", line 1509, in load_layer
+    STATES += [cst, sst]
+    ^^^^^^
+UnboundLocalError: cannot access local variable 'STATES' where it is not associated with a value
+Stopping app - uncaught exception raised locally: UnboundLocalError("cannot access local variable 'STATES' where it is not associated with a value").
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ <local-path> in main                   │
+│                                                                             │
+│   1792 │   """--nbs NB:GROUP:NOINL,... (GROUP = 16-byte loads per lane issu │
+│ > 1793 │   mk_side.remote([tuple(int(y) for y in (x + ":0:0:0:0:0").split(" │
+│   1794 │   │   │   │      n_agree, n_speed, n_spec)                         │
+│                                                                             │
+│ <local-path> │
+│ dal\_object.py:49 in wrapped                                                │
+│                                                                             │
+│    48 │   │   await self.hydrate()                                          │
+│ >  49 │   │   return await method(self, *args, **kwargs)                    │
+│    50                                                                       │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:2115 in remote                                            │
+│                                                                             │
+│   2114 │   │                                                                │
+│ > 2115 │   │   return await self._call_function(args, kwargs)               │
+│   2116                                                                      │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:2050 in _call_function                                    │
+│                                                                             │
+│   2049 │   │                                                                │
+│ > 2050 │   │   return await invocation.run_function()                       │
+│   2051                                                                      │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:527 in run_function                                       │
+│                                                                             │
+│    526 │   │   │   # No more retries left.                                  │
+│ >  527 │   │   │   return await _process_result(                            │
+│    528 │   │   │   │   await_response.output.result, await_response.output. │
+│                                                                             │
+│ <local-path> │
+│ dal\_utils\function_utils.py:572 in _process_result                         │
+│                                                                             │
+│   571 │   │   │                                                             │
+│ > 572 │   │   │   raise exc_with_hints(exc)                                 │
+│   573                                                                       │
+│                                                                             │
+│     ...Remote call to Modal Function (<modal-id>)...     │
+│                                                                             │
+│ /root/eka_mk_v8.py:1787 in mk_side                                          │
+│                                                                             │
+│ > 1787 return _body(nbs, refs, n_agree, n_speed, n_spec)                    │
+│                                                                             │
+│                                                                             │
+│ /root/eka_mk_v8.py:1555 in _body                                            │
+│                                                                             │
+│ > 1555 load_layer(table[l], "model.decoder.layers.%d." % l, ty)             │
+│                                                                             │
+│                                                                             │
+│ /root/eka_mk_v8.py:1509 in load_layer                                       │
+│                                                                             │
+│ > 1509 STATES += [cst, sst]                                                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+UnboundLocalError: cannot access local variable 'STATES' where it is not 
+associated with a value

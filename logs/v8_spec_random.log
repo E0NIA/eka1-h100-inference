@@ -1,0 +1,120 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function mk_side.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+weights loaded (W8) in 36 s | 27.4 GB on the GPU
+copy bandwidth 2941 GB/s
+==============================================================================
+NB1_G8_psplit | built in 40 s | grid 132 (1/SM possible) | 128 regs | 72 B spill
+  agreement with vLLM bf16 over 0 refs: 0.00% | 
+  stages Mamba: in_proj 0.0 | scan 0.0 | out_proj 0.0
+  stages MoE  : shGU+rt+L1 0.0 | shD+expGU 0.0 | expD 0.0 | L2 0.0
+  stages MLA  : qkv_down 0.0 | q_fused 0.0 | attn 0.0 | merge+v_up 0.0 | o_proj 0.0
+  stages lm   : lm_head 0.0 | argmax 0.0
+  per pass: Mamba 0.0 us x23 | MoE 0.0 x23 | MLA 0.0 x6 | lm_head+argmax 0
+NB1_G8_psplit | 0.000 ms per pass of 1 tokens (0.000 ms per token) | agreement 0.00%
+NB1_G8_psplit | SPEED-Bench greedy decode: 3.521 ms/token | 284 tok/s | 16 prompts x 1024 tokens
+==============================================================================
+NB2_G4_psplit | built in 111 s | grid 132 (1/SM possible) | 128 regs | 104 B spill
+  agreement with vLLM bf16 over 0 refs: 0.00% | 
+  stages Mamba: in_proj 0.0 | scan 0.0 | out_proj 0.0
+  stages MoE  : shGU+rt+L1 0.0 | shD+expGU 0.0 | expD 0.0 | L2 0.0
+  stages MLA  : qkv_down 0.0 | q_fused 0.0 | attn 0.0 | merge+v_up 0.0 | o_proj 0.0
+  stages lm   : lm_head 0.0 | argmax 0.0
+  per pass: Mamba 0.0 us x23 | MoE 0.0 x23 | MLA 0.0 x6 | lm_head+argmax 0
+NB2_G4_psplit | 0.000 ms per pass of 2 tokens (0.000 ms per token) | agreement 0.00%
+NB2_G4_psplit | SPEC (MTP, full draft head) on SPEED-Bench: 2.460 ms/token | 407 tok/s | 1.98 tokens per pass | acceptance 97.9% | 16 prompts x 1024 tokens
+  spec output vs NB=1 greedy: 70.62% of tokens equal | first divergence after [1024, 1024, 1024, 1024, 1024, 478, 5, 1, 1024, 1024, 19, 1024, 1024, 6, 1024, 1] tokens (median 1024)
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/eka_mk_v8.py", line 1794, in mk_side
+    return _body(nbs, refs, n_agree, n_speed, n_spec, src)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/eka_mk_v8.py", line 1786, in _body
+    % (same, tot, 100 * same / tot, min(RESULTS[k]["ms_pass"] for k in k2) / RESULTS[k1[0]]["ms_pass"]), flush=True)
+                  ~~~~~~~~~~~^~~~~
+ZeroDivisionError: division by zero
+Stopping app - uncaught exception raised locally: ZeroDivisionError('division by zero').
+Runner terminated.
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ <local-path> in main                   │
+│                                                                             │
+│   1800 │   """--nbs NB:GROUP:NOINL,... (GROUP = 16-byte loads per lane issu │
+│ > 1801 │   mk_side.remote([tuple(int(y) for y in (x + ":0:0:0:0:0").split(" │
+│   1802 │   │   │   │      n_agree, n_speed, n_spec, src)                    │
+│                                                                             │
+│ <local-path> │
+│ dal\_object.py:49 in wrapped                                                │
+│                                                                             │
+│    48 │   │   await self.hydrate()                                          │
+│ >  49 │   │   return await method(self, *args, **kwargs)                    │
+│    50                                                                       │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:2115 in remote                                            │
+│                                                                             │
+│   2114 │   │                                                                │
+│ > 2115 │   │   return await self._call_function(args, kwargs)               │
+│   2116                                                                      │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:2050 in _call_function                                    │
+│                                                                             │
+│   2049 │   │                                                                │
+│ > 2050 │   │   return await invocation.run_function()                       │
+│   2051                                                                      │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:527 in run_function                                       │
+│                                                                             │
+│    526 │   │   │   # No more retries left.                                  │
+│ >  527 │   │   │   return await _process_result(                            │
+│    528 │   │   │   │   await_response.output.result, await_response.output. │
+│                                                                             │
+│ <local-path> │
+│ dal\_utils\function_utils.py:572 in _process_result                         │
+│                                                                             │
+│   571 │   │   │                                                             │
+│ > 572 │   │   │   raise exc_with_hints(exc)                                 │
+│   573                                                                       │
+│                                                                             │
+│     ...Remote call to Modal Function (<modal-id>)...     │
+│                                                                             │
+│ /root/eka_mk_v8.py:1794 in mk_side                                          │
+│                                                                             │
+│ > 1794 return _body(nbs, refs, n_agree, n_speed, n_spec, src)               │
+│                                                                             │
+│                                                                             │
+│ /root/eka_mk_v8.py:1786 in _body                                            │
+│                                                                             │
+│ > 1786 % (same, tot, 100 * same / tot, min(RESULTS[k]["ms_pass"] for k in k │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+ZeroDivisionError: division by zero

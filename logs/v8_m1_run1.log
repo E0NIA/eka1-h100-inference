@@ -1,0 +1,39 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function mk_side.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+weights loaded (W8) in 39 s | 26.3 GB on the GPU
+copy bandwidth 2941 GB/s
+==============================================================================
+NB=1 | built in 38 s | grid 132 (1/SM possible) | 128 regs | 208 B spill
+  agreement with vLLM bf16 over 16 refs: 96.44% | low_entropy 97.02% high_entropy 95.85%
+NB=1 | 3.241 ms per pass of 1 tokens (3.241 ms per token) | agreement 96.44%
+==============================================================================
+NB=2 | built in 41 s | grid 132 (1/SM possible) | 128 regs | 688 B spill
+  agreement with vLLM bf16 over 16 refs: 96.53% | low_entropy 97.12% high_entropy 95.94%
+NB=2 | 5.548 ms per pass of 2 tokens (2.774 ms per token) | agreement 96.53%
+NB=2 vs NB=1 same predicted token at 16031 of 16384 positions (97.845%) | 2-token pass costs 1.71x a 1-token pass
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+<modal-run-url>
