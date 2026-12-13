@@ -1,0 +1,1264 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Created Function _bake.
+└── ✓ Created Function run.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+vllm 0.31.0 at /usr/local/lib/python3.11/site-packages/vllm/__init__.py
+1. registry.py
+  PASS  EkaV1ForCausalLM is a supported architecture
+  PASS  vllm.model_executor.models.eka_v1 imports
+  PASS  EkaV1ForCausalLM is a hybrid (Mamba) model
+  PASS  EkaV1ForCausalLM supports pipeline parallel
+2. config.py
+  PASS  MODELS_CONFIG_MAP['EkaV1ForCausalLM'] is EkaV1ForCausalLMConfig
+  PASS  missing mamba_chunk_size defaults to 128
+  PASS  an explicit mamba_chunk_size is kept
+3. model_arch_config_convertor.py
+  PASS  eka_v1 has its own arch config convertor
+  PASS  eka_v1 with kv_lora_rank uses MLA
+  PASS  eka_v1 without kv_lora_rank does not
+  PASS  unrelated models are unchanged
+4. kernel fixes (vllm-v0.31.0-eka-kernels.patch)
+  PASS  FusedMoEConfig has apply_router_weight_on_activation
+  PASS  only the Triton experts claim router-weight-on-activation
+  PASS  causal_conv1d uses the Megatron fp32 FMA / fast-math SiLU
+  PASS  SSD chunk-cumsum autotune has no BLOCK_SIZE_H=2 (got [4, 8, 16, 32, 64])
+
+ALL PASSED
+======================================================================
+bf16
+======================================================================
+(MainProcess pid=28) INFO 12-10 04:40:02 [api_utils.py:286] non-default args: {'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 2112, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 100, 'disable_log_stats': True, 'model': '/vol/repo'}
+(MainProcess pid=28) INFO 12-10 04:40:14 [model.py:699] Resolved architecture: EkaV1ForCausalLM
+(MainProcess pid=28) INFO 12-10 04:40:14 [model.py:2109] Using max model len 2112
+(MainProcess pid=28) INFO 12-10 04:40:14 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=28) INFO 12-10 04:40:14 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=45) INFO 12-10 04:40:20 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='/vol/repo', speculative_config=None, tokenizer='/vol/repo', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2112, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/vol/repo, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 100, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 200, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=45) INFO 12-10 04:40:21 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_1503bac1a8bc4825bfbf9ffd3f057b74 backend=nccl
+(EngineCore pid=45) INFO 12-10 04:40:21 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(EngineCore pid=45) INFO 12-10 04:40:21 [gpu_worker.py:479] Using V2 Model Runner
+(EngineCore pid=45) INFO 12-10 04:40:22 [model_runner.py:375] Loading model from scratch...
+(EngineCore pid=45) INFO 12-10 04:40:22 [unquantized.py:364] Using TRITON Unquantized MoE backend out of potential backends: ['TRITON', 'BATCHED_TRITON', 'FlashInfer TRTLLM', 'FlashInfer CUTLASS'].
+(EngineCore pid=45) INFO 12-10 04:40:25 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+(EngineCore pid=45) INFO 12-10 04:40:25 [selector.py:207] Using FLASH_ATTN MLA prefill backend.
+(EngineCore pid=45) INFO 12-10 04:40:25 [deep_gemm.py:197] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(EngineCore pid=45) INFO 12-10 04:40:25 [deep_gemm.py:224] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+(EngineCore pid=45) INFO 12-10 04:40:25 [deep_gemm.py:136] DeepGEMM E8M0 enabled on current platform.
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(EngineCore pid=45) INFO 12-10 04:40:25 [weight_utils.py:1063] Filesystem type for checkpoints: 9P. Checkpoint size: 48.99 GiB. Available RAM: 837.45 GiB.
+(EngineCore pid=45) INFO 12-10 04:40:25 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:25<00:00, 25.35s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:25<00:00, 25.35s/it]
+
+(EngineCore pid=45) INFO 12-10 04:40:51 [default_loader.py:484] Loading weights took 26.31 seconds
+(EngineCore pid=45) INFO 12-10 04:40:51 [unquantized.py:504] Using MoEPrepareAndFinalizeNoDPEPModular
+(EngineCore pid=45) INFO 12-10 04:40:51 [unquantized.py:505] Using TritonExperts MoE backend
+(EngineCore pid=45) INFO 12-10 04:40:52 [model_runner.py:407] Model loading took 47.29 GiB memory and 30.232008 seconds
+(EngineCore pid=45) INFO 12-10 04:40:52 [topk_topp_sampler.py:96] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(EngineCore pid=45) INFO 12-10 04:40:52 [interface.py:989] Setting attention block size to 1792 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=45) INFO 12-10 04:40:52 [interface.py:1013] Padding mamba page size by 5.66% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=45) INFO 12-10 04:40:52 [utils.py:343] Using LBNHC KV cache layout.
+(EngineCore pid=45) INFO 12-10 04:41:01 [backends.py:1090] Using cache directory: /root/.cache/vllm/torch_compile_cache/7ece6bf479/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=45) INFO 12-10 04:41:01 [backends.py:1151] Dynamo bytecode transform time: 6.59 s
+/usr/local/lib/python3.11/site-packages/torch/_inductor/compile_fx.py:321: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+(EngineCore pid=45) INFO 12-10 04:41:30 [backends.py:391] Compiling a graph for compile range (1, 16384) takes 28.87 s
+(EngineCore pid=45) INFO 12-10 04:41:33 [backends.py:916] collected artifacts: 30 entries, 25 artifacts, 32895459 bytes total
+(EngineCore pid=45) INFO 12-10 04:41:33 [decorators.py:717] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/770a4556afb263c3ae2283cdf4eb23dfa0da2f24918dd0fa8286267eafa1f421/rank_0_0/model
+(EngineCore pid=45) INFO 12-10 04:41:33 [monitor.py:53] torch.compile took 39.33 s in total
+(EngineCore pid=45) INFO 12-10 04:41:34 [mamba_mixer2.py:613] Warming up Mamba2 SSD Triton kernels...
+(EngineCore pid=45) INFO 12-10 04:42:33 [fused_moe.py:1150] Using configuration from /usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/configs/E=128,N=1856,device_name=NVIDIA_H100_80GB_HBM3.json for MoE layer.
+(EngineCore pid=45) INFO 12-10 04:42:35 [monitor.py:81] Initial profiling/warmup run took 61.54 s
+(EngineCore pid=45) WARNING 12-10 04:42:37 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+(EngineCore pid=45) INFO 12-10 04:42:37 [ssu_dispatch.py:504] Using triton Mamba SSU backend.
+
+[1ACapturing CUDA graphs (PIECEWISE):   0%|          | 0/29 [00:00<?, ?it/s]
+(EngineCore pid=45) INFO 12-10 04:42:39 [mamba_ssm.py:96] Using SSM config from /usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/mamba/ops/configs/selective_state_update/headdim=64,dstate=128,device_name=NVIDIA_H100_80GB_HBM3,cache_dtype=float16.json for selective_state_update.
+[1ACapturing CUDA graphs (PIECEWISE):   3%|▎         | 1/29 [00:01<00:35,  1.28s/it]
+[1ACapturing CUDA graphs (PIECEWISE):   7%|▋         | 2/29 [00:03<00:45,  1.70s/it]
+[1ACapturing CUDA graphs (PIECEWISE):  10%|█         | 3/29 [00:03<00:31,  1.22s/it]
+[1ACapturing CUDA graphs (PIECEWISE):  14%|█▍        | 4/29 [00:04<00:20,  1.22it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  17%|█▋        | 5/29 [00:05<00:21,  1.14it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  21%|██        | 6/29 [00:05<00:15,  1.52it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  24%|██▍       | 7/29 [00:05<00:11,  1.97it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  28%|██▊       | 8/29 [00:05<00:08,  2.43it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  31%|███       | 9/29 [00:05<00:06,  2.87it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  34%|███▍      | 10/29 [00:06<00:06,  3.12it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  38%|███▊      | 11/29 [00:06<00:05,  3.22it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  41%|████▏     | 12/29 [00:07<00:06,  2.52it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  45%|████▍     | 13/29 [00:07<00:05,  3.06it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  48%|████▊     | 14/29 [00:08<00:07,  2.11it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  52%|█████▏    | 15/29 [00:08<00:05,  2.56it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  55%|█████▌    | 16/29 [00:08<00:04,  2.99it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  59%|█████▊    | 17/29 [00:08<00:04,  2.60it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  62%|██████▏   | 18/29 [00:09<00:03,  3.12it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  66%|██████▌   | 19/29 [00:09<00:02,  3.35it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  69%|██████▉   | 20/29 [00:10<00:04,  1.86it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  72%|███████▏  | 21/29 [00:10<00:04,  1.95it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  76%|███████▌  | 22/29 [00:11<00:02,  2.45it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  79%|███████▉  | 23/29 [00:11<00:01,  3.05it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  83%|████████▎ | 24/29 [00:12<00:02,  2.13it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  86%|████████▌ | 25/29 [00:12<00:02,  1.65it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  90%|████████▉ | 26/29 [00:13<00:01,  1.51it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  93%|█████████▎| 27/29 [00:14<00:01,  1.50it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  97%|█████████▋| 28/29 [00:15<00:00,  1.55it/s]
+[1ACapturing CUDA graphs (PIECEWISE): 100%|██████████| 29/29 [00:16<00:00,  1.00it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 29/29 [00:16<00:00,  1.72it/s]
+
+[1ACapturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:00<00:00,  7.03it/s]
+[1ACapturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  8.18it/s]
+[1ACapturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  7.98it/s]
+(EngineCore pid=45) INFO 12-10 04:42:55 [model_runner.py:1087] Graph capturing finished in 18 secs, took 0.46 GiB
+(EngineCore pid=45) INFO 12-10 04:42:56 [gpu_worker.py:692] Available KV cache memory: 19.6 GiB
+(EngineCore pid=45) INFO 12-10 04:42:56 [gpu_worker.py:707] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8925 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9075. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=45) WARNING 12-10 04:42:56 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+(EngineCore pid=45) INFO 12-10 04:42:56 [kv_cache_utils.py:2464] GPU KV cache size: 1,076,416 tokens, Maximum concurrency for 2,112 tokens per request: 509.67x
+(EngineCore pid=45) INFO 12-10 04:42:56 [kernel_warmup.py:172] JIT kernel warmup starting.
+(EngineCore pid=45) INFO 12-10 04:42:56 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=45) INFO 12-10 04:42:56 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(EngineCore pid=45) INFO 12-10 04:42:57 [kernel_warmup.py:437] Using FlashInfer autotune cache file: /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/90a/a345642f65b5ac1499b86df2cdea52deded1012aaf9e362019ce1e9a2c23f01d/autotune_configs.json
+2026-12-10 04:42:57,546 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=45) INFO 12-10 04:42:57 [kernel_warmup.py:359] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384).
+2026-12-10 04:42:57,624 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-10 04:42:57,744 - INFO - autotuner.py:3554 - flashinfer.jit: [Autotuner]: Saved 0 configs to /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/90a/a345642f65b5ac1499b86df2cdea52deded1012aaf9e362019ce1e9a2c23f01d/autotune_configs.json (0 new, 0 from previous config)
+
+[1ACapturing CUDA graphs (PIECEWISE):   0%|          | 0/29 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (PIECEWISE):   3%|▎         | 1/29 [00:00<00:05,  5.27it/s]
+[1ACapturing CUDA graphs (PIECEWISE):   7%|▋         | 2/29 [00:00<00:05,  5.33it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  10%|█         | 3/29 [00:00<00:06,  4.02it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  14%|█▍        | 4/29 [00:01<00:09,  2.54it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  17%|█▋        | 5/29 [00:01<00:08,  2.98it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  21%|██        | 6/29 [00:01<00:06,  3.51it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  24%|██▍       | 7/29 [00:02<00:06,  3.48it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  28%|██▊       | 8/29 [00:02<00:05,  3.84it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  31%|███       | 9/29 [00:02<00:05,  3.84it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  34%|███▍      | 10/29 [00:03<00:06,  2.87it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  38%|███▊      | 11/29 [00:03<00:06,  2.90it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  41%|████▏     | 12/29 [00:03<00:04,  3.43it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  45%|████▍     | 13/29 [00:03<00:03,  4.04it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  48%|████▊     | 14/29 [00:03<00:03,  4.77it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  52%|█████▏    | 15/29 [00:03<00:02,  5.02it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  55%|█████▌    | 16/29 [00:04<00:02,  5.72it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  59%|█████▊    | 17/29 [00:04<00:01,  6.38it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  62%|██████▏   | 18/29 [00:04<00:01,  6.83it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  66%|██████▌   | 19/29 [00:04<00:01,  6.29it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  69%|██████▉   | 20/29 [00:04<00:01,  6.19it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  72%|███████▏  | 21/29 [00:05<00:01,  4.21it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  76%|███████▌  | 22/29 [00:05<00:01,  4.19it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  79%|███████▉  | 23/29 [00:05<00:01,  4.95it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  83%|████████▎ | 24/29 [00:05<00:00,  5.65it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  86%|████████▌ | 25/29 [00:05<00:00,  6.31it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  90%|████████▉ | 26/29 [00:05<00:00,  6.95it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  93%|█████████▎| 27/29 [00:05<00:00,  7.26it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  97%|█████████▋| 28/29 [00:06<00:00,  7.67it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 29/29 [00:06<00:00,  7.98it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 29/29 [00:06<00:00,  4.71it/s]
+
+[1ACapturing CUDA graphs (FULL):   0%|          | 0/16 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (FULL):   6%|▋         | 1/16 [00:00<00:01,  9.86it/s]
+[1ACapturing CUDA graphs (FULL):  19%|█▉        | 3/16 [00:00<00:01,  8.92it/s]
+[1ACapturing CUDA graphs (FULL):  25%|██▌       | 4/16 [00:00<00:01,  8.63it/s]
+[1ACapturing CUDA graphs (FULL):  31%|███▏      | 5/16 [00:00<00:01,  8.63it/s]
+[1ACapturing CUDA graphs (FULL):  38%|███▊      | 6/16 [00:00<00:01,  6.11it/s]
+[1ACapturing CUDA graphs (FULL):  44%|████▍     | 7/16 [00:00<00:01,  6.15it/s]
+[1ACapturing CUDA graphs (FULL):  50%|█████     | 8/16 [00:01<00:01,  6.48it/s]
+[1ACapturing CUDA graphs (FULL):  56%|█████▋    | 9/16 [00:01<00:00,  7.19it/s]
+[1ACapturing CUDA graphs (FULL):  62%|██████▎   | 10/16 [00:01<00:00,  7.86it/s]
+[1ACapturing CUDA graphs (FULL):  69%|██████▉   | 11/16 [00:01<00:00,  8.38it/s]
+[1ACapturing CUDA graphs (FULL):  75%|███████▌  | 12/16 [00:01<00:00,  8.76it/s]
+[1ACapturing CUDA graphs (FULL):  88%|████████▊ | 14/16 [00:01<00:00,  9.00it/s]
+[1ACapturing CUDA graphs (FULL): 100%|██████████| 16/16 [00:01<00:00,  9.48it/s]
+[1ACapturing CUDA graphs (FULL): 100%|██████████| 16/16 [00:01<00:00,  8.20it/s]
+(EngineCore pid=45) INFO 12-10 04:43:24 [model_runner.py:1087] Graph capturing finished in 9 secs, took 0.25 GiB
+(EngineCore pid=45) INFO 12-10 04:43:24 [gpu_worker.py:892] CUDA graph pool memory: 0.25 GiB (actual), 0.59 GiB (estimated), difference: 0.34 GiB (133.5%).
+(EngineCore pid=45) INFO 12-10 04:43:24 [gpu_worker.py:955] Free memory on device (78.68/79.19 GiB) on startup. Desired GPU memory utilization is (0.9, 71.27 GiB). Actual usage is 48.73 GiB for consumed memory (weights + non-torch), 2.94 GiB for peak activation, and 0.25 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=20615699764` (19.2 GiB) to fit into requested memory, or `--kv-cache-memory=28566284800` (26.6 GiB) to fully utilize gpu memory. Current kv cache memory in use is 19.6 GiB.
+(EngineCore pid=45) INFO 12-10 04:43:26 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=45) INFO 12-10 04:43:26 [core.py:373] init engine (profile, create kv cache, warmup model) took 153.97 s (compilation: 39.33 s)
+(EngineCore pid=45) INFO 12-10 04:43:26 [kv_cache_utils.py:772] kv cache group sizes [2112, 2112, 2112, 2112, 1792]
+(EngineCore pid=45) INFO 12-10 04:43:26 [kv_cache_utils.py:773] kv lcm block sizes 59136
+(EngineCore pid=45) INFO 12-10 04:43:26 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=28) INFO 12-10 04:43:29 [hf.py:646] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+[bf16] engine loaded in 207 s
+(EngineCore pid=45) WARNING 12-10 04:43:29 [jit_monitor.py:140] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[bf16] batch   1 | 4.422 ms/step | 226 tok/s
+(EngineCore pid=45) WARNING 12-10 04:44:44 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _causal_conv1d_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[bf16] batch   8 | 9.73 ms/step | 809 tok/s aggregate
+[bf16] batch  32 | 13.43 ms/step | 2286 tok/s aggregate
+[bf16] batch 100 | 18.36 ms/step | 4800 tok/s aggregate
+[bf16] teacher-forced agreement with vLLM bf16 refs: 97.52% | low_entropy 97.91% high_entropy 97.12%
+(MainProcess pid=28) INFO 12-10 04:45:36 [utils.py:638] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=45) INFO 12-10 04:45:36 [core.py:1409] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=45) INFO 12-10 04:45:36 [core.py:1558] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=45) INFO 12-10 04:45:36 [core.py:1589] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=45) INFO 12-10 04:45:36 [core.py:1422] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=28) WARNING 12-10 04:45:37 [core_client.py:809] [shutdown] MPClient: engine core exited unexpectedly; starting cleanup
+(MainProcess pid=28) INFO 12-10 04:45:37 [core_client.py:762] [shutdown] MPClient: start timeout=default
+(MainProcess pid=28) INFO 12-10 04:45:37 [core_client.py:764] [shutdown] MPClient: stopping engine manager
+(MainProcess pid=28) INFO 12-10 04:45:37 [core_client.py:766] [shutdown] MPClient: engine manager stopped
+(MainProcess pid=28) INFO 12-10 04:45:37 [core_client.py:767] [shutdown] MPClient: cleaning up background resources
+(MainProcess pid=28) INFO 12-10 04:45:37 [core_client.py:769] [shutdown] MPClient: complete
+======================================================================
+fp8
+======================================================================
+(MainProcess pid=352) INFO 12-10 04:45:49 [api_utils.py:286] non-default args: {'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 2112, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 100, 'disable_log_stats': True, 'quantization': 'fp8', 'model': '/vol/repo'}
+(MainProcess pid=352) INFO 12-10 04:45:49 [model.py:699] Resolved architecture: EkaV1ForCausalLM
+(MainProcess pid=352) INFO 12-10 04:45:49 [model.py:2109] Using max model len 2112
+(MainProcess pid=352) INFO 12-10 04:45:49 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=352) WARNING 12-10 04:45:50 [weight_utils.py:343] --quantization fp8 is deprecated for online quantization; use --quantization fp8_per_tensor instead.
+(MainProcess pid=352) INFO 12-10 04:45:50 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=372) INFO 12-10 04:45:54 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='/vol/repo', speculative_config=None, tokenizer='/vol/repo', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2112, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=fp8, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/vol/repo, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 100, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 200, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=372) INFO 12-10 04:45:55 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_099aed001eaf42aaa86b26d9adc91f82 backend=nccl
+(EngineCore pid=372) INFO 12-10 04:45:56 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(EngineCore pid=372) INFO 12-10 04:45:56 [gpu_worker.py:479] Using V2 Model Runner
+(EngineCore pid=372) INFO 12-10 04:45:57 [model_runner.py:375] Loading model from scratch...
+(EngineCore pid=372) INFO 12-10 04:45:57 [__init__.py:758] Selected CutlassFP8ScaledMMLinearKernel for Fp8PerTensorOnlineLinearMethod
+(EngineCore pid=372) INFO 12-10 04:45:57 [deep_gemm.py:197] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(EngineCore pid=372) INFO 12-10 04:45:57 [deep_gemm.py:224] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+(EngineCore pid=372) INFO 12-10 04:45:57 [deep_gemm.py:136] DeepGEMM E8M0 enabled on current platform.
+(EngineCore pid=372) INFO 12-10 04:45:58 [fp8.py:522] Using TRITON Fp8 MoE backend out of potential backends: ['AITER', 'FLASHINFER_TRTLLM', 'FLASHINFER_CUTLASS', 'DEEPGEMM', 'TRITON', 'MARLIN', 'HUMMING', 'BATCHED_DEEPGEMM', 'BATCHED_TRITON', 'XPU', 'CPU_W8A8', 'CPU', 'HPC'].
+(EngineCore pid=372) INFO 12-10 04:45:58 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+(EngineCore pid=372) INFO 12-10 04:45:58 [selector.py:207] Using FLASH_ATTN MLA prefill backend.
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(EngineCore pid=372) INFO 12-10 04:45:59 [base_loader.py:121] Quantized 185 layers of types: mixer.experts: 23 (from moe: fp8_per_tensor_static); mixer.fc1_latent_proj: 23 (from linear: fp8_per_tensor_static); mixer.fc2_latent_proj: 23 (from linear: fp8_per_tensor_static); mixer.fused_qkv_a_proj: 6 (from linear: fp8_per_tensor_static); mixer.in_proj: 23 (from linear: fp8_per_tensor_static); mixer.kv_b_proj: 6 (from linear: fp8_per_tensor_static); mixer.o_proj: 6 (from linear: fp8_per_tensor_static); mixer.out_proj: 23 (from linear: fp8_per_tensor_static); mixer.q_b_proj: 6 (from linear: fp8_per_tensor_static); mixer.shared_experts.down_proj: 23 (from linear: fp8_per_tensor_static); mixer.shared_experts.gate_up_proj: 23 (from linear: fp8_per_tensor_static)
+(EngineCore pid=372) INFO 12-10 04:45:59 [weight_utils.py:1063] Filesystem type for checkpoints: 9P. Checkpoint size: 48.99 GiB. Available RAM: 837.57 GiB.
+(EngineCore pid=372) INFO 12-10 04:45:59 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(EngineCore pid=372) INFO 12-10 04:45:59 [fp8.py:838] Using MoEPrepareAndFinalizeNoDPEPModular
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:13<00:00, 13.16s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:13<00:00, 13.16s/it]
+
+(EngineCore pid=372) INFO 12-10 04:46:13 [default_loader.py:484] Loading weights took 14.21 seconds
+(EngineCore pid=372) INFO 12-10 04:46:14 [model_runner.py:407] Model loading took 25.04 GiB memory and 17.420298 seconds
+(EngineCore pid=372) INFO 12-10 04:46:14 [topk_topp_sampler.py:96] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(EngineCore pid=372) INFO 12-10 04:46:14 [interface.py:989] Setting attention block size to 1792 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=372) INFO 12-10 04:46:14 [interface.py:1013] Padding mamba page size by 5.66% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=372) INFO 12-10 04:46:14 [utils.py:343] Using LBNHC KV cache layout.
+(EngineCore pid=372) INFO 12-10 04:46:28 [backends.py:1090] Using cache directory: /root/.cache/vllm/torch_compile_cache/ca42a60d10/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=372) INFO 12-10 04:46:28 [backends.py:1151] Dynamo bytecode transform time: 12.82 s
+/usr/local/lib/python3.11/site-packages/torch/_inductor/compile_fx.py:321: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+(EngineCore pid=372) INFO 12-10 04:47:19 [backends.py:391] Compiling a graph for compile range (1, 16384) takes 50.59 s
+(EngineCore pid=372) INFO 12-10 04:47:27 [backends.py:916] collected artifacts: 30 entries, 25 artifacts, 77612686 bytes total
+(EngineCore pid=372) INFO 12-10 04:47:27 [decorators.py:717] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/cef7f98b2c7adbadb682dbe99a4b7624fcae3191d95babfa718f3aa557d97850/rank_0_0/model
+(EngineCore pid=372) INFO 12-10 04:47:27 [monitor.py:53] torch.compile took 71.52 s in total
+(EngineCore pid=372) INFO 12-10 04:47:27 [mamba_mixer2.py:613] Warming up Mamba2 SSD Triton kernels...
+(EngineCore pid=372) WARNING 12-10 04:48:29 [fused_moe.py:1163] Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/configs/E=128,N=1856,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433] EngineCore failed to start.
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433] Traceback (most recent call last):
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1395, in run_engine_core
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return func(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1151, in __init__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     super().__init__(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 151, in __init__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return func(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 309, in _initialize_kv_caches
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/executor/abstract.py", line 150, in determine_available_memory
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.collective_rpc("determine_available_memory")
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/executor/uniproc_executor.py", line 103, in collective_rpc
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/serial_utils.py", line 508, in run_method
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return func(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return func(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py", line 626, in determine_available_memory
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     self.model_runner.profile_run(randomize_inputs=self.randomize_dummy_inputs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return func(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 973, in profile_run
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     hidden_states, sample_hidden_states = self._dummy_run(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]                                           ^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return func(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/eplb_utils.py", line 27, in wrapper
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     result = fn(self, *args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]              ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 861, in _dummy_run
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     self.execute_model(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return func(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 2007, in execute_model
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     model_output = self.model(**model_inputs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return forward_call(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/models/eka_v1.py", line 965, in forward
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.model(input_ids, positions, intermediate_tensors, inputs_embeds)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/compilation/decorators.py", line 679, in __call__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     output = self.aot_compiled_fn(self, *args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/aot_compile.py", line 244, in __call__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.fn(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/models/eka_v1.py", line 796, in forward
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     def forward(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/compilation/caching.py", line 224, in __call__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.optimized_call(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "<string>", line 155, in execution_fn
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/compilation/cuda_graph.py", line 256, in __call__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.runnable(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/compilation/piecewise_backend.py", line 379, in __call__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return range_entry.runnable(*args)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_inductor/standalone_compile.py", line 321, in __call__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.inner_fn(*args)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/aot_compile_types.py", line 221, in __call__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.compiled_fn(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1446, in _fn
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return fn(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_functorch/aot_autograd.py", line 1277, in forward
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return compiled_fn(full_args)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1141, in runtime_wrapper
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     result = _codegen_runtime_wrapper(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]              ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/subclass_codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2548, in __call__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.compiled_fn(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_inductor/output_code.py", line 763, in __call__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.current_callable(inputs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/cef7f98b2c7adbadb682dbe99a4b7624fcae3191d95babfa718f3aa557d97850/inductor_cache/7a/c7aiosb7sihxcrjrhkid2tlb46a3qaahmnv3mxkuylmn5rtjan46.py", line 1894, in call
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     buf24 = torch.ops.vllm.moe_forward_shared.default(buf22, buf21, buf23, None, arg13_1, 0)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 875, in __call__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self._op(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_compile.py", line 54, in inner
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return disable_fn(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1446, in _fn
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return fn(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 432, in __torch_dispatch__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     res = func(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]           ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 875, in __call__
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self._op(*args, **kwargs)
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 165, in _moe_forward_shared
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     layer._forward_impl(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 921, in _forward_impl
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     shared_output, hidden_states = self._apply_quant_method(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 633, in _apply_quant_method
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     fused_out = self.routed_experts.forward_modular(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/routed_experts.py", line 1278, in forward_modular
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.quant_method.apply(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/quantization/online/moe_base.py", line 172, in apply
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.moe_kernel.apply(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1744, in apply
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     return self.impl.apply(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1509, in apply
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     fused_out = self._fused_experts(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]                 ^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1342, in _fused_experts
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     unfinalized = self.fused_experts.apply(
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]   File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/experts/triton_moe.py", line 400, in apply
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]     assert self.quant_dtype is None and lora_context is None
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=372) ERROR 12-10 04:48:29 [core.py:1433] AssertionError
+Process EngineCore:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1437, in run_engine_core
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1395, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1151, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 151, in __init__
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 309, in _initialize_kv_caches
+    available_gpu_memory = self.model_executor.determine_available_memory()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/executor/abstract.py", line 150, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/executor/uniproc_executor.py", line 103, in collective_rpc
+    result = run_method(self.driver_worker, method, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/serial_utils.py", line 508, in run_method
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py", line 626, in determine_available_memory
+    self.model_runner.profile_run(randomize_inputs=self.randomize_dummy_inputs)
+  File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 973, in profile_run
+    hidden_states, sample_hidden_states = self._dummy_run(
+                                          ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/eplb_utils.py", line 27, in wrapper
+    result = fn(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 861, in _dummy_run
+    self.execute_model(
+  File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 2007, in execute_model
+    model_output = self.model(**model_inputs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/models/eka_v1.py", line 965, in forward
+    return self.model(input_ids, positions, intermediate_tensors, inputs_embeds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/compilation/decorators.py", line 679, in __call__
+    output = self.aot_compiled_fn(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/aot_compile.py", line 244, in __call__
+    return self.fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/models/eka_v1.py", line 796, in forward
+    def forward(
+  File "/usr/local/lib/python3.11/site-packages/vllm/compilation/caching.py", line 224, in __call__
+    return self.optimized_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 155, in execution_fn
+  File "/usr/local/lib/python3.11/site-packages/vllm/compilation/cuda_graph.py", line 256, in __call__
+    return self.runnable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/compilation/piecewise_backend.py", line 379, in __call__
+    return range_entry.runnable(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_inductor/standalone_compile.py", line 321, in __call__
+    return self.inner_fn(*args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/aot_compile_types.py", line 221, in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1446, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_functorch/aot_autograd.py", line 1277, in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1141, in runtime_wrapper
+    result = _codegen_runtime_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/subclass_codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+  File "/usr/local/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2548, in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_inductor/output_code.py", line 763, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/cef7f98b2c7adbadb682dbe99a4b7624fcae3191d95babfa718f3aa557d97850/inductor_cache/7a/c7aiosb7sihxcrjrhkid2tlb46a3qaahmnv3mxkuylmn5rtjan46.py", line 1894, in call
+    buf24 = torch.ops.vllm.moe_forward_shared.default(buf22, buf21, buf23, None, arg13_1, 0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 875, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1446, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 432, in __torch_dispatch__
+    res = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/_ops.py", line 875, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 165, in _moe_forward_shared
+    layer._forward_impl(
+  File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 921, in _forward_impl
+    shared_output, hidden_states = self._apply_quant_method(
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 633, in _apply_quant_method
+    fused_out = self.routed_experts.forward_modular(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/routed_experts.py", line 1278, in forward_modular
+    return self.quant_method.apply(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/quantization/online/moe_base.py", line 172, in apply
+    return self.moe_kernel.apply(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1744, in apply
+    return self.impl.apply(
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1509, in apply
+    fused_out = self._fused_experts(
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/modular_kernel.py", line 1342, in _fused_experts
+    unfinalized = self.fused_experts.apply(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/experts/triton_moe.py", line 400, in apply
+    assert self.quant_dtype is None and lora_context is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+(MainProcess pid=352) INFO 12-10 04:48:29 [utils.py:638] [shutdown] Process manager: send sigterm to process EngineCore
+Traceback (most recent call last):
+  File "/tmp/child.py", line 13, in <module>
+    llm = LLM(**kw)
+          ^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/entrypoints/llm.py", line 344, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/llm_engine.py", line 185, in from_engine_args
+    return cls(
+           ^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/llm_engine.py", line 111, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core_client.py", line 126, in make_client
+    return SyncMPClient(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core_client.py", line 917, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core_client.py", line 674, in __init__
+    with launch_core_engines(
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/utils.py", line 1268, in launch_core_engines
+    wait_for_engine_startup(
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/utils.py", line 1348, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+!! fp8 failed (exit 1)
+======================================================================
+experts_int8
+======================================================================
+(MainProcess pid=573) INFO 12-10 04:48:41 [api_utils.py:286] non-default args: {'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 2112, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 100, 'disable_log_stats': True, 'quantization': 'experts_int8', 'model': '/vol/repo'}
+(MainProcess pid=573) INFO 12-10 04:48:41 [model.py:699] Resolved architecture: EkaV1ForCausalLM
+(MainProcess pid=573) INFO 12-10 04:48:41 [model.py:2109] Using max model len 2112
+(MainProcess pid=573) INFO 12-10 04:48:41 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=573) INFO 12-10 04:48:42 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=594) INFO 12-10 04:48:46 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='/vol/repo', speculative_config=None, tokenizer='/vol/repo', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2112, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=experts_int8, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/vol/repo, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 100, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 200, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=594) INFO 12-10 04:48:47 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_ce56d51b6ad548888b6194a2c4fd16e8 backend=nccl
+(EngineCore pid=594) INFO 12-10 04:48:47 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(EngineCore pid=594) INFO 12-10 04:48:47 [gpu_worker.py:479] Using V2 Model Runner
+(EngineCore pid=594) INFO 12-10 04:48:48 [model_runner.py:375] Loading model from scratch...
+(EngineCore pid=594) INFO 12-10 04:48:48 [int8.py:166] Using TRITON Int8 MoE backend out of potential backends: ['TRITON', 'HUMMING', 'CPU'].
+(EngineCore pid=594) INFO 12-10 04:48:49 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+(EngineCore pid=594) INFO 12-10 04:48:49 [selector.py:207] Using FLASH_ATTN MLA prefill backend.
+(EngineCore pid=594) INFO 12-10 04:48:49 [deep_gemm.py:197] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(EngineCore pid=594) INFO 12-10 04:48:49 [deep_gemm.py:224] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+(EngineCore pid=594) INFO 12-10 04:48:49 [deep_gemm.py:136] DeepGEMM E8M0 enabled on current platform.
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(EngineCore pid=594) INFO 12-10 04:48:50 [weight_utils.py:1063] Filesystem type for checkpoints: 9P. Checkpoint size: 48.99 GiB. Available RAM: 837.59 GiB.
+(EngineCore pid=594) INFO 12-10 04:48:50 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(EngineCore pid=594) INFO 12-10 04:48:51 [int8.py:301] Using MoEPrepareAndFinalizeNoDPEPModular
+[rank0]:[W1210 04:49:03.231779667 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.233065880 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.234298360 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.236181026 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.237506034 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.238698040 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.239931841 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.241099211 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.242456939 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.243810162 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.245052193 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.246350760 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.247722664 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.248999033 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.250294798 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.251580260 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.252745155 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.253855777 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.255182069 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.256330845 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.257573989 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.258770421 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.259982005 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.261269453 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.262584305 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.263833892 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.265142651 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.266390697 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.267679699 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.268976386 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.270262326 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.271493282 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.272786892 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.273956356 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.275161684 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.276300829 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.277465136 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.278622884 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.279779065 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.281078639 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.282261276 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.283592319 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.284935373 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.286198456 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.288397971 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.292860413 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.294122051 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.295268391 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.296445586 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.311184615 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.323098753 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.324477046 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.325703206 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.326926893 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.328077844 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.329251993 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.330479680 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.331643914 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.332831091 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.334111117 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.335503998 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.336638196 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.337834331 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.338981089 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.340119010 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.342202249 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.344769269 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.348271964 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.350052936 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.353127036 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.358162803 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.361100900 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.365077198 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.368071592 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.369607512 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.373005405 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.374843944 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.376858575 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.378101586 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.379271066 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.380494517 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.381745001 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.382977506 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.384247956 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.385503573 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.386838229 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.388046680 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.389184864 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.396726819 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.424051855 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.441269419 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.442618935 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.444997232 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.446267750 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.447444281 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.448596950 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.449745863 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.451483049 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.452705246 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.454503962 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.457543295 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.458851243 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.473727156 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.479200279 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.481194082 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.482497140 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.483768068 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.486225754 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.488578193 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.490148169 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.491364527 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.492499950 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.494352034 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.497682088 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.498932844 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.500182896 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.501395440 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.504191139 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.506258213 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.507441949 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.508577059 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.509731789 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.511609962 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.516040356 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.517238712 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.518416623 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.519611686 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.522428978 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.524627914 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.525963772 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.527327112 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.534339029 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.535673580 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.541692632 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.548767003 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.550151185 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.551323678 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.552447306 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.553603556 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.555044492 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.556275569 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.557364913 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.558469943 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.559523632 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.560639688 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.561711090 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.562798808 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.563828260 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.564940667 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.565996148 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.567196969 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.568305343 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.569478918 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.570603007 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.571696502 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.572740855 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.573851118 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.574916058 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.576065624 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.577107416 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.578279197 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.579394700 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.580554258 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.581664896 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.582786999 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.584046576 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.585299931 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.586445955 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.587729295 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.588960795 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.590223272 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.591458090 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.592690448 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.593913293 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.595070586 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.596217655 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.597369645 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.598555504 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.599700306 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.600749303 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.601857236 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.602912973 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.604777396 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.605932977 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.607035512 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.608186513 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.610367021 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.611853981 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.613307416 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.617169737 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.623529823 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.626358344 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.633260969 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.635456595 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.637294650 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.639550203 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.648433841 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.649992891 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.652996155 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.655579394 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.656753956 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.657885023 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.659028972 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.660119376 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.661247136 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.662574558 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.663708963 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.664830961 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.665990691 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.667091670 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.668176302 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.669459941 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.670613115 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.671673920 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.672923767 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.674036640 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.675300443 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.676365183 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.678300728 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.679783807 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.681160242 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.682352681 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.683556354 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.684699584 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.685823042 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.686923908 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.688071847 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.689197820 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.690309092 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.691593842 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.692791334 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.693945192 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.695122674 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.696259698 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.096324711 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 639631360 bytes (free: 15859712, total: 85031190528).
+[rank0]:[W1210 04:49:03.100909743 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 320864256 bytes (free: 26345472, total: 85031190528).
+[rank0]:[W1210 04:49:03.104658896 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.105808586 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.107116511 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.108348007 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.109596081 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.110641940 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.111836878 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.112925636 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.114159224 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.115257986 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.116501166 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.117594750 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.118738942 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.119753659 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.120975954 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.122188792 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.123490063 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.124674878 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.126000085 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.127167267 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.128470156 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.129628184 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.130963538 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.132048816 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.133259621 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.134387631 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.135597989 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.136641217 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.137774567 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.138801644 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.139945685 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.140951927 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.142187438 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.143275817 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.144585689 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.145739992 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.146934979 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.148040889 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.149251364 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.150312835 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.151542379 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.152646960 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.153959701 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.155151511 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.156456253 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.157637665 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.158789634 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.159869224 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.161242573 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.162332058 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.163557742 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.164628425 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.165825110 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.167309575 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.168576867 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.169776479 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.171249903 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.176438048 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.177651878 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.178763888 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.180112037 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.181161138 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.182319493 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.183324831 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.184490457 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.185661686 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:03.186978480 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.187963877 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.189099806 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.190105500 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.191223007 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.192240256 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.193444641 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.194444791 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.195598844 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.196608844 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.197777432 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.198855725 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.200001755 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.200987365 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.202169933 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.203209563 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.204389748 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.205468646 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.206637387 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.207779954 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.209025686 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.210212266 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.211496836 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.212755606 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.213919271 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.214990380 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.216158895 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.217198397 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.218479571 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.219641212 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.220907121 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.221941945 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.223123097 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.224126310 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.225312679 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.226381711 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.227557432 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.228641232 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.229820703 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.230990584 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.232275676 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.233426468 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.234627493 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.235810766 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.237111257 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.238255600 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.239660611 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.240701401 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.241843456 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.242884854 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.244042035 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.245107248 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.246217089 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.247215980 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.248452431 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.249501474 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.250718901 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.251731903 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.252886905 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.253939586 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.255115763 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.256182196 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.257343363 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.258383290 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.259568308 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.260621509 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.261772890 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.262805554 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.263992181 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.265056444 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.266237601 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.268959031 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.270248631 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.271350761 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.274986054 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.278743534 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.282826003 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.284730599 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.286019193 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.287182607 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.291214264 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.292866746 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.295260319 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.300182103 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.302266324 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.303723172 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.304960970 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.306010931 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.307168211 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.308191997 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.309376463 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.310472600 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.311658020 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.312669538 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.313844748 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.314881406 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.316099188 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.317111750 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.318312308 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.319379152 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.322873257 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.324065671 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.325270413 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.326317107 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.327498605 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.328531900 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.329681360 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.330695036 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.332835144 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.335261605 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.336514094 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.337634675 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.338824555 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.339863456 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.341070771 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.342195082 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.343486031 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.344542900 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.345726410 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.346770035 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.347961573 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.349002116 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.350168009 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.351211678 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.352368697 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.353427308 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.354639539 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.355724075 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.356869607 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.357997559 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.359196196 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.360286250 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.361468727 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.362548638 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.363691970 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.364727389 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.365961648 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.367041218 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.368300538 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.369418725 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.370746393 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.372068254 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.373292646 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.374339125 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.375567398 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.376654089 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.377866850 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.378887753 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.380103878 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.381206082 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.382418642 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.383498176 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.384699286 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.385793803 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.392914985 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.410181095 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.416564334 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.417806296 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.455367129 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.456670274 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.458160549 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.460295594 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.461591237 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.462711671 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.463989635 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.465078270 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.466833547 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.468003304 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.471591109 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.472802848 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.474194095 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.475273444 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.477781605 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.481204303 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.482571330 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.483692518 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.484937726 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.486159260 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.490696267 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.494344390 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.499113859 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.500623163 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.508088674 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.512130596 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.516283988 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.517401138 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.522022718 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+[rank0]:[W1210 04:49:04.525472244 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20054016, total: 85031190528).
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:14<00:00, 14.66s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:14<00:00, 14.66s/it]
+
+(EngineCore pid=594) INFO 12-10 04:49:05 [default_loader.py:484] Loading weights took 15.62 seconds
+(EngineCore pid=594) INFO 12-10 04:49:07 [model_runner.py:407] Model loading took 26.87 GiB memory and 19.314492 seconds
+(EngineCore pid=594) INFO 12-10 04:49:07 [topk_topp_sampler.py:96] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(EngineCore pid=594) INFO 12-10 04:49:07 [interface.py:989] Setting attention block size to 1792 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=594) INFO 12-10 04:49:07 [interface.py:1013] Padding mamba page size by 5.66% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=594) INFO 12-10 04:49:07 [utils.py:343] Using LBNHC KV cache layout.
+(EngineCore pid=594) INFO 12-10 04:49:15 [backends.py:1090] Using cache directory: /root/.cache/vllm/torch_compile_cache/4b19584188/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=594) INFO 12-10 04:49:15 [backends.py:1151] Dynamo bytecode transform time: 6.43 s
+/usr/local/lib/python3.11/site-packages/torch/_inductor/compile_fx.py:321: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+(EngineCore pid=594) INFO 12-10 04:49:42 [backends.py:391] Compiling a graph for compile range (1, 16384) takes 27.01 s
+(EngineCore pid=594) INFO 12-10 04:49:46 [backends.py:916] collected artifacts: 30 entries, 25 artifacts, 32694913 bytes total
+(EngineCore pid=594) INFO 12-10 04:49:46 [decorators.py:717] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/b2a2263d9ee27d98319a5ddccb941febf07f9f48f88d0090a31c2872df712fd4/rank_0_0/model
+(EngineCore pid=594) INFO 12-10 04:49:46 [monitor.py:53] torch.compile took 37.28 s in total
+(EngineCore pid=594) INFO 12-10 04:49:46 [mamba_mixer2.py:613] Warming up Mamba2 SSD Triton kernels...
+(EngineCore pid=594) WARNING 12-10 04:50:45 [fused_moe.py:1163] Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/configs/E=128,N=1856,device_name=NVIDIA_H100_80GB_HBM3,dtype=int8_w8a16.json
+(EngineCore pid=594) INFO 12-10 04:50:47 [monitor.py:81] Initial profiling/warmup run took 61.44 s
+(EngineCore pid=594) WARNING 12-10 04:50:49 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+(EngineCore pid=594) INFO 12-10 04:50:49 [ssu_dispatch.py:504] Using triton Mamba SSU backend.
+
+[1ACapturing CUDA graphs (PIECEWISE):   0%|          | 0/29 [00:00<?, ?it/s]
+(EngineCore pid=594) INFO 12-10 04:50:51 [mamba_ssm.py:96] Using SSM config from /usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/mamba/ops/configs/selective_state_update/headdim=64,dstate=128,device_name=NVIDIA_H100_80GB_HBM3,cache_dtype=float16.json for selective_state_update.
+[1ACapturing CUDA graphs (PIECEWISE):   3%|▎         | 1/29 [00:01<00:39,  1.40s/it]
+[1ACapturing CUDA graphs (PIECEWISE):   7%|▋         | 2/29 [00:02<00:26,  1.01it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  10%|█         | 3/29 [00:03<00:25,  1.01it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  14%|█▍        | 4/29 [00:03<00:18,  1.38it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  17%|█▋        | 5/29 [00:03<00:15,  1.51it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  21%|██        | 6/29 [00:04<00:11,  1.96it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  24%|██▍       | 7/29 [00:04<00:09,  2.21it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  28%|██▊       | 8/29 [00:05<00:10,  2.08it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  31%|███       | 9/29 [00:05<00:08,  2.35it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  34%|███▍      | 10/29 [00:06<00:14,  1.33it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  38%|███▊      | 11/29 [00:07<00:10,  1.67it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  41%|████▏     | 12/29 [00:07<00:08,  1.96it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  45%|████▍     | 13/29 [00:07<00:06,  2.46it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  48%|████▊     | 14/29 [00:08<00:09,  1.61it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  52%|█████▏    | 15/29 [00:09<00:10,  1.39it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  55%|█████▌    | 16/29 [00:09<00:07,  1.76it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  59%|█████▊    | 17/29 [00:09<00:05,  2.27it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  62%|██████▏   | 18/29 [00:10<00:03,  2.83it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  66%|██████▌   | 19/29 [00:11<00:05,  1.87it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  69%|██████▉   | 20/29 [00:11<00:03,  2.33it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  72%|███████▏  | 21/29 [00:11<00:02,  2.90it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  76%|███████▌  | 22/29 [00:11<00:02,  3.50it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  79%|███████▉  | 23/29 [00:12<00:02,  2.17it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  83%|████████▎ | 24/29 [00:12<00:02,  2.36it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  86%|████████▌ | 25/29 [00:12<00:01,  2.81it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  90%|████████▉ | 26/29 [00:13<00:00,  3.43it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  93%|█████████▎| 27/29 [00:13<00:00,  2.28it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  97%|█████████▋| 28/29 [00:14<00:00,  2.89it/s]
+[1ACapturing CUDA graphs (PIECEWISE): 100%|██████████| 29/29 [00:15<00:00,  1.77it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 29/29 [00:15<00:00,  1.92it/s]
+
+[1ACapturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:00<00:00,  8.45it/s]
+[1ACapturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  9.02it/s]
+[1ACapturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  8.92it/s]
+(EngineCore pid=594) INFO 12-10 04:51:05 [model_runner.py:1087] Graph capturing finished in 16 secs, took 0.46 GiB
+(EngineCore pid=594) INFO 12-10 04:51:06 [gpu_worker.py:692] Available KV cache memory: 40.05 GiB
+(EngineCore pid=594) INFO 12-10 04:51:06 [gpu_worker.py:707] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8925 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9075. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=594) WARNING 12-10 04:51:06 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+(EngineCore pid=594) INFO 12-10 04:51:06 [kv_cache_utils.py:2464] GPU KV cache size: 2,199,296 tokens, Maximum concurrency for 2,112 tokens per request: 1041.33x
+(EngineCore pid=594) INFO 12-10 04:51:06 [kernel_warmup.py:172] JIT kernel warmup starting.
+(EngineCore pid=594) INFO 12-10 04:51:06 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=594) INFO 12-10 04:51:06 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(EngineCore pid=594) INFO 12-10 04:51:06 [kernel_warmup.py:437] Using FlashInfer autotune cache file: /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/90a/1cf8f5a945d9d2fa137745d216a9d46d84148bd194f1c4cbf2a252f0c0c41723/autotune_configs.json
+2026-12-10 04:51:06,962 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=594) INFO 12-10 04:51:06 [kernel_warmup.py:359] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384).
+2026-12-10 04:51:07,039 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-10 04:51:07,126 - INFO - autotuner.py:3554 - flashinfer.jit: [Autotuner]: Saved 0 configs to /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/90a/1cf8f5a945d9d2fa137745d216a9d46d84148bd194f1c4cbf2a252f0c0c41723/autotune_configs.json (0 new, 0 from previous config)
+
+[1ACapturing CUDA graphs (PIECEWISE):   0%|          | 0/29 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (PIECEWISE):   3%|▎         | 1/29 [00:00<00:10,  2.70it/s]
+[1ACapturing CUDA graphs (PIECEWISE):   7%|▋         | 2/29 [00:00<00:08,  3.21it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  10%|█         | 3/29 [00:00<00:06,  3.89it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  14%|█▍        | 4/29 [00:01<00:07,  3.36it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  17%|█▋        | 5/29 [00:01<00:06,  3.72it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  21%|██        | 6/29 [00:01<00:06,  3.56it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  24%|██▍       | 7/29 [00:02<00:08,  2.69it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  28%|██▊       | 8/29 [00:02<00:07,  2.71it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  31%|███       | 9/29 [00:02<00:06,  3.18it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  34%|███▍      | 10/29 [00:03<00:05,  3.18it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  38%|███▊      | 11/29 [00:03<00:05,  3.54it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  41%|████▏     | 12/29 [00:03<00:04,  3.47it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  45%|████▍     | 13/29 [00:03<00:04,  3.93it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  48%|████▊     | 14/29 [00:04<00:04,  3.52it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  52%|█████▏    | 15/29 [00:04<00:03,  4.15it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  55%|█████▌    | 16/29 [00:04<00:02,  4.71it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  59%|█████▊    | 17/29 [00:04<00:02,  5.14it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  62%|██████▏   | 18/29 [00:04<00:01,  5.91it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  66%|██████▌   | 19/29 [00:04<00:01,  6.52it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  69%|██████▉   | 20/29 [00:05<00:01,  6.43it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  72%|███████▏  | 21/29 [00:05<00:01,  6.83it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  76%|███████▌  | 22/29 [00:05<00:00,  7.36it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  79%|███████▉  | 23/29 [00:05<00:00,  7.80it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  83%|████████▎ | 24/29 [00:05<00:00,  7.25it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  86%|████████▌ | 25/29 [00:05<00:00,  6.65it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  90%|████████▉ | 26/29 [00:05<00:00,  6.45it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  93%|█████████▎| 27/29 [00:06<00:00,  4.90it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  97%|█████████▋| 28/29 [00:06<00:00,  5.26it/s]
+[1ACapturing CUDA graphs (PIECEWISE): 100%|██████████| 29/29 [00:06<00:00,  5.56it/s]
+[1ACapturing CUDA graphs (PIECEWISE): 100%|██████████| 29/29 [00:06<00:00,  4.46it/s]
+
+[1ACapturing CUDA graphs (FULL):   0%|          | 0/16 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (FULL):   6%|▋         | 1/16 [00:00<00:01,  9.29it/s]
+[1ACapturing CUDA graphs (FULL):  12%|█▎        | 2/16 [00:00<00:01,  9.01it/s]
+[1ACapturing CUDA graphs (FULL):  19%|█▉        | 3/16 [00:00<00:01,  9.28it/s]
+[1ACapturing CUDA graphs (FULL):  31%|███▏      | 5/16 [00:00<00:01,  9.36it/s]
+[1ACapturing CUDA graphs (FULL):  38%|███▊      | 6/16 [00:00<00:01,  9.37it/s]
+[1ACapturing CUDA graphs (FULL):  44%|████▍     | 7/16 [00:00<00:00,  9.29it/s]
+[1ACapturing CUDA graphs (FULL):  50%|█████     | 8/16 [00:00<00:00,  9.42it/s]
+[1ACapturing CUDA graphs (FULL):  56%|█████▋    | 9/16 [00:00<00:00,  9.40it/s]
+[1ACapturing CUDA graphs (FULL):  62%|██████▎   | 10/16 [00:01<00:00,  8.53it/s]
+[1ACapturing CUDA graphs (FULL):  69%|██████▉   | 11/16 [00:01<00:00,  7.70it/s]
+[1ACapturing CUDA graphs (FULL):  75%|███████▌  | 12/16 [00:01<00:00,  6.94it/s]
+[1ACapturing CUDA graphs (FULL):  81%|████████▏ | 13/16 [00:01<00:00,  6.69it/s]
+[1ACapturing CUDA graphs (FULL):  88%|████████▊ | 14/16 [00:01<00:00,  7.04it/s]Capturing CUDA graphs (FULL): 100%|██████████| 16/16 [00:01<00:00,  8.24it/s]Capturing CUDA graphs (FULL): 100%|██████████| 16/16 [00:01<00:00,  8.31it/s]
+(EngineCore pid=594) INFO 12-10 04:51:33 [model_runner.py:1087] Graph capturing finished in 10 secs, took 0.25 GiB
+(EngineCore pid=594) INFO 12-10 04:51:33 [gpu_worker.py:892] CUDA graph pool memory: 0.25 GiB (actual), 0.59 GiB (estimated), difference: 0.34 GiB (134.2%).
+(EngineCore pid=594) INFO 12-10 04:51:33 [gpu_worker.py:955] Free memory on device (78.68/79.19 GiB) on startup. Desired GPU memory utilization is (0.9, 71.27 GiB). Actual usage is 28.28 GiB for consumed memory (weights + non-torch), 2.95 GiB for peak activation, and 0.25 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=42570784052` (39.65 GiB) to fit into requested memory, or `--kv-cache-memory=50521369088` (47.05 GiB) to fully utilize gpu memory. Current kv cache memory in use is 40.05 GiB.
+(EngineCore pid=594) INFO 12-10 04:51:34 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=594) INFO 12-10 04:51:34 [core.py:373] init engine (profile, create kv cache, warmup model) took 147.07 s (compilation: 37.28 s)
+(EngineCore pid=594) INFO 12-10 04:51:34 [kv_cache_utils.py:772] kv cache group sizes [2112, 2112, 2112, 2112, 1792]
+(EngineCore pid=594) INFO 12-10 04:51:34 [kv_cache_utils.py:773] kv lcm block sizes 59136
+(EngineCore pid=594) INFO 12-10 04:51:34 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=573) INFO 12-10 04:51:37 [hf.py:646] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+[experts_int8] engine loaded in 177 s
+(EngineCore pid=594) WARNING 12-10 04:51:38 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _causal_conv1d_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=594) WARNING 12-10 04:51:38 [jit_monitor.py:140] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[experts_int8] batch   1 | 4.080 ms/step | 245 tok/s
+[experts_int8] batch   8 | 6.39 ms/step | 1211 tok/s aggregate
+[experts_int8] batch  32 | 9.41 ms/step | 3176 tok/s aggregate
+[experts_int8] batch 100 | 14.49 ms/step | 6073 tok/s aggregate
+[experts_int8] teacher-forced agreement with vLLM bf16 refs: 97.34% | low_entropy 97.81% high_entropy 96.88%
+(MainProcess pid=573) INFO 12-10 04:53:27 [utils.py:638] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=594) INFO 12-10 04:53:27 [core.py:1409] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=594) INFO 12-10 04:53:27 [core.py:1558] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=594) INFO 12-10 04:53:27 [core.py:1589] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=594) INFO 12-10 04:53:27 [core.py:1422] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=573) WARNING 12-10 04:53:28 [core_client.py:809] [shutdown] MPClient: engine core exited unexpectedly; starting cleanup
+(MainProcess pid=573) INFO 12-10 04:53:28 [core_client.py:762] [shutdown] MPClient: start timeout=default
+(MainProcess pid=573) INFO 12-10 04:53:28 [core_client.py:764] [shutdown] MPClient: stopping engine manager
+(MainProcess pid=573) INFO 12-10 04:53:28 [core_client.py:766] [shutdown] MPClient: engine manager stopped
+(MainProcess pid=573) INFO 12-10 04:53:28 [core_client.py:767] [shutdown] MPClient: cleaning up background resources
+(MainProcess pid=573) INFO 12-10 04:53:28 [core_client.py:769] [shutdown] MPClient: complete
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+<modal-run-url>
