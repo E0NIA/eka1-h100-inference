@@ -1,0 +1,101 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function bench.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+== register cap none (launch bound 128) | regs/spill: regs<1,8> 78/0  regs<2,4> 94/0  regs<2,8> 94/0  tma<2,3> 76/0
+  in_proj  (floor 9.4 us): regs1-8 15.2 | regs2-4 21.3 | regs2-6 20.0 | regs2-8 19.6 | tma1-3 16.1 | tma2-2 18.1 | tma2-3 18.9 | tma2-4 20.3
+  expGU    (floor 10.3 us): regs1-8 17.4 | regs2-4 22.4 | regs2-6 22.8 | regs2-8 21.8 | tma1-3 16.3 | tma2-2 19.4 | tma2-3 19.2 | tma2-4 19.5
+  out_proj (floor 3.7 us): regs1-8 10.5 | regs2-4 15.4 | regs2-6 14.3 | regs2-8 13.9 | tma1-3 10.7 | tma2-2 13.3 | tma2-3 n/a(-2) | tma2-4 n/a(-2)
+== register cap 64 | regs/spill: regs<1,8> 65/0  regs<2,4> 83/0  regs<2,8> 94/0  tma<2,3> 80/0
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/eka_gemv_bench2.py", line 224, in bench
+    w = torch.randint(-127, 128, (R, K + 16), dtype=torch.int8, device=dev).view(torch.uint8)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: invalid argument
+Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+For more detailed error information, run with CUDA_LOG_FILE=stderr
+
+Stopping app - uncaught exception raised locally: AcceleratorError("CUDA error: invalid argument\nSearch for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nFor more detailed error information, run with CUDA_LOG_FILE=stderr\n").
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ <local-path> in main              │
+│                                                                             │
+│   242 def main():                                                           │
+│ > 243 │   bench.remote()                                                    │
+│   244                                                                       │
+│                                                                             │
+│ <local-path> │
+│ dal\_object.py:49 in wrapped                                                │
+│                                                                             │
+│    48 │   │   await self.hydrate()                                          │
+│ >  49 │   │   return await method(self, *args, **kwargs)                    │
+│    50                                                                       │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:2115 in remote                                            │
+│                                                                             │
+│   2114 │   │                                                                │
+│ > 2115 │   │   return await self._call_function(args, kwargs)               │
+│   2116                                                                      │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:2050 in _call_function                                    │
+│                                                                             │
+│   2049 │   │                                                                │
+│ > 2050 │   │   return await invocation.run_function()                       │
+│   2051                                                                      │
+│                                                                             │
+│ <local-path> │
+│ dal\_functions.py:527 in run_function                                       │
+│                                                                             │
+│    526 │   │   │   # No more retries left.                                  │
+│ >  527 │   │   │   return await _process_result(                            │
+│    528 │   │   │   │   await_response.output.result, await_response.output. │
+│                                                                             │
+│ <local-path> │
+│ dal\_utils\function_utils.py:572 in _process_result                         │
+│                                                                             │
+│   571 │   │   │                                                             │
+│ > 572 │   │   │   raise exc_with_hints(exc)                                 │
+│   573                                                                       │
+│                                                                             │
+│     ...Remote call to Modal Function (<modal-id>)...     │
+│                                                                             │
+│ /root/eka_gemv_bench2.py:224 in bench                                       │
+│                                                                             │
+│ > 224 w = torch.randint(-127, 128, (R, K + 16), dtype=torch.int8, device=de │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+AcceleratorError: CUDA error: invalid argument
+Search for `cudaErrorInvalidValue' in 
+https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for 
+more information.
+For more detailed error information, run with CUDA_LOG_FILE=stderr
+

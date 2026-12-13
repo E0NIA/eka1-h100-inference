@@ -1,0 +1,114 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+Building image <modal-id>
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install ninja numpy
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting ninja
+  Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+Collecting numpy
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (183 kB)
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 787.6 MB/s  0:00:00
+Installing collected packages: numpy, ninja
+
+Successfully installed ninja-1.13.2 numpy-2.4.6
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 699.07ms
+
+Built image <modal-id> in 4.90s
+
+
+Building image <modal-id>
+
+=> Step 0: FROM base
+
+=> Step 1: ENV CUDA_HOME=/usr/local/cuda
+
+=> Step 2: ENV TORCH_CUDA_ARCH_LIST=9.0
+Saving image...
+Image saved, took 896.49ms
+
+Built image <modal-id> in 2.72s
+
+
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function bench.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+copy bandwidth 2968 GB/s
+== in_proj  10304 x 2688  (27.9 MB per matrix, 10 matrices rotating) | floor 9.4 us
+  regs a=1  512 thr x 1/SM :     14.6 us    1902 GB/s  (64% of copy)  err 2.0e-07
+  regs a=2  512 thr x 1/SM :     18.6 us    1500 GB/s  (51% of copy)  err 2.0e-07
+  regs a=1 1024 thr x 1/SM :     15.8 us    1768 GB/s  (60% of copy)  err 2.0e-07
+  regs a=1  256 thr x 4/SM :     15.0 us    1854 GB/s  (62% of copy)  err 2.0e-07
+  regs a=1  256 thr x 8/SM :     15.2 us    1834 GB/s  (62% of copy)  err 2.0e-07
+  regs a=2  256 thr x 4/SM :     17.6 us    1579 GB/s  (53% of copy)  err 2.0e-07
+  tma  a=2  512 thr x 1/SM :     15.5 us    1801 GB/s  (61% of copy)  err 2.0e-07
+  tma  a=3  512 thr x 1/SM :     15.8 us    1766 GB/s  (59% of copy)  err 2.0e-07
+  tma  a=4  512 thr x 1/SM :     16.0 us    1743 GB/s  (59% of copy)  err 2.0e-07
+  tma  a=6  256 thr x 1/SM :     17.9 us    1559 GB/s  (53% of copy)  err 2.0e-07
+  tma  a=4  256 thr x 2/SM :     17.1 us    1630 GB/s  (55% of copy)  err 2.0e-07
+== expGU  22272 x 1344  (30.3 MB per matrix, 9 matrices rotating) | floor 10.2 us
+  regs a=1  512 thr x 1/SM :     16.3 us    1855 GB/s  (63% of copy)  err 2.3e-07
+  regs a=2  512 thr x 1/SM :     18.0 us    1686 GB/s  (57% of copy)  err 2.3e-07
+  regs a=1 1024 thr x 1/SM :     15.0 us    2017 GB/s  (68% of copy)  err 2.3e-07
+  regs a=1  256 thr x 4/SM :     14.3 us    2116 GB/s  (71% of copy)  err 2.3e-07
+  regs a=1  256 thr x 8/SM :     15.1 us    2008 GB/s  (68% of copy)  err 2.3e-07
+  regs a=2  256 thr x 4/SM :     15.6 us    1944 GB/s  (65% of copy)  err 2.3e-07
+  tma  a=2  512 thr x 1/SM :     15.1 us    2010 GB/s  (68% of copy)  err 2.3e-07
+  tma  a=3  512 thr x 1/SM :     16.0 us    1890 GB/s  (64% of copy)  err 2.3e-07
+  tma  a=4  512 thr x 1/SM :     16.6 us    1820 GB/s  (61% of copy)  err 2.3e-07
+  tma  a=6  256 thr x 1/SM :     17.9 us    1694 GB/s  (57% of copy)  err 2.3e-07
+  tma  a=4  256 thr x 2/SM :     16.8 us    1806 GB/s  (61% of copy)  err 2.3e-07
+== out_proj  2688 x 4096  (11.1 MB per matrix, 24 matrices rotating) | floor 3.7 us
+  regs a=1  512 thr x 1/SM :     10.4 us    1063 GB/s  (36% of copy)  err 3.3e-07
+  regs a=2  512 thr x 1/SM :     10.7 us    1038 GB/s  (35% of copy)  err 3.3e-07
+  regs a=1 1024 thr x 1/SM :      9.8 us    1128 GB/s  (38% of copy)  err 3.3e-07
+  regs a=1  256 thr x 4/SM :     11.1 us     998 GB/s  (34% of copy)  err 3.3e-07
+  regs a=1  256 thr x 8/SM :     11.1 us     992 GB/s  (33% of copy)  err 3.3e-07
+  regs a=2  256 thr x 4/SM :     11.9 us     930 GB/s  (31% of copy)  err 3.3e-07
+  tma  a=2  512 thr x 1/SM :     10.6 us    1041 GB/s  (35% of copy)  err 3.3e-07
+  tma  a=3  512 thr x 1/SM :     10.7 us    1037 GB/s  (35% of copy)  err 3.3e-07
+  tma  a=4  512 thr x 1/SM : n/a (-2)
+  tma  a=6  256 thr x 1/SM :     11.5 us     963 GB/s  (32% of copy)  err 3.3e-07
+  tma  a=4  256 thr x 2/SM :     12.5 us     882 GB/s  (30% of copy)  err 3.3e-07
+== lm_head  256000 x 2688  (692.2 MB per matrix, 2 matrices rotating) | floor 233.2 us
+  regs a=1  512 thr x 1/SM :    232.8 us    2973 GB/s  (100% of copy)  err 3.5e-07
+  regs a=2  512 thr x 1/SM :    232.1 us    2982 GB/s  (100% of copy)  err 3.5e-07
+  regs a=1 1024 thr x 1/SM :    226.1 us    3062 GB/s  (103% of copy)  err 3.5e-07
+  regs a=1  256 thr x 4/SM :    227.2 us    3047 GB/s  (103% of copy)  err 3.5e-07
+  regs a=1  256 thr x 8/SM :    228.8 us    3026 GB/s  (102% of copy)  err 3.5e-07
+  regs a=2  256 thr x 4/SM :    233.6 us    2964 GB/s  (100% of copy)  err 3.5e-07
+  tma  a=2  512 thr x 1/SM :    237.3 us    2918 GB/s  (98% of copy)  err 3.5e-07
+  tma  a=3  512 thr x 1/SM :    240.1 us    2883 GB/s  (97% of copy)  err 3.5e-07
+  tma  a=4  512 thr x 1/SM :    240.9 us    2874 GB/s  (97% of copy)  err 3.5e-07
+  tma  a=6  256 thr x 1/SM :    245.2 us    2823 GB/s  (95% of copy)  err 3.5e-07
+  tma  a=4  256 thr x 2/SM :    241.7 us    2864 GB/s  (96% of copy)  err 3.5e-07
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+<modal-run-url>
