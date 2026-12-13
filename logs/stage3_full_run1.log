@@ -1,0 +1,54 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function run_stage3_spec.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+Stage 3 Spec loaded (dot) in 54.9s | 27.29 GB
+CUDA extension built in 66.4s | max_spill ver=16B draft=16B | nz=[101, 16, 301, 16, 401, 16, 901, 16, 1001, 16, 1301, 16, 1501, 16, 102, 16, 302, 16, 402, 16, 902, 16, 1002, 16, 1302, 16, 1502, 16, 103, 16, 303, 16, 403, 16, 903, 16, 1003, 16, 1303, 16, 1503, 16, 104, 16, 304, 16, 404, 16, 904, 16, 1004, 16, 1304, 16, 1504, 16, 2001, 16, 2004, 16, 2101, 16, 2104, 16, 2204, 16, 2304, 16, 2401, 16]
+DIAG ExactLM | ver[1..4]=[2.894, 4.072, 5.189, 6.768] ms | d0_head[1..4]=[0.176, 0.201, 0.224, 0.248] ms | d1=0.159 d2=0.159 | draft_kept=13621/1295 | cen_dots=8.7us cen_sel=17.2us cen_lm=46.0us
+DIAG ver1/L  | Mamba=41.0us MoE=68.8us MLA=39.7us LM=250.3us (sum=3.014ms)
+DIAG Cen5LM  | ver[1..4]=[2.687, 3.768, 4.937, 6.425] ms | ver_kept=13633/1301
+Parity S3S ExactLM Bayes vs NB=1 NoSpec (2x256): 254/512 (49.61%)
+SPEED-Bench ( 8p) | S3S_NoSpec_W8         |  341.2 tok/s (2.931 ms/tok) | 1.001 tok/pass @ 2.933 ms/pass | acc 0.0% | NB_mix=[1.0, 0.0, 0.0, 0.0]
+[modal-client] 2026-12-12T19:17:58+0000 Modal Client → Modal Worker Heartbeat attempt failed (attempt_dur=77.96, time_since_heartbeat_success=77.96, error=ConnectionError('Deadline exceeded'))
+SPEED-Bench ( 8p) | S3S_NoSpec_Cen5       |  367.3 tok/s (2.722 ms/tok) | 1.001 tok/pass @ 2.725 ms/pass | acc 0.0% | NB_mix=[1.0, 0.0, 0.0, 0.0]
+[modal-client] 2026-12-12T19:19:18+0000 Modal Client → Modal Worker Heartbeat attempt failed (attempt_dur=80.12, time_since_heartbeat_success=158.09, error=ConnectionError('Deadline exceeded'))
+SPEED-Bench (16p) | S3S_Bayes_ExactLM     |  405.4 tok/s (2.467 ms/tok) | 1.789 tok/pass @ 4.413 ms/pass | acc 77.3% | NB_mix=[0.002, 0.979, 0.015, 0.003]
+SPEED-Bench ( 8p) | S3S_Bayes_ExactLM_34  |  409.1 tok/s (2.444 ms/tok) | 1.800 tok/pass @ 4.399 ms/pass | acc 78.8% | NB_mix=[0.001, 0.987, 0.008, 0.003]
+[modal-client] 2026-12-12T19:20:45+0000 Modal Client → Modal Worker Heartbeat attempt failed (attempt_dur=86.49, time_since_heartbeat_success=244.58, error=ConnectionError('Deadline exceeded'))
+SPEED-Bench ( 8p) | S3S_Bayes_ExactLM_28  |  321.1 tok/s (3.114 ms/tok) | 1.522 tok/pass @ 4.739 ms/pass | acc 43.5% | NB_mix=[0.003, 0.816, 0.164, 0.017]
+SPEED-Bench (16p) | S3S_Bayes_Cen5LM      |  438.4 tok/s (2.281 ms/tok) | 1.797 tok/pass @ 4.099 ms/pass | acc 78.0% | NB_mix=[0.003, 0.978, 0.015, 0.005]
+[modal-client] 2026-12-12T19:22:05+0000 Modal Client → Modal Worker Heartbeat attempt failed (attempt_dur=80.24, time_since_heartbeat_success=324.82, error=ConnectionError('Deadline exceeded'))
+SPEED-Bench ( 8p) | S3S_Bayes_Cen10LM     |  449.6 tok/s (2.224 ms/tok) | 1.836 tok/pass @ 4.083 ms/pass | acc 82.2% | NB_mix=[0.001, 0.985, 0.009, 0.004]
+MultiDomain (code   , 8p) | ExactLM |  414.4 tok/s | 1.793 tok/pass @ 4.325 ms/pass | acc 77.9% | mix=[0.0, 0.99, 0.01, 0.0]
+MultiDomain (code   , 8p) | Cen5LM  |  422.0 tok/s | 1.697 tok/pass @ 4.021 ms/pass | acc 68.8% | mix=[0.01, 0.98, 0.01, 0.0]
+MultiDomain (general, 8p) | ExactLM |  398.4 tok/s | 1.732 tok/pass @ 4.347 ms/pass | acc 71.8% | mix=[0.0, 0.98, 0.01, 0.0]
+MultiDomain (general, 8p) | Cen5LM  |  432.7 tok/s | 1.731 tok/pass @ 4.001 ms/pass | acc 72.6% | mix=[0.0, 0.99, 0.01, 0.0]
+[modal-client] 2026-12-12T19:23:15+0000 Modal Client → Modal Worker Heartbeat attempt failed (attempt_dur=70.11, time_since_heartbeat_success=394.92, error=ConnectionError('Deadline exceeded'))
+MultiDomain (math   , 8p) | ExactLM |  420.4 tok/s | 1.810 tok/pass @ 4.305 ms/pass | acc 80.0% | mix=[0.0, 0.98, 0.01, 0.0]
+MultiDomain (math   , 8p) | Cen5LM  |  433.5 tok/s | 1.741 tok/pass @ 4.018 ms/pass | acc 73.0% | mix=[0.01, 0.98, 0.01, 0.0]
+
+FINAL STAGE 3 SPEC SUMMARY: {'spills': [16, 16, 101, 16, 301, 16, 401, 16, 901, 16, 1001, 16, 1301, 16, 1501, 16, 102, 16, 302, 16, 402, 16, 902, 16, 1002, 16, 1302, 16, 1502, 16, 103, 16, 303, 16, 403, 16, 903, 16, 1003, 16, 1303, 16, 1503, 16, 104, 16, 304, 16, 404, 16, 904, 16, 1004, 16, 1304, 16, 1504, 16, 2001, 16, 2004, 16, 2101, 16, 2104, 16, 2204, 16, 2304, 16, 2401, 16], 'diag_exact': [2.8936080932617188, 4.072319984436035, 5.18902587890625, 6.76811408996582, 0.1759626716375351, 0.20122401416301727, 0.22419732809066772, 0.24812400341033936, 0.15862666070461273, 0.1587119996547699, 13621.0, 1295.0, 8.723000064492226, 17.17500016093254, 45.96100002527237, 40.963999927043915, 68.84600222110748, 39.69699889421463, 250.28300285339355], 'diag_cen5': [2.6871540546417236, 3.7679779529571533, 4.937094211578369, 6.424905776977539, 0.17688000202178955, 0.20189465582370758, 0.22529999911785126, 0.24827200174331665, 0.1597466617822647, 0.1606813371181488, 13633.0, 1301.0, 8.697999641299248, 17.19599962234497, 45.96899822354317, 42.31800138950348, 68.50499659776688, 39.05300050973892, 250.95000863075256], 'S3S_NoSpec_W8': {'tok_s': 341.2250239621715, 'ms_tok': 2.9306174218654633, 'tok_pass': 1.0009775171065494, 'ms_pass': 2.9334821505280884, 'acc': 0.0, 'nb_mix': [1.0, 0.0, 0.0, 0.0], 'n_prompts': 8}, 'S3S_NoSpec_Cen5': {'tok_s': 367.3472462076379, 'ms_tok': 2.722219944000244, 'tok_pass': 1.0009775171065494, 'ms_pass': 2.7248809605632944, 'acc': 0.0, 'nb_mix': [1.0, 0.0, 0.0, 0.0], 'n_prompts': 8}, 'S3S_Bayes_ExactLM': {'tok_s': 405.40045314280377, 'ms_tok': 2.466696798801422, 'tok_pass': 1.7892322813148411, 'ms_pass': 4.413493540631484, 'acc': 77.33990147783251, 'nb_mix': [0.002, 0.979, 0.015, 0.003], 'n_prompts': 16}, 'S3S_Bayes_ExactLM_34': {'tok_s': 409.08796588644816, 'ms_tok': 2.4444620311260223, 'tok_pass': 1.7996485061511422, 'ms_pass': 4.399172442659133, 'acc': 78.79444926279271, 'nb_mix': [0.001, 0.987, 0.008, 0.003], 'n_prompts': 8}, 'S3S_Bayes_ExactLM_28': {'tok_s': 321.1167683784922, 'ms_tok': 3.114131987094879, 'tok_pass': 1.521827976964518, 'ms_pass': 4.739173181921094, 'acc': 43.524844720496894, 'nb_mix': [0.003, 0.816, 0.164, 0.017], 'n_prompts': 8}, 'S3S_Bayes_Cen5LM': {'tok_s': 438.4123476358196, 'ms_tok': 2.280957654118538, 'tok_pass': 1.797082373587803, 'ms_pass': 4.099068795116609, 'acc': 77.9890428617467, 'nb_mix': [0.003, 0.978, 0.015, 0.005], 'n_prompts': 16}, 'S3S_Bayes_Cen10LM': {'tok_s': 449.5733730366957, 'ms_tok': 2.224331021308899, 'tok_pass': 1.8355366345507507, 'ms_pass': 4.08284107698017, 'acc': 82.1570357300397, 'nb_mix': [0.001, 0.985, 0.009, 0.004], 'n_prompts': 8}, 'MultiDomain': {'code_ExactLM': {'tok_s': 414.43878018035844, 'tok_pass': 1.7925601750547047, 'ms_pass': 4.325271332655224}, 'code_Cen5LM': {'tok_s': 421.97015661595356, 'tok_pass': 1.696768848384424, 'ms_pass': 4.021063626849562}, 'general_ExactLM': {'tok_s': 398.43829493451614, 'tok_pass': 1.7319238900634248, 'ms_pass': 4.3467806987480175}, 'general_Cen5LM': {'tok_s': 432.71958351695423, 'tok_pass': 1.7311918850380388, 'ms_pass': 4.000724605453891}, 'math_ExactLM': {'tok_s': 420.4014590551804, 'tok_pass': 1.8099867432611578, 'ms_pass': 4.305376930253673}, 'math_Cen5LM': {'tok_s': 433.4617939655142, 'tok_pass': 1.7414965986394557, 'ms_pass': 4.01764728260689}}}
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+<modal-run-url>
