@@ -1,0 +1,157 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Created Function _bake.
+└── ✓ Created Function run.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+
+[1ALoading weights:   0%|          | 0/9910 [00:00<?, ?it/s]
+[1ALoading weights:   1%|          | 67/9910 [00:00<00:16, 583.67it/s]
+[1ALoading weights:   1%|▏         | 145/9910 [00:00<00:14, 691.18it/s]
+[1ALoading weights:   2%|▏         | 215/9910 [00:00<00:30, 316.81it/s]
+[1ALoading weights:   3%|▎         | 262/9910 [00:00<00:35, 275.55it/s]
+[1ALoading weights:   3%|▎         | 326/9910 [00:00<00:27, 344.33it/s]
+[1ALoading weights:   4%|▍         | 372/9910 [00:01<00:30, 307.70it/s]
+[1ALoading weights:   5%|▍         | 446/9910 [00:01<00:24, 394.20it/s]
+[1ALoading weights:   5%|▌         | 516/9910 [00:01<00:20, 462.78it/s]
+[1ALoading weights:   6%|▌         | 572/9910 [00:01<00:23, 405.06it/s]
+[1ALoading weights:   6%|▋         | 620/9910 [00:01<00:22, 408.92it/s]
+[1ALoading weights:   7%|▋         | 666/9910 [00:01<00:23, 397.64it/s]
+[1ALoading weights:   7%|▋         | 710/9910 [00:01<00:25, 357.95it/s]
+[1ALoading weights:   8%|▊         | 758/9910 [00:01<00:23, 383.22it/s]
+[1ALoading weights:   8%|▊         | 799/9910 [00:02<00:26, 342.98it/s]
+[1ALoading weights:   9%|▊         | 843/9910 [00:02<00:26, 347.83it/s]
+[1ALoading weights:   9%|▉         | 893/9910 [00:02<00:25, 359.42it/s]
+[1ALoading weights:  10%|▉         | 961/9910 [00:02<00:20, 436.20it/s]
+[1ALoading weights:  10%|█         | 1027/9910 [00:02<00:18, 469.61it/s]
+[1ALoading weights:  11%|█         | 1106/9910 [00:02<00:16, 550.11it/s]
+[1ALoading weights:  12%|█▏        | 1164/9910 [00:02<00:15, 550.53it/s]
+[1ALoading weights:  12%|█▏        | 1221/9910 [00:03<00:18, 461.75it/s]
+[1ALoading weights:  13%|█▎        | 1271/9910 [00:03<00:18, 460.91it/s]
+[1ALoading weights:  13%|█▎        | 1324/9910 [00:03<00:18, 471.02it/s]
+[1ALoading weights:  14%|█▍        | 1373/9910 [00:03<00:21, 392.63it/s]
+[1ALoading weights:  14%|█▍        | 1416/9910 [00:03<00:22, 379.92it/s]
+[1ALoading weights:  15%|█▍        | 1471/9910 [00:03<00:20, 407.57it/s]
+[1ALoading weights:  15%|█▌        | 1514/9910 [00:03<00:21, 391.85it/s]
+[1ALoading weights:  16%|█▌        | 1569/9910 [00:03<00:19, 428.36it/s]
+[1ALoading weights:  16%|█▋        | 1632/9910 [00:03<00:17, 472.17it/s]
+[1ALoading weights:  17%|█▋        | 1681/9910 [00:04<00:19, 426.77it/s]
+[1ALoading weights:  17%|█▋        | 1726/9910 [00:04<00:19, 409.24it/s]
+[1ALoading weights:  18%|█▊        | 1780/9910 [00:04<00:18, 440.95it/s]
+[1ALoading weights:  19%|█▊        | 1843/9910 [00:04<00:16, 487.66it/s]
+[1ALoading weights:  19%|█▉        | 1894/9910 [00:04<00:17, 468.70it/s]
+[1ALoading weights:  20%|█▉        | 1942/9910 [00:04<00:17, 461.25it/s]
+[1ALoading weights:  20%|██        | 2029/9910 [00:04<00:14, 560.38it/s]
+[1ALoading weights:  21%|██        | 2086/9910 [00:04<00:14, 556.57it/s]
+[1ALoading weights:  22%|██▏       | 2143/9910 [00:05<00:15, 516.49it/s]
+[1ALoading weights:  22%|██▏       | 2196/9910 [00:05<00:15, 500.45it/s]
+[1ALoading weights:  23%|██▎       | 2247/9910 [00:05<00:15, 491.06it/s]
+[1ALoading weights:  23%|██▎       | 2297/9910 [00:05<00:17, 424.16it/s]
+[1ALoading weights:  24%|██▎       | 2342/9910 [00:05<00:18, 398.75it/s]
+[1ALoading weights:  24%|██▍       | 2384/9910 [00:05<00:18, 401.10it/s]
+[1ALoading weights:  24%|██▍       | 2425/9910 [00:05<00:19, 392.75it/s]
+[1ALoading weights:  25%|██▍       | 2465/9910 [00:05<00:21, 338.58it/s]
+[1ALoading weights:  25%|██▌       | 2501/9910 [00:06<00:23, 317.71it/s]
+[1ALoading weights:  26%|██▌       | 2536/9910 [00:06<00:22, 321.88it/s]
+[1ALoading weights:  26%|██▌       | 2581/9910 [00:06<00:21, 347.35it/s]
+[1ALoading weights:  27%|██▋       | 2636/9910 [00:06<00:18, 400.54it/s]
+[1ALoading weights:  27%|██▋       | 2678/9910 [00:06<00:18, 387.91it/s]
+[1ALoading weights:  27%|██▋       | 2722/9910 [00:06<00:17, 402.01it/s]
+[1ALoading weights:  28%|██▊       | 2780/9910 [00:06<00:15, 447.68it/s]
+[1ALoading weights:  29%|██▊       | 2831/9910 [00:06<00:15, 463.42it/s]
+[1ALoading weights:  29%|██▉       | 2878/9910 [00:06<00:17, 405.06it/s]
+[1ALoading weights:  30%|██▉       | 2936/9910 [00:07<00:15, 438.26it/s]
+[1ALoading weights:  30%|███       | 2982/9910 [00:07<00:16, 408.86it/s]
+[1ALoading weights:  31%|███       | 3068/9910 [00:07<00:13, 505.76it/s]
+[1ALoading weights:  32%|███▏      | 3136/9910 [00:07<00:12, 545.87it/s]
+[1ALoading weights:  32%|███▏      | 3192/9910 [00:07<00:13, 481.17it/s]
+[1ALoading weights:  33%|███▎      | 3243/9910 [00:07<00:14, 450.07it/s]
+[1ALoading weights:  33%|███▎      | 3294/9910 [00:07<00:14, 464.35it/s]
+[1ALoading weights:  34%|███▎      | 3342/9910 [00:07<00:14, 467.12it/s]
+[1ALoading weights:  34%|███▍      | 3391/9910 [00:07<00:13, 470.06it/s]
+[1ALoading weights:  35%|███▍      | 3439/9910 [00:08<00:16, 385.47it/s]
+[1ALoading weights:  35%|███▌      | 3494/9910 [00:08<00:15, 425.44it/s]
+[1ALoading weights:  36%|███▌      | 3540/9910 [00:08<00:15, 407.36it/s]
+[1ALoading weights:  36%|███▋      | 3598/9910 [00:08<00:14, 446.90it/s]
+[1ALoading weights:  37%|███▋      | 3645/9910 [00:08<00:16, 372.23it/s]
+[1ALoading weights:  37%|███▋      | 3686/9910 [00:08<00:17, 354.09it/s]
+[1ALoading weights:  38%|███▊      | 3724/9910 [00:08<00:17, 356.08it/s]
+[1ALoading weights:  38%|███▊      | 3770/9910 [00:09<00:16, 382.32it/s]
+[1ALoading weights:  38%|███▊      | 3810/9910 [00:09<00:16, 369.58it/s]
+[1ALoading weights:  39%|███▉      | 3859/9910 [00:09<00:15, 391.89it/s]
+[1ALoading weights:  40%|███▉      | 3918/9910 [00:09<00:13, 440.01it/s]
+[1ALoading weights:  40%|████      | 3967/9910 [00:09<00:13, 450.94it/s]
+[1ALoading weights:  40%|████      | 4013/9910 [00:09<00:14, 409.30it/s]
+[1ALoading weights:  41%|████      | 4064/9910 [00:09<00:13, 431.24it/s]
+[1ALoading weights:  42%|████▏     | 4123/9910 [00:09<00:12, 474.61it/s]
+[1ALoading weights:  42%|████▏     | 4172/9910 [00:09<00:13, 420.66it/s]
+[1ALoading weights:  43%|████▎     | 4236/9910 [00:10<00:12, 460.19it/s]
+[1ALoading weights:  43%|████▎     | 4284/9910 [00:10<00:15, 362.97it/s]
+[1ALoading weights:  44%|████▎     | 4335/9910 [00:10<00:14, 373.73it/s]
+[1ALoading weights:  44%|████▍     | 4376/9910 [00:10<00:15, 363.92it/s]
+[1ALoading weights:  45%|████▍     | 4423/9910 [00:10<00:14, 387.88it/s]
+[1ALoading weights:  45%|████▌     | 4501/9910 [00:10<00:11, 473.79it/s]
+[1ALoading weights:  46%|████▌     | 4551/9910 [00:10<00:12, 423.54it/s]
+[1ALoading weights:  46%|████▋     | 4599/9910 [00:10<00:12, 434.81it/s]
+[1ALoading weights:  47%|████▋     | 4658/9910 [00:11<00:11, 468.32it/s]
+[1ALoading weights:  48%|████▊     | 4711/9910 [00:11<00:10, 478.15it/s]
+[1ALoading weights:  48%|████▊     | 4760/9910 [00:11<00:11, 465.06it/s]
+[1ALoading weights:  49%|████▊     | 4814/9910 [00:11<00:10, 479.59it/s]
+[1ALoading weights:  49%|████▉     | 4863/9910 [00:11<00:12, 403.48it/s]
+[1ALoading weights:  50%|████▉     | 4906/9910 [00:11<00:14, 353.51it/s]
+[1ALoading weights:  50%|████▉     | 4953/9910 [00:11<00:13, 377.96it/s]
+[1ALoading weights:  51%|█████     | 5011/9910 [00:11<00:11, 413.06it/s]
+[1ALoading weights:  51%|█████     | 5055/9910 [00:12<00:12, 392.45it/s]
+[1ALoading weights:  52%|█████▏    | 5112/9910 [00:12<00:11, 429.74it/s]
+[1ALoading weights:  52%|█████▏    | 5169/9910 [00:12<00:10, 461.24it/s]
+[1ALoading weights:  53%|█████▎    | 5217/9910 [00:12<00:11, 425.97it/s]
+[1ALoading weights:  53%|█████▎    | 5291/9910 [00:12<00:09, 483.68it/s]
+[1ALoading weights:  54%|█████▍    | 5345/9910 [00:12<00:09, 496.15it/s]
+[1ALoading weights:  55%|█████▍    | 5412/9910 [00:12<00:08, 543.35it/s]
+[1ALoading weights:  55%|█████▌    | 5470/9910 [00:12<00:08, 545.77it/s]
+[1ALoading weights:  56%|█████▌    | 5526/9910 [00:12<00:08, 497.15it/s]
+[1ALoading weights:  56%|█████▋    | 5577/9910 [00:13<00:09, 472.22it/s]
+[1ALoading weights:  57%|█████▋    | 5626/9910 [00:13<00:09, 436.37it/s]
+[1ALoading weights:  57%|█████▋    | 5677/9910 [00:13<00:09, 450.68it/s]
+[1ALoading weights:  58%|█████▊    | 5729/9910 [00:13<00:09, 463.56it/s]
+[1ALoading weights:  58%|█████▊    | 5777/9910 [00:13<00:09, 433.46it/s]
+[1ALoading weights:  59%|█████▊    | 5822/9910 [00:13<00:09, 428.13it/s]
+[1ALoading weights:  59%|█████▉    | 5866/9910 [00:13<00:09, 424.19it/s]
+[1ALoading weights:  60%|█████▉    | 5914/9910 [00:13<00:09, 431.25it/s]
+[1ALoading weights:  60%|██████    | 5976/9910 [00:14<00:08, 481.65it/s]
+[1ALoading weights:  61%|██████    | 6043/9910 [00:14<00:07, 521.31it/s]
+[1ALoading weights:  62%|██████▏   | 6101/9910 [00:14<00:07, 521.96it/s]
+[1ALoading weights:  62%|██████▏   | 6165/9910 [00:14<00:06, 548.20it/s]
+[1ALoading weights:  85%|████████▍ | 8419/9910 [00:14<00:00, 6803.17it/s]
+[1ALoading weights: 100%|██████████| 9910/9910 [00:14<00:00, 684.24it/s] 
+MoE routers hooked: 23
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+/usr/local/lib/python3.11/site-packages/transformers/modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+/usr/local/lib/python3.11/site-packages/transformers/modeling_attn_mask_utils.py:172: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+distinct experts per verify window (6 = one token): {1: 6.0, 2: 9.64, 3: 12.83}
+2-token union per MoE layer: min 8.78 median 9.48 max 11.21
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-10T00:50:32+0530 Timed out waiting for final app logs.
+✓ App completed. View run at 
+<modal-run-url>
