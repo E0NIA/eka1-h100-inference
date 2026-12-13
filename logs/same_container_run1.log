@@ -1,0 +1,58 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Uploaded <local-path>
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function compare.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+nsys: nsys
+== plain s25 exit 0
+W8 weights loaded in 42.2s | 26.34 GB
+========================================================================================
+S25_FuseShdL2      ( 2p) |  445.0 tok/s (2.247 ms/tok) | max_spill 0B | agree 95.75% | built 39s
+  attrs : mamba_in(77r/0B/3cta), mamba_scan(40r/0B/3cta), mamba_out(64r/0B/4cta), moe_s1(84r/0B/2cta), moe_prep(80r/0B/3cta), moe_shd(78r/0B/3cta), moe_expgu(86r/0B/2cta), moe_expd(62r/0B/2cta), moe_l2(62r/0B/4cta), mla_1(72r/0B/3cta), mla_2(64r/0B/4cta), mla_attn(72r/0B/1cta), mla_merge(72r/0B/1cta), mla_o(64r/0B/4cta), lm_dots(56r/0B/4cta)
+  Mamba : in 16.2 | scan 4.9 | out 6.7 (sum 27.8 us/L)
+  MoE   : s1 15.1 | prep 3.1 | shd 0.0 | expGU 9.8 | expD 15.1 | L2 9.4 (sum 52.5 us/L)
+  MLA   : m1 6.5 | m2 6.5 | attn 6.4 | mg 6.6 | o 6.2 (sum 32.2 us/L)
+  LM    : dots+red 187.5 us 
+ 
+== plain s3 exit 0
+Stage 3 Spec loaded (dot) in 43.6s | 27.29 GB
+CUDA extension built in 72.2s | max_spill ver=16B draft=16B | nz=[101, 16, 301, 16, 401, 16, 901, 16, 1001, 16, 1301, 16, 1501, 16, 102, 16, 302, 16, 402, 16, 902, 16, 1002, 16, 1302, 16, 1502, 16, 103, 16, 303, 16, 403, 16, 903, 16, 1003, 16, 1303, 16, 1503, 16, 104, 16, 304, 16, 404, 16, 904, 16, 1004, 16, 1304, 16, 1504, 16, 2001, 16, 2004, 16, 2101, 16, 2104, 16, 2204, 16, 2304, 16, 2401, 16]
+DIAG ExactLM | ver[1..4]=[2.627, 3.902, 5.066, 6.629] ms | d0_head[1..4]=[0.166, 0.195, 0.218, 0.244] ms | d1=0.151 d2=0.151 | draft_kept=12850/1276 | cen_dots=8.7us cen_sel=17.2us cen_lm=44.4us
+DIAG ver1/L  | Mamba=37.4us MoE=65.1us MLA=38.6us LM=213.7us (sum=2.803ms)
+DIAG Cen5LM  | ver[1..4]=[2.468, 3.581, 4.8, 6.302] ms | ver_kept=12855/1281 
+ 
+== plain s25 exit 0
+W8 weights loaded in 41.9s | 26.34 GB
+========================================================================================
+S25_FuseShdL2      ( 2p) |  444.7 tok/s (2.249 ms/tok) | max_spill 0B | agree 95.85% | built 0s
+  attrs : mamba_in(77r/0B/3cta), mamba_scan(40r/0B/3cta), mamba_out(64r/0B/4cta), moe_s1(84r/0B/2cta), moe_prep(80r/0B/3cta), moe_shd(78r/0B/3cta), moe_expgu(86r/0B/2cta), moe_expd(62r/0B/2cta), moe_l2(62r/0B/4cta), mla_1(72r/0B/3cta), mla_2(64r/0B/4cta), mla_attn(72r/0B/1cta), mla_merge(72r/0B/1cta), mla_o(64r/0B/4cta), lm_dots(56r/0B/4cta)
+  Mamba : in 16.3 | scan 4.9 | out 6.6 (sum 27.8 us/L)
+  MoE   : s1 15.1 | prep 3.0 | shd 0.0 | expGU 9.7 | expD 15.1 | L2 9.3 (sum 52.3 us/L)
+  MLA   : m1 7.1 | m2 6.5 | attn 6.3 | mg 6.8 | o 5.9 (sum 32.7 us/L)
+  LM    : dots+red 186.2 us 
+ 
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+<modal-run-url>

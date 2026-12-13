@@ -1,0 +1,1070 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+Building image <modal-id>
+
+=> Step 0: FROM base
+
+=> Step 1: RUN apt-get update
+Get:1 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  InRelease [1578 B]
+Get:2 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Get:3 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+Get:4 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  Packages [3332 kB]
+Get:5 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:6 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1381 kB]
+Get:7 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:8 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+Get:9 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+Get:10 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8311 kB]
+Get:11 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4659 kB]
+Get:12 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [110 kB]
+Get:13 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1792 kB]
+Get:14 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8613 kB]
+Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4976 kB]
+Get:17 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+Get:18 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1677 kB]
+Get:19 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+Get:20 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+Fetched 53.6 MB in 7s (8235 kB/s)
+Reading package lists...
+
+=> Step 2: RUN apt-get install -y wget gnupg
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  dirmngr gnupg-l10n gnupg-utils gpg gpg-agent gpg-wks-client gpg-wks-server
+  gpgconf gpgsm gpgv libpsl5 publicsuffix
+Suggested packages:
+  dbus-user-session libpam-systemd pinentry-gnome3 tor parcimonie xloadimage
+  scdaemon
+The following NEW packages will be installed:
+  libpsl5 publicsuffix wget
+The following packages will be upgraded:
+  dirmngr gnupg gnupg-l10n gnupg-utils gpg gpg-agent gpg-wks-client
+  gpg-wks-server gpgconf gpgsm gpgv
+11 upgraded, 3 newly installed, 0 to remove and 100 not upgraded.
+Need to get 2774 kB of archives.
+After this operation, 1385 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gpg-wks-client amd64 2.2.27-3ubuntu2.5 [62.7 kB]
+Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 dirmngr amd64 2.2.27-3ubuntu2.5 [293 kB]
+Get:3 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gpg-wks-server amd64 2.2.27-3ubuntu2.5 [57.6 kB]
+Get:4 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gnupg-utils amd64 2.2.27-3ubuntu2.5 [309 kB]
+Get:5 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gpg-agent amd64 2.2.27-3ubuntu2.5 [209 kB]
+Get:6 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gpg amd64 2.2.27-3ubuntu2.5 [519 kB]
+Get:7 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gpgconf amd64 2.2.27-3ubuntu2.5 [94.3 kB]
+Get:8 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gnupg-l10n all 2.2.27-3ubuntu2.5 [54.5 kB]
+Get:9 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gnupg all 2.2.27-3ubuntu2.5 [315 kB]
+Get:10 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gpgsm amd64 2.2.27-3ubuntu2.5 [197 kB]
+Get:11 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gpgv amd64 2.2.27-3ubuntu2.5 [137 kB]
+Get:12 http://archive.ubuntu.com/ubuntu jammy/main amd64 libpsl5 amd64 0.21.0-1.2build2 [58.4 kB]
+Get:13 http://archive.ubuntu.com/ubuntu jammy/main amd64 publicsuffix all 20211207.1025-1 [129 kB]
+Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 wget amd64 1.21.2-2ubuntu1.5 [339 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 2774 kB in 2s (1784 kB/s)
+(Reading database ... 
+[1A(Reading database ... 5%
+[1A(Reading database ... 10%
+[1A(Reading database ... 15%
+[1A(Reading database ... 20%
+[1A(Reading database ... 25%
+[1A(Reading database ... 30%
+[1A(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%
+[1A(Reading database ... 100%(Reading database ... 15088 files and directories currently installed.)
+Preparing to unpack .../00-gpg-wks-client_2.2.27-3ubuntu2.5_amd64.deb ...
+Unpacking gpg-wks-client (2.2.27-3ubuntu2.5) over (2.2.27-3ubuntu2.4) ...
+Preparing to unpack .../01-dirmngr_2.2.27-3ubuntu2.5_amd64.deb ...
+Unpacking dirmngr (2.2.27-3ubuntu2.5) over (2.2.27-3ubuntu2.4) ...
+Preparing to unpack .../02-gpg-wks-server_2.2.27-3ubuntu2.5_amd64.deb ...
+Unpacking gpg-wks-server (2.2.27-3ubuntu2.5) over (2.2.27-3ubuntu2.4) ...
+Preparing to unpack .../03-gnupg-utils_2.2.27-3ubuntu2.5_amd64.deb ...
+Unpacking gnupg-utils (2.2.27-3ubuntu2.5) over (2.2.27-3ubuntu2.4) ...
+Preparing to unpack .../04-gpg-agent_2.2.27-3ubuntu2.5_amd64.deb ...
+Unpacking gpg-agent (2.2.27-3ubuntu2.5) over (2.2.27-3ubuntu2.4) ...
+Preparing to unpack .../05-gpg_2.2.27-3ubuntu2.5_amd64.deb ...
+Unpacking gpg (2.2.27-3ubuntu2.5) over (2.2.27-3ubuntu2.4) ...
+Preparing to unpack .../06-gpgconf_2.2.27-3ubuntu2.5_amd64.deb ...
+Unpacking gpgconf (2.2.27-3ubuntu2.5) over (2.2.27-3ubuntu2.4) ...
+Preparing to unpack .../07-gnupg-l10n_2.2.27-3ubuntu2.5_all.deb ...
+Unpacking gnupg-l10n (2.2.27-3ubuntu2.5) over (2.2.27-3ubuntu2.4) ...
+Preparing to unpack .../08-gnupg_2.2.27-3ubuntu2.5_all.deb ...
+Unpacking gnupg (2.2.27-3ubuntu2.5) over (2.2.27-3ubuntu2.4) ...
+Preparing to unpack .../09-gpgsm_2.2.27-3ubuntu2.5_amd64.deb ...
+Unpacking gpgsm (2.2.27-3ubuntu2.5) over (2.2.27-3ubuntu2.4) ...
+Preparing to unpack .../10-gpgv_2.2.27-3ubuntu2.5_amd64.deb ...
+Unpacking gpgv (2.2.27-3ubuntu2.5) over (2.2.27-3ubuntu2.4) ...
+Setting up gpgv (2.2.27-3ubuntu2.5) ...
+Selecting previously unselected package libpsl5:amd64.
+(Reading database ... 
+[1A(Reading database ... 5%
+[1A(Reading database ... 10%
+[1A(Reading database ... 15%
+[1A(Reading database ... 20%
+[1A(Reading database ... 25%
+[1A(Reading database ... 30%
+[1A(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%
+[1A(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%
+[1A(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15088 files and directories currently installed.)
+Preparing to unpack .../libpsl5_0.21.0-1.2build2_amd64.deb ...
+Unpacking libpsl5:amd64 (0.21.0-1.2build2) ...
+Selecting previously unselected package publicsuffix.
+Preparing to unpack .../publicsuffix_20211207.1025-1_all.deb ...
+Unpacking publicsuffix (20211207.1025-1) ...
+Selecting previously unselected package wget.
+Preparing to unpack .../wget_1.21.2-2ubuntu1.5_amd64.deb ...
+Unpacking wget (1.21.2-2ubuntu1.5) ...
+Setting up libpsl5:amd64 (0.21.0-1.2build2) ...
+Setting up wget (1.21.2-2ubuntu1.5) ...
+Setting up gnupg-l10n (2.2.27-3ubuntu2.5) ...
+Setting up gpgconf (2.2.27-3ubuntu2.5) ...
+Setting up publicsuffix (20211207.1025-1) ...
+Setting up gpg (2.2.27-3ubuntu2.5) ...
+Setting up gnupg-utils (2.2.27-3ubuntu2.5) ...
+Setting up gpg-agent (2.2.27-3ubuntu2.5) ...
+Setting up gpgsm (2.2.27-3ubuntu2.5) ...
+Setting up dirmngr (2.2.27-3ubuntu2.5) ...
+Setting up gpg-wks-server (2.2.27-3ubuntu2.5) ...
+Setting up gpg-wks-client (2.2.27-3ubuntu2.5) ...
+Setting up gnupg (2.2.27-3ubuntu2.5) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.10) ...
+Saving image...
+Image saved, took 895.56ms
+
+Built image <modal-id> in 21.18s
+
+
+Building image <modal-id>
+
+=> Step 0: FROM base
+
+=> Step 1: RUN apt-get update && (apt-get install -y nsight-systems-cli || apt-get install -y cuda-nsight-systems-12-9)
+Hit:1 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  InRelease
+Hit:2 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu jammy InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:5 http://archive.ubuntu.com/ubuntu jammy-backports InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package nsight-systems-cli
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  alsa-topology-conf alsa-ucm-conf dbus fontconfig-config fonts-dejavu-core
+  libapparmor1 libasound2 libasound2-data libbrotli1 libbsd0 libdbus-1-3
+  libdrm-common libdrm2 libegl-mesa0 libegl1 libexpat1 libfontconfig1
+  libfreetype6 libgbm1 libglapi-mesa libglib2.0-0 libglib2.0-data libglvnd0
+  libicu70 libmd0 libnspr4 libnss3 libopengl0 libpng16-16 libwayland-client0
+  libwayland-server0 libx11-6 libx11-data libx11-xcb1 libxau6 libxcb-cursor0
+  libxcb-dri2-0 libxcb-dri3-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1
+  libxcb-present0 libxcb-randr0 libxcb-render-util0 libxcb-render0
+  libxcb-shape0 libxcb-shm0 libxcb-sync1 libxcb-util1 libxcb-xfixes0
+  libxcb-xinerama0 libxcb-xinput0 libxcb-xkb1 libxcb1 libxcomposite1
+  libxdamage1 libxdmcp6 libxext6 libxkbcommon-x11-0 libxkbcommon0 libxml2
+  libxrandr2 libxrender1 libxshmfence1 libxtst6 nsight-systems-2025.1.3
+  shared-mime-info ucf x11-common xdg-user-dirs xkb-data
+Suggested packages:
+  default-dbus-session-bus | dbus-session-bus libasound2-plugins alsa-utils
+The following NEW packages will be installed:
+  alsa-topology-conf alsa-ucm-conf cuda-nsight-systems-12-9 dbus
+  fontconfig-config fonts-dejavu-core libapparmor1 libasound2 libasound2-data
+  libbrotli1 libbsd0 libdbus-1-3 libdrm-common libdrm2 libegl-mesa0 libegl1
+  libexpat1 libfontconfig1 libfreetype6 libgbm1 libglapi-mesa libglib2.0-0
+  libglib2.0-data libglvnd0 libicu70 libmd0 libnspr4 libnss3 libopengl0
+  libpng16-16 libwayland-client0 libwayland-server0 libx11-6 libx11-data
+  libx11-xcb1 libxau6 libxcb-cursor0 libxcb-dri2-0 libxcb-dri3-0 libxcb-icccm4
+  libxcb-image0 libxcb-keysyms1 libxcb-present0 libxcb-randr0
+  libxcb-render-util0 libxcb-render0 libxcb-shape0 libxcb-shm0 libxcb-sync1
+  libxcb-util1 libxcb-xfixes0 libxcb-xinerama0 libxcb-xinput0 libxcb-xkb1
+  libxcb1 libxcomposite1 libxdamage1 libxdmcp6 libxext6 libxkbcommon-x11-0
+  libxkbcommon0 libxml2 libxrandr2 libxrender1 libxshmfence1 libxtst6
+  nsight-systems-2025.1.3 shared-mime-info ucf x11-common xdg-user-dirs
+  xkb-data
+0 upgraded, 72 newly installed, 0 to remove and 100 not upgraded.
+Need to get 420 MB of archives.
+After this operation, 71.9 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libapparmor1 amd64 3.0.4-2ubuntu2.5 [39.6 kB]
+Get:2 http://security.ubuntu.com/ubuntu jammy-security/main amd64 libdbus-1-3 amd64 1.12.20-2ubuntu4.3 [189 kB]
+Get:3 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  nsight-systems-2025.1.3 2025.1.3.140-251335620677v0 [400 MB]
+Get:4 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libexpat1 amd64 2.4.7-1ubuntu0.13 [104 kB]
+Get:5 http://archive.ubuntu.com/ubuntu jammy/main amd64 libmd0 amd64 1.0.4-1build1 [23.0 kB]
+Get:6 http://archive.ubuntu.com/ubuntu jammy/main amd64 libbsd0 amd64 0.11.5-1 [44.8 kB]
+Get:7 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libglib2.0-0 amd64 2.72.4-0ubuntu2.11 [1469 kB]
+Get:8 http://security.ubuntu.com/ubuntu jammy-security/main amd64 dbus amd64 1.12.20-2ubuntu4.3 [158 kB]
+Get:9 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libglib2.0-data all 2.72.4-0ubuntu2.11 [5602 B]
+Get:10 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libicu70 amd64 70.1-2ubuntu1.2 [10.6 MB]
+Get:11 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libxml2 amd64 2.9.13+dfsg-1ubuntu0.14 [765 kB]
+Get:12 http://archive.ubuntu.com/ubuntu jammy/main amd64 shared-mime-info amd64 2.1-2 [454 kB]
+Get:13 http://archive.ubuntu.com/ubuntu jammy/main amd64 ucf all 3.0043 [56.1 kB]
+Get:14 http://archive.ubuntu.com/ubuntu jammy/main amd64 xdg-user-dirs amd64 0.17-2ubuntu4 [53.9 kB]
+Get:15 http://archive.ubuntu.com/ubuntu jammy/main amd64 xkb-data all 2.33-1 [394 kB]
+Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdrm-common all 2.4.113-2~ubuntu0.22.04.1 [5450 B]
+Get:17 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdrm2 amd64 2.4.113-2~ubuntu0.22.04.1 [38.1 kB]
+Get:18 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpng16-16 amd64 1.6.37-3ubuntu0.7 [192 kB]
+Get:19 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxau6 amd64 1:1.0.9-1build5 [7634 B]
+Get:20 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxdmcp6 amd64 1:1.1.3-0ubuntu5 [10.9 kB]
+Get:21 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb1 amd64 1.14-3ubuntu3 [49.0 kB]
+Get:22 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libx11-data all 2:1.7.5-1ubuntu0.4 [120 kB]
+Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libx11-6 amd64 2:1.7.5-1ubuntu0.4 [668 kB]
+Get:24 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxext6 amd64 2:1.3.4-1build1 [31.8 kB]
+Get:25 http://archive.ubuntu.com/ubuntu jammy/main amd64 alsa-topology-conf all 1.2.5.1-2 [15.5 kB]
+Get:26 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libasound2-data all 1.2.6.1-1ubuntu1.4 [19.4 kB]
+Get:27 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libasound2 amd64 1.2.6.1-1ubuntu1.4 [391 kB]
+Get:28 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 alsa-ucm-conf all 1.2.6.3-1ubuntu1.12 [43.5 kB]
+Get:29 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-xinerama0 amd64 1.14-3ubuntu3 [5414 B]
+Get:30 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-icccm4 amd64 0.4.1-1.1build2 [11.5 kB]
+Get:31 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-shm0 amd64 1.14-3ubuntu3 [5780 B]
+Get:32 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-util1 amd64 0.4.0-1build2 [11.4 kB]
+Get:33 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-image0 amd64 0.4.0-2 [11.5 kB]
+Get:34 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-keysyms1 amd64 0.4.0-1build3 [8746 B]
+Get:35 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-randr0 amd64 1.14-3ubuntu3 [18.3 kB]
+Get:36 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-render0 amd64 1.14-3ubuntu3 [16.4 kB]
+Get:37 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-render-util0 amd64 0.3.9-1build3 [10.3 kB]
+Get:38 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-xfixes0 amd64 1.14-3ubuntu3 [9996 B]
+Get:39 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-shape0 amd64 1.14-3ubuntu3 [6158 B]
+Get:40 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxkbcommon0 amd64 1.4.0-1 [125 kB]
+Get:41 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-xkb1 amd64 1.14-3ubuntu3 [32.8 kB]
+Get:42 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxkbcommon-x11-0 amd64 1.4.0-1 [14.4 kB]
+Get:43 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-xinput0 amd64 1.14-3ubuntu3 [34.3 kB]
+Get:44 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libxcb-cursor0 amd64 0.1.1-4ubuntu1 [10.5 kB]
+Get:45 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libbrotli1 amd64 1.0.9-2ubuntu0.1 [315 kB]
+Get:46 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libfreetype6 amd64 2.11.1+dfsg-1ubuntu0.4 [388 kB]
+Get:47 http://archive.ubuntu.com/ubuntu jammy/main amd64 fonts-dejavu-core all 2.37-2build1 [1041 kB]
+Get:48 http://archive.ubuntu.com/ubuntu jammy/main amd64 fontconfig-config all 2.13.1-4.2ubuntu5 [29.1 kB]
+Get:49 http://archive.ubuntu.com/ubuntu jammy/main amd64 libfontconfig1 amd64 2.13.1-4.2ubuntu5 [131 kB]
+Get:50 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libnspr4 amd64 2:4.35-0ubuntu0.22.04.1 [119 kB]
+Get:51 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libnss3 amd64 2:3.98-0ubuntu0.22.04.5 [1346 kB]
+Get:52 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcomposite1 amd64 1:0.4.5-1build2 [7192 B]
+Get:53 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxdamage1 amd64 1:1.1.5-2build2 [7154 B]
+Get:54 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libxrender1 amd64 1:0.9.10-1ubuntu0.22.04.1 [19.8 kB]
+Get:55 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxrandr2 amd64 2:1.5.2-1build1 [20.4 kB]
+Get:56 http://archive.ubuntu.com/ubuntu jammy/main amd64 x11-common all 1:7.7+23ubuntu2 [23.4 kB]
+Get:57 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libxtst6 amd64 2:1.2.3-1ubuntu0.22.04.1 [13.4 kB]
+Get:58 http://archive.ubuntu.com/ubuntu jammy/main amd64 libglvnd0 amd64 1.4.0-1 [73.6 kB]
+Get:59 http://archive.ubuntu.com/ubuntu jammy/main amd64 libopengl0 amd64 1.4.0-1 [36.5 kB]
+Get:60 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libwayland-server0 amd64 1.20.0-1ubuntu0.1 [34.3 kB]
+Get:61 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgbm1 amd64 23.2.1-1ubuntu3.1~22.04.4 [33.7 kB]
+Get:62 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libglapi-mesa amd64 23.2.1-1ubuntu3.1~22.04.4 [35.6 kB]
+Get:63 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libwayland-client0 amd64 1.20.0-1ubuntu0.1 [25.9 kB]
+Get:64 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libx11-xcb1 amd64 2:1.7.5-1ubuntu0.4 [7792 B]
+Get:65 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-dri2-0 amd64 1.14-3ubuntu3 [7206 B]
+Get:66 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-dri3-0 amd64 1.14-3ubuntu3 [6968 B]
+Get:67 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-present0 amd64 1.14-3ubuntu3 [5734 B]
+Get:68 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxcb-sync1 amd64 1.14-3ubuntu3 [9416 B]
+Get:69 http://archive.ubuntu.com/ubuntu jammy/main amd64 libxshmfence1 amd64 1.3-1build4 [5394 B]
+Get:70 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libegl-mesa0 amd64 23.2.1-1ubuntu3.1~22.04.4 [118 kB]
+Get:71 http://archive.ubuntu.com/ubuntu jammy/main amd64 libegl1 amd64 1.4.0-1 [28.6 kB]
+Get:72 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  cuda-nsight-systems-12-9 12.9.2-1 [3352 B]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 420 MB in 7s (58.4 MB/s)
+Selecting previously unselected package libapparmor1:amd64.
+(Reading database ... 
+[1A(Reading database ... 5%
+[1A(Reading database ... 10%
+[1A(Reading database ... 15%
+[1A(Reading database ... 20%
+[1A(Reading database ... 25%
+[1A(Reading database ... 30%
+[1A(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%
+[1A(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15114 files and directories currently installed.)
+Preparing to unpack .../00-libapparmor1_3.0.4-2ubuntu2.5_amd64.deb ...
+Unpacking libapparmor1:amd64 (3.0.4-2ubuntu2.5) ...
+Selecting previously unselected package libdbus-1-3:amd64.
+Preparing to unpack .../01-libdbus-1-3_1.12.20-2ubuntu4.3_amd64.deb ...
+Unpacking libdbus-1-3:amd64 (1.12.20-2ubuntu4.3) ...
+Selecting previously unselected package libexpat1:amd64.
+Preparing to unpack .../02-libexpat1_2.4.7-1ubuntu0.13_amd64.deb ...
+Unpacking libexpat1:amd64 (2.4.7-1ubuntu0.13) ...
+Selecting previously unselected package dbus.
+Preparing to unpack .../03-dbus_1.12.20-2ubuntu4.3_amd64.deb ...
+Unpacking dbus (1.12.20-2ubuntu4.3) ...
+Selecting previously unselected package libmd0:amd64.
+Preparing to unpack .../04-libmd0_1.0.4-1build1_amd64.deb ...
+Unpacking libmd0:amd64 (1.0.4-1build1) ...
+Selecting previously unselected package libbsd0:amd64.
+Preparing to unpack .../05-libbsd0_0.11.5-1_amd64.deb ...
+Unpacking libbsd0:amd64 (0.11.5-1) ...
+Selecting previously unselected package libglib2.0-0:amd64.
+Preparing to unpack .../06-libglib2.0-0_2.72.4-0ubuntu2.11_amd64.deb ...
+Unpacking libglib2.0-0:amd64 (2.72.4-0ubuntu2.11) ...
+Selecting previously unselected package libglib2.0-data.
+Preparing to unpack .../07-libglib2.0-data_2.72.4-0ubuntu2.11_all.deb ...
+Unpacking libglib2.0-data (2.72.4-0ubuntu2.11) ...
+Selecting previously unselected package libicu70:amd64.
+Preparing to unpack .../08-libicu70_70.1-2ubuntu1.2_amd64.deb ...
+Unpacking libicu70:amd64 (70.1-2ubuntu1.2) ...
+Selecting previously unselected package libxml2:amd64.
+Preparing to unpack .../09-libxml2_2.9.13+dfsg-1ubuntu0.14_amd64.deb ...
+Unpacking libxml2:amd64 (2.9.13+dfsg-1ubuntu0.14) ...
+Selecting previously unselected package shared-mime-info.
+Preparing to unpack .../10-shared-mime-info_2.1-2_amd64.deb ...
+Unpacking shared-mime-info (2.1-2) ...
+Selecting previously unselected package ucf.
+Preparing to unpack .../11-ucf_3.0043_all.deb ...
+Moving old data out of the way
+Unpacking ucf (3.0043) ...
+Selecting previously unselected package xdg-user-dirs.
+Preparing to unpack .../12-xdg-user-dirs_0.17-2ubuntu4_amd64.deb ...
+Unpacking xdg-user-dirs (0.17-2ubuntu4) ...
+Selecting previously unselected package xkb-data.
+Preparing to unpack .../13-xkb-data_2.33-1_all.deb ...
+Unpacking xkb-data (2.33-1) ...
+Selecting previously unselected package libdrm-common.
+Preparing to unpack .../14-libdrm-common_2.4.113-2~ubuntu0.22.04.1_all.deb ...
+Unpacking libdrm-common (2.4.113-2~ubuntu0.22.04.1) ...
+Selecting previously unselected package libdrm2:amd64.
+Preparing to unpack .../15-libdrm2_2.4.113-2~ubuntu0.22.04.1_amd64.deb ...
+Unpacking libdrm2:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Selecting previously unselected package libpng16-16:amd64.
+Preparing to unpack .../16-libpng16-16_1.6.37-3ubuntu0.7_amd64.deb ...
+Unpacking libpng16-16:amd64 (1.6.37-3ubuntu0.7) ...
+Selecting previously unselected package libxau6:amd64.
+Preparing to unpack .../17-libxau6_1%3a1.0.9-1build5_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.9-1build5) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../18-libxdmcp6_1%3a1.1.3-0ubuntu5_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../19-libxcb1_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb1:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../20-libx11-data_2%3a1.7.5-1ubuntu0.4_all.deb ...
+Unpacking libx11-data (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../21-libx11-6_2%3a1.7.5-1ubuntu0.4_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../22-libxext6_2%3a1.3.4-1build1_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1build1) ...
+Selecting previously unselected package alsa-topology-conf.
+Preparing to unpack .../23-alsa-topology-conf_1.2.5.1-2_all.deb ...
+Unpacking alsa-topology-conf (1.2.5.1-2) ...
+Selecting previously unselected package libasound2-data.
+Preparing to unpack .../24-libasound2-data_1.2.6.1-1ubuntu1.4_all.deb ...
+Unpacking libasound2-data (1.2.6.1-1ubuntu1.4) ...
+Selecting previously unselected package libasound2:amd64.
+Preparing to unpack .../25-libasound2_1.2.6.1-1ubuntu1.4_amd64.deb ...
+Unpacking libasound2:amd64 (1.2.6.1-1ubuntu1.4) ...
+Selecting previously unselected package alsa-ucm-conf.
+Preparing to unpack .../26-alsa-ucm-conf_1.2.6.3-1ubuntu1.12_all.deb ...
+Unpacking alsa-ucm-conf (1.2.6.3-1ubuntu1.12) ...
+Selecting previously unselected package libxcb-xinerama0:amd64.
+Preparing to unpack .../27-libxcb-xinerama0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-xinerama0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-icccm4:amd64.
+Preparing to unpack .../28-libxcb-icccm4_0.4.1-1.1build2_amd64.deb ...
+Unpacking libxcb-icccm4:amd64 (0.4.1-1.1build2) ...
+Selecting previously unselected package libxcb-shm0:amd64.
+Preparing to unpack .../29-libxcb-shm0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-shm0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-util1:amd64.
+Preparing to unpack .../30-libxcb-util1_0.4.0-1build2_amd64.deb ...
+Unpacking libxcb-util1:amd64 (0.4.0-1build2) ...
+Selecting previously unselected package libxcb-image0:amd64.
+Preparing to unpack .../31-libxcb-image0_0.4.0-2_amd64.deb ...
+Unpacking libxcb-image0:amd64 (0.4.0-2) ...
+Selecting previously unselected package libxcb-keysyms1:amd64.
+Preparing to unpack .../32-libxcb-keysyms1_0.4.0-1build3_amd64.deb ...
+Unpacking libxcb-keysyms1:amd64 (0.4.0-1build3) ...
+Selecting previously unselected package libxcb-randr0:amd64.
+Preparing to unpack .../33-libxcb-randr0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-randr0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-render0:amd64.
+Preparing to unpack .../34-libxcb-render0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-render0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-render-util0:amd64.
+Preparing to unpack .../35-libxcb-render-util0_0.3.9-1build3_amd64.deb ...
+Unpacking libxcb-render-util0:amd64 (0.3.9-1build3) ...
+Selecting previously unselected package libxcb-xfixes0:amd64.
+Preparing to unpack .../36-libxcb-xfixes0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-xfixes0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-shape0:amd64.
+Preparing to unpack .../37-libxcb-shape0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-shape0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxkbcommon0:amd64.
+Preparing to unpack .../38-libxkbcommon0_1.4.0-1_amd64.deb ...
+Unpacking libxkbcommon0:amd64 (1.4.0-1) ...
+Selecting previously unselected package libxcb-xkb1:amd64.
+Preparing to unpack .../39-libxcb-xkb1_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-xkb1:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxkbcommon-x11-0:amd64.
+Preparing to unpack .../40-libxkbcommon-x11-0_1.4.0-1_amd64.deb ...
+Unpacking libxkbcommon-x11-0:amd64 (1.4.0-1) ...
+Selecting previously unselected package libxcb-xinput0:amd64.
+Preparing to unpack .../41-libxcb-xinput0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-xinput0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-cursor0:amd64.
+Preparing to unpack .../42-libxcb-cursor0_0.1.1-4ubuntu1_amd64.deb ...
+Unpacking libxcb-cursor0:amd64 (0.1.1-4ubuntu1) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../43-libbrotli1_1.0.9-2ubuntu0.1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Selecting previously unselected package libfreetype6:amd64.
+Preparing to unpack .../44-libfreetype6_2.11.1+dfsg-1ubuntu0.4_amd64.deb ...
+Unpacking libfreetype6:amd64 (2.11.1+dfsg-1ubuntu0.4) ...
+Selecting previously unselected package fonts-dejavu-core.
+Preparing to unpack .../45-fonts-dejavu-core_2.37-2build1_all.deb ...
+Unpacking fonts-dejavu-core (2.37-2build1) ...
+Selecting previously unselected package fontconfig-config.
+Preparing to unpack .../46-fontconfig-config_2.13.1-4.2ubuntu5_all.deb ...
+Unpacking fontconfig-config (2.13.1-4.2ubuntu5) ...
+Selecting previously unselected package libfontconfig1:amd64.
+Preparing to unpack .../47-libfontconfig1_2.13.1-4.2ubuntu5_amd64.deb ...
+Unpacking libfontconfig1:amd64 (2.13.1-4.2ubuntu5) ...
+Selecting previously unselected package libnspr4:amd64.
+Preparing to unpack .../48-libnspr4_2%3a4.35-0ubuntu0.22.04.1_amd64.deb ...
+Unpacking libnspr4:amd64 (2:4.35-0ubuntu0.22.04.1) ...
+Selecting previously unselected package libnss3:amd64.
+Preparing to unpack .../49-libnss3_2%3a3.98-0ubuntu0.22.04.5_amd64.deb ...
+Unpacking libnss3:amd64 (2:3.98-0ubuntu0.22.04.5) ...
+Selecting previously unselected package libxcomposite1:amd64.
+Preparing to unpack .../50-libxcomposite1_1%3a0.4.5-1build2_amd64.deb ...
+Unpacking libxcomposite1:amd64 (1:0.4.5-1build2) ...
+Selecting previously unselected package libxdamage1:amd64.
+Preparing to unpack .../51-libxdamage1_1%3a1.1.5-2build2_amd64.deb ...
+Unpacking libxdamage1:amd64 (1:1.1.5-2build2) ...
+Selecting previously unselected package libxrender1:amd64.
+Preparing to unpack .../52-libxrender1_1%3a0.9.10-1ubuntu0.22.04.1_amd64.deb ...
+Unpacking libxrender1:amd64 (1:0.9.10-1ubuntu0.22.04.1) ...
+Selecting previously unselected package libxrandr2:amd64.
+Preparing to unpack .../53-libxrandr2_2%3a1.5.2-1build1_amd64.deb ...
+Unpacking libxrandr2:amd64 (2:1.5.2-1build1) ...
+Selecting previously unselected package x11-common.
+Preparing to unpack .../54-x11-common_1%3a7.7+23ubuntu2_all.deb ...
+Unpacking x11-common (1:7.7+23ubuntu2) ...
+Selecting previously unselected package libxtst6:amd64.
+Preparing to unpack .../55-libxtst6_2%3a1.2.3-1ubuntu0.22.04.1_amd64.deb ...
+Unpacking libxtst6:amd64 (2:1.2.3-1ubuntu0.22.04.1) ...
+Selecting previously unselected package libglvnd0:amd64.
+Preparing to unpack .../56-libglvnd0_1.4.0-1_amd64.deb ...
+Unpacking libglvnd0:amd64 (1.4.0-1) ...
+Selecting previously unselected package libopengl0:amd64.
+Preparing to unpack .../57-libopengl0_1.4.0-1_amd64.deb ...
+Unpacking libopengl0:amd64 (1.4.0-1) ...
+Selecting previously unselected package libwayland-server0:amd64.
+Preparing to unpack .../58-libwayland-server0_1.20.0-1ubuntu0.1_amd64.deb ...
+Unpacking libwayland-server0:amd64 (1.20.0-1ubuntu0.1) ...
+Selecting previously unselected package libgbm1:amd64.
+Preparing to unpack .../59-libgbm1_23.2.1-1ubuntu3.1~22.04.4_amd64.deb ...
+Unpacking libgbm1:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Selecting previously unselected package libglapi-mesa:amd64.
+Preparing to unpack .../60-libglapi-mesa_23.2.1-1ubuntu3.1~22.04.4_amd64.deb ...
+Unpacking libglapi-mesa:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Selecting previously unselected package libwayland-client0:amd64.
+Preparing to unpack .../61-libwayland-client0_1.20.0-1ubuntu0.1_amd64.deb ...
+Unpacking libwayland-client0:amd64 (1.20.0-1ubuntu0.1) ...
+Selecting previously unselected package libx11-xcb1:amd64.
+Preparing to unpack .../62-libx11-xcb1_2%3a1.7.5-1ubuntu0.4_amd64.deb ...
+Unpacking libx11-xcb1:amd64 (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libxcb-dri2-0:amd64.
+Preparing to unpack .../63-libxcb-dri2-0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-dri2-0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-dri3-0:amd64.
+Preparing to unpack .../64-libxcb-dri3-0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-dri3-0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-present0:amd64.
+Preparing to unpack .../65-libxcb-present0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-present0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-sync1:amd64.
+Preparing to unpack .../66-libxcb-sync1_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-sync1:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxshmfence1:amd64.
+Preparing to unpack .../67-libxshmfence1_1.3-1build4_amd64.deb ...
+Unpacking libxshmfence1:amd64 (1.3-1build4) ...
+Selecting previously unselected package libegl-mesa0:amd64.
+Preparing to unpack .../68-libegl-mesa0_23.2.1-1ubuntu3.1~22.04.4_amd64.deb ...
+Unpacking libegl-mesa0:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Selecting previously unselected package libegl1:amd64.
+Preparing to unpack .../69-libegl1_1.4.0-1_amd64.deb ...
+Unpacking libegl1:amd64 (1.4.0-1) ...
+Selecting previously unselected package nsight-systems-2025.1.3.
+Preparing to unpack .../70-nsight-systems-2025.1.3_2025.1.3.140-251335620677v0_amd64.deb ...
+Unpacking nsight-systems-2025.1.3 (2025.1.3.140-251335620677v0) ...
+Selecting previously unselected package cuda-nsight-systems-12-9.
+Preparing to unpack .../71-cuda-nsight-systems-12-9_12.9.2-1_amd64.deb ...
+Unpacking cuda-nsight-systems-12-9 (12.9.2-1) ...
+Setting up libexpat1:amd64 (2.4.7-1ubuntu0.13) ...
+Setting up libwayland-server0:amd64 (1.20.0-1ubuntu0.1) ...
+Setting up libxau6:amd64 (1:1.0.9-1build5) ...
+Setting up libapparmor1:amd64 (3.0.4-2ubuntu2.5) ...
+Setting up xdg-user-dirs (0.17-2ubuntu4) ...
+Setting up libglib2.0-0:amd64 (2.72.4-0ubuntu2.11) ...
+No schema files found: doing nothing.
+Setting up libglvnd0:amd64 (1.4.0-1) ...
+Setting up libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Setting up x11-common (1:7.7+23ubuntu2) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 78.)
+debconf: falling back to frontend: Readline
+invoke-rc.d: could not determine current runlevel
+invoke-rc.d: policy-rc.d denied execution of start.
+Setting up xkb-data (2.33-1) ...
+Setting up libopengl0:amd64 (1.4.0-1) ...
+Setting up libasound2-data (1.2.6.1-1ubuntu1.4) ...
+Setting up libglib2.0-data (2.72.4-0ubuntu2.11) ...
+Setting up libx11-data (2:1.7.5-1ubuntu0.4) ...
+Setting up libnspr4:amd64 (2:4.35-0ubuntu0.22.04.1) ...
+Setting up libdbus-1-3:amd64 (1.12.20-2ubuntu4.3) ...
+Setting up dbus (1.12.20-2ubuntu4.3) ...
+Setting up libpng16-16:amd64 (1.6.37-3ubuntu0.7) ...
+Setting up fonts-dejavu-core (2.37-2build1) ...
+Setting up ucf (3.0043) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 78.)
+debconf: falling back to frontend: Readline
+Setting up libglapi-mesa:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Setting up libmd0:amd64 (1.0.4-1build1) ...
+Setting up alsa-topology-conf (1.2.5.1-2) ...
+Setting up libxshmfence1:amd64 (1.3-1build4) ...
+Setting up libasound2:amd64 (1.2.6.1-1ubuntu1.4) ...
+Setting up libbsd0:amd64 (0.11.5-1) ...
+Setting up libdrm-common (2.4.113-2~ubuntu0.22.04.1) ...
+Setting up libicu70:amd64 (70.1-2ubuntu1.2) ...
+Setting up libxkbcommon0:amd64 (1.4.0-1) ...
+Setting up libwayland-client0:amd64 (1.20.0-1ubuntu0.1) ...
+Setting up libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Setting up libxcb1:amd64 (1.14-3ubuntu3) ...
+Setting up libxcb-xfixes0:amd64 (1.14-3ubuntu3) ...
+Setting up libxcb-xinput0:amd64 (1.14-3ubuntu3) ...
+Setting up alsa-ucm-conf (1.2.6.3-1ubuntu1.12) ...
+Setting up libxcb-render0:amd64 (1.14-3ubuntu3) ...
+Setting up fontconfig-config (2.13.1-4.2ubuntu5) ...
+Setting up libxcb-keysyms1:amd64 (0.4.0-1build3) ...
+Setting up libxcb-shape0:amd64 (1.14-3ubuntu3) ...
+Setting up libxcb-render-util0:amd64 (0.3.9-1build3) ...
+Setting up libnss3:amd64 (2:3.98-0ubuntu0.22.04.5) ...
+Setting up libxcb-shm0:amd64 (1.14-3ubuntu3) ...
+Setting up libxcb-icccm4:amd64 (0.4.1-1.1build2) ...
+Setting up libxcb-util1:amd64 (0.4.0-1build2) ...
+Setting up libxcb-xkb1:amd64 (1.14-3ubuntu3) ...
+Setting up libxcb-image0:amd64 (0.4.0-2) ...
+Setting up libxcb-present0:amd64 (1.14-3ubuntu3) ...
+Setting up libxcb-xinerama0:amd64 (1.14-3ubuntu3) ...
+Setting up libfreetype6:amd64 (2.11.1+dfsg-1ubuntu0.4) ...
+Setting up libxcb-sync1:amd64 (1.14-3ubuntu3) ...
+Setting up libxcb-cursor0:amd64 (0.1.1-4ubuntu1) ...
+Setting up libxkbcommon-x11-0:amd64 (1.4.0-1) ...
+Setting up libxcb-dri2-0:amd64 (1.14-3ubuntu3) ...
+Setting up libdrm2:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Setting up libxcb-randr0:amd64 (1.14-3ubuntu3) ...
+Setting up libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Setting up libfontconfig1:amd64 (2.13.1-4.2ubuntu5) ...
+Setting up libxcomposite1:amd64 (1:0.4.5-1build2) ...
+Setting up libxml2:amd64 (2.9.13+dfsg-1ubuntu0.14) ...
+Setting up libxcb-dri3-0:amd64 (1.14-3ubuntu3) ...
+Setting up libx11-xcb1:amd64 (2:1.7.5-1ubuntu0.4) ...
+Setting up libxdamage1:amd64 (1:1.1.5-2build2) ...
+Setting up libxrender1:amd64 (1:0.9.10-1ubuntu0.22.04.1) ...
+Setting up libgbm1:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Setting up libxext6:amd64 (2:1.3.4-1build1) ...
+Setting up libegl-mesa0:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Setting up shared-mime-info (2.1-2) ...
+Setting up libxrandr2:amd64 (2:1.5.2-1build1) ...
+Setting up libegl1:amd64 (1.4.0-1) ...
+Setting up libxtst6:amd64 (2:1.2.3-1ubuntu0.22.04.1) ...
+Setting up nsight-systems-2025.1.3 (2025.1.3.140-251335620677v0) ...
+update-alternatives: using /opt/nvidia/nsight-systems/2025.1.3/target-linux-x64/nsys to provide /usr/local/bin/nsys (nsys) in auto mode
+update-alternatives: using /opt/nvidia/nsight-systems/2025.1.3/host-linux-x64/nsys-ui to provide /usr/local/bin/nsys-ui (nsys-ui) in auto mode
+Setting up cuda-nsight-systems-12-9 (12.9.2-1) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.10) ...
+Saving image...
+Image saved, took 1.12s
+
+Built image <modal-id> in 27.58s
+
+
+Building image <modal-id>
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install torch --index-url https://download.pytorch.org/whl/cu129
+Looking in indexes: https://download.pytorch.org/whl/cu129
+Collecting torch
+  Downloading torch-2.13.0%2Bcu129-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (38 kB)
+Collecting filelock (from torch)
+  Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: setuptools>=77.0.3 in ./usr/local/lib/python3.11/site-packages (from torch) (84.2.0)
+Collecting sympy>=1.13.3 (from torch)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting cuda-toolkit==12.9.1 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading cuda_toolkit-12.9.1-py2.py3-none-any.whl (2.3 kB)
+Collecting cuda-bindings<13,>=12.9.4 (from torch)
+  Downloading cuda_bindings-12.9.7-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.6 kB)
+Collecting nvidia-cudnn-cu12==9.20.0.48 (from torch)
+  Downloading nvidia_cudnn_cu12-9.20.0.48-py3-none-manylinux_2_27_x86_64.whl (657.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 657.9/657.9 MB 134.8 MB/s  0:00:04
+Collecting nvidia-cusparselt-cu12==0.8.1 (from torch)
+  Downloading nvidia_cusparselt_cu12-0.8.1-py3-none-manylinux2014_x86_64.whl (239.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 239.3/239.3 MB 138.6 MB/s  0:00:01
+Collecting nvidia-nccl-cu12==2.29.7 (from torch)
+  Downloading nvidia_nccl_cu12-2.29.7-py3-none-manylinux_2_18_x86_64.whl (293.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 293.6/293.6 MB 139.2 MB/s  0:00:02
+Collecting nvidia-nvshmem-cu12==3.4.5 (from torch)
+  Downloading nvidia_nvshmem_cu12-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (139.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 139.1/139.1 MB 139.0 MB/s  0:00:01
+Collecting triton==3.7.1 (from torch)
+  Downloading triton-3.7.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cublas-cu12==12.9.1.4.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading nvidia_cublas_cu12-12.9.1.4-py3-none-manylinux_2_27_x86_64.whl (581.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 581.2/581.2 MB 140.0 MB/s  0:00:04
+Collecting nvidia-cuda-runtime-cu12==12.9.79.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 152.5 MB/s  0:00:00
+Collecting nvidia-cufft-cu12==11.4.1.4.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading nvidia_cufft_cu12-11.4.1.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (200.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.9/200.9 MB 139.6 MB/s  0:00:01
+Collecting nvidia-cufile-cu12==1.14.1.1.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading nvidia_cufile_cu12-1.14.1.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 154.8 MB/s  0:00:00
+Collecting nvidia-cuda-cupti-cu12==12.9.79.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading nvidia_cuda_cupti_cu12-12.9.79-py3-none-manylinux_2_25_x86_64.whl (10.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 139.4 MB/s  0:00:00
+Collecting nvidia-curand-cu12==10.3.10.19.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading nvidia_curand_cu12-10.3.10.19-py3-none-manylinux_2_27_x86_64.whl (68.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.3/68.3 MB 138.0 MB/s  0:00:00
+Collecting nvidia-cusolver-cu12==11.7.5.82.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_x86_64.whl (338.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 338.1/338.1 MB 140.9 MB/s  0:00:02
+Collecting nvidia-cusparse-cu12==12.5.10.65.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading nvidia_cusparse_cu12-12.5.10.65-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (366.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 366.5/366.5 MB 123.4 MB/s  0:00:02
+Collecting nvidia-nvjitlink-cu12==12.9.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.7/39.7 MB 140.5 MB/s  0:00:00
+Collecting nvidia-cuda-nvrtc-cu12==12.9.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (89.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.6/89.6 MB 137.1 MB/s  0:00:00
+Collecting nvidia-nvtx-cu12==12.9.79.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.9.1; platform_system == "Linux"->torch)
+  Downloading nvidia_nvtx_cu12-12.9.79-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (85 kB)
+Collecting cuda-pathfinder~=1.1 (from cuda-bindings<13,>=12.9.4->torch)
+  Downloading cuda_pathfinder-1.6.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch)
+  Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading torch-2.13.0%2Bcu129-cp311-cp311-manylinux_2_28_x86_64.whl (929.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 929.6/929.6 MB 163.1 MB/s  0:00:05
+Downloading triton-3.7.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (197.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 197.1/197.1 MB 140.5 MB/s  0:00:01
+Downloading cuda_bindings-12.9.7-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (7.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.6/7.6 MB 105.1 MB/s  0:00:00
+Downloading cuda_pathfinder-1.6.0-py3-none-any.whl (54 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 171.9 MB/s  0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 143.9 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 235.2 MB/s  0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Installing collected packages: nvidia-cusparselt-cu12, mpmath, cuda-toolkit, typing-extensions, triton, sympy, nvidia-nvtx-cu12, nvidia-nvshmem-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, networkx, MarkupSafe, fsspec, filelock, cuda-pathfinder, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, jinja2, cuda-bindings, nvidia-cusolver-cu12, torch
+
+Successfully installed MarkupSafe-3.0.3 cuda-bindings-12.9.7 cuda-pathfinder-1.6.0 cuda-toolkit-12.9.1 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 nvidia-cublas-cu12-12.9.1.4 nvidia-cuda-cupti-cu12-12.9.79 nvidia-cuda-nvrtc-cu12-12.9.86 nvidia-cuda-runtime-cu12-12.9.79 nvidia-cudnn-cu12-9.20.0.48 nvidia-cufft-cu12-11.4.1.4 nvidia-cufile-cu12-1.14.1.1 nvidia-curand-cu12-10.3.10.19 nvidia-cusolver-cu12-11.7.5.82 nvidia-cusparse-cu12-12.5.10.65 nvidia-cusparselt-cu12-0.8.1 nvidia-nccl-cu12-2.29.7 nvidia-nvjitlink-cu12-12.9.86 nvidia-nvshmem-cu12-3.4.5 nvidia-nvtx-cu12-12.9.79 sympy-1.14.0 torch-2.13.0+cu129 triton-3.7.1 typing-extensions-4.16.0
+Saving image...
+Image saved, took 4.34s
+
+Built image <modal-id> in 88.46s
+
+
+Building image <modal-id>
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install modal ninja numpy safetensors
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting modal
+  Downloading modal-1.7.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting ninja
+  Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+Collecting numpy
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting safetensors
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting aiohttp (from modal)
+  Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting cbor2 (from modal)
+  Downloading cbor2-6.3.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (6.5 kB)
+Collecting certifi (from modal)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting click~=8.1 (from modal)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting grpclib<0.4.10,>=0.4.7 (from modal)
+  Downloading grpclib-0.4.9-py3-none-any.whl.metadata (6.1 kB)
+Collecting protobuf!=4.24.0,<8.0,>=4.21.3 (from modal)
+  Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+Collecting rich>=12.0.0 (from modal)
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting synchronicity~=0.12.7 (from modal)
+  Downloading synchronicity-0.12.7-py3-none-any.whl.metadata (14 kB)
+Collecting toml (from modal)
+  Downloading toml-0.10.2-py2.py3-none-any.whl.metadata (7.1 kB)
+Collecting types-certifi (from modal)
+  Downloading types_certifi-2021.10.8.3-py3-none-any.whl.metadata (1.4 kB)
+Collecting types-toml (from modal)
+  Downloading types_toml-0.10.8.20260518-py3-none-any.whl.metadata (1.7 kB)
+Collecting watchfiles (from modal)
+  Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Requirement already satisfied: typing_extensions~=4.6 in ./usr/local/lib/python3.11/site-packages (from modal) (4.16.0)
+Collecting h2<5,>=3.1.0 (from grpclib<0.4.10,>=0.4.7->modal)
+  Downloading h2-4.4.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting multidict (from grpclib<0.4.10,>=0.4.7->modal)
+  Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting hyperframe<7,>=6.1 (from h2<5,>=3.1.0->grpclib<0.4.10,>=0.4.7->modal)
+  Downloading hyperframe-6.1.0-py3-none-any.whl.metadata (4.3 kB)
+Collecting hpack<5,>=4.2 (from h2<5,>=3.1.0->grpclib<0.4.10,>=0.4.7->modal)
+  Downloading hpack-4.2.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting markdown-it-py>=2.2.0 (from rich>=12.0.0->modal)
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich>=12.0.0->modal)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=12.0.0->modal)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->modal)
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp->modal)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp->modal)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp->modal)
+  Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting propcache>=0.2.0 (from aiohttp->modal)
+  Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp->modal)
+  Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp->modal)
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting anyio>=3.0.0 (from watchfiles->modal)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Downloading modal-1.7.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 200.5 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading grpclib-0.4.9-py3-none-any.whl (77 kB)
+Downloading h2-4.4.1-py3-none-any.whl (62 kB)
+Downloading hpack-4.2.0-py3-none-any.whl (34 kB)
+Downloading hyperframe-6.1.0-py3-none-any.whl (13 kB)
+Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+Downloading synchronicity-0.12.7-py3-none-any.whl (42 kB)
+Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (183 kB)
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 496.2 MB/s  0:00:00
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 639.5 MB/s  0:00:00
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 906.6 MB/s  0:00:00
+Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (510 kB)
+Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+Downloading cbor2-6.3.0-cp311-cp311-manylinux_2_28_x86_64.whl (480 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading toml-0.10.2-py2.py3-none-any.whl (16 kB)
+Downloading types_certifi-2021.10.8.3-py3-none-any.whl (2.1 kB)
+Downloading types_toml-0.10.8.20260518-py3-none-any.whl (9.7 kB)
+Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Installing collected packages: types-certifi, types-toml, toml, synchronicity, safetensors, pygments, protobuf, propcache, numpy, ninja, multidict, mdurl, idna, hyperframe, hpack, frozenlist, click, certifi, cbor2, attrs, aiohappyeyeballs, yarl, markdown-it-py, h2, anyio, aiosignal, watchfiles, rich, grpclib, aiohttp, modal
+
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 anyio-4.16.0 attrs-26.1.0 cbor2-6.3.0 certifi-2026.11.20 click-8.5.1 frozenlist-1.8.0 grpclib-0.4.9 h2-4.4.1 hpack-4.2.0 hyperframe-6.1.0 idna-3.22 markdown-it-py-4.3.0 mdurl-0.1.2 modal-1.7.0 multidict-7.2.1 ninja-1.13.2 numpy-2.4.6 propcache-0.5.4 protobuf-7.37.0 pygments-2.21.0 rich-15.0.0 safetensors-0.8.0 synchronicity-0.12.7 toml-0.10.2 types-certifi-2021.10.8.3 types-toml-0.10.8.20260518 watchfiles-1.3.0 yarl-1.25.1
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 1.52s
+
+Built image <modal-id> in 11.35s
+
+
+Building image <modal-id>
+
+=> Step 0: FROM base
+
+=> Step 1: ENV CUDA_HOME=/usr/local/cuda
+
+=> Step 2: ENV TORCH_CUDA_ARCH_LIST=9.0
+Saving image...
+Image saved, took 1.29s
+
+Built image <modal-id> in 2.79s
+
+
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Uploaded <local-path>
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function compare.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+nsys: nsys
+[gpu-health] [WARN] GPU-73eadac9-cf4f-c7e8-8066-e9e0744c686b: XID: NVRM: Xid (PCI:0000:87:00): 13, pid=1709501, name=3, Graphics Exception:  EXTRA_INLINE_DATA
+
+[gpu-health] [WARN] GPU-73eadac9-cf4f-c7e8-8066-e9e0744c686b: XID: NVRM: Xid (PCI:0000:87:00): 13, pid=1709501, name=3, Graphics Exception: ESR 0x404600=0x83f80001
+
+[gpu-health] [WARN] GPU-73eadac9-cf4f-c7e8-8066-e9e0744c686b: XID: NVRM: Xid (PCI:0000:87:00): 13, pid=1709501, name=3, Graphics Exception: channel 0x00000002, Class 0000cbc0, Offset 00000510, Data 0017e2ac
+
+== s25 exit 139
+
+WARNING: Device-side CUDA Event completion trace is currently enabled.
+         This may increase runtime overhead and the likelihood of false
+         dependencies across CUDA Streams. If you wish to avoid this, please
+         disable the feature with --cuda-event-trace=false.
+/pkg/modal/_functions.py:2188: UserWarning: The run_stage25 function is executing locally and will not have access to the mounted Volume or NetworkFileSystem data
+  warnings.warn(
+
+== s3 exit 0
+CUDA extension built in 70.9s | max_spill ver=16B draft=16B | nz=[101, 16, 301, 16, 401, 16, 901, 16, 1001, 16, 1301, 16, 1501, 16, 102, 16, 302, 16, 402, 16, 902, 16, 1002, 16, 1302, 16, 1502, 16, 103, 16, 303, 16, 403, 16, 903, 16, 1003, 16, 1303, 16, 1503, 16, 104, 16, 304, 16, 404, 16, 904, 16, 1004, 16, 1304, 16, 1504, 16, 2001, 16, 2004, 16, 2101, 16, 2104, 16, 2204, 16, 2304, 16, 2401, 16]
+DIAG ExactLM | ver[1..4]=[2.973, 4.121, 5.259, 6.82] ms | d0_head[1..4]=[0.181, 0.208, 0.23, 0.255] ms | d1=0.163 d2=0.167 | draft_kept=12800/1256 | cen_dots=9.2us cen_sel=17.2us cen_lm=44.9us
+DIAG ver1/L  | Mamba=42.5us MoE=69.9us MLA=41.4us LM=250.5us (sum=3.085ms)
+DIAG Cen5LM  | ver[1..4]=[2.769, 3.816, 4.992, 6.493] ms | ver_kept=12802/1257
+
+kernel                                         s25 avg us      s25 n  s3 avg us       s3 n
+at::native::<unnamed>::fill_reverse_indices_ke          -          0
+   s3 at::native::<unnamed>::fill_reverse_indices_kernel(long *, i       1.86        1
+k_cen_lm_dots                                           -          0
+   s3 k_cen_lm_dots(KP, int)                                            23.80      364
+k_cen_lm_red                                            -          0
+   s3 k_cen_lm_red(KP, int, int)                                        19.49      364
+k_cen_select                                            -          0
+   s3 k_cen_select(KP)                                                  16.21      364
+sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize          -          0
+   s3 sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag   13447.97      104
+void <unnamed>::elementwise_kernel_with_index<       1.01          3
+   s3 void <unnamed>::elementwise_kernel_with_index<int, at::nativ       3.36        1
+   s3 void <unnamed>::elementwise_kernel_with_index<int, at::nativ       1.02        3
+void <unnamed>::randperm_handle_duplicate_keys          -          0
+   s3 void <unnamed>::randperm_handle_duplicate_keys_kernel<long,        1.63        1
+void at::cuda::kernelHistogram1D<long, long, l          -          0
+   s3 void at::cuda::kernelHistogram1D<long, long, long, (int)1, (      46.23       13
+void at::native::<unnamed>::CatArrayBatchedCop          -          0
+   s3 void at::native::<unnamed>::CatArrayBatchedCopy_alignedK_con       1.60        1
+void at::native::<unnamed>::CatArrayBatchedCop      10.93          6
+   s3 void at::native::<unnamed>::CatArrayBatchedCopy_vectorized<a      11.01        7
+   s3 void at::native::<unnamed>::CatArrayBatchedCopy_vectorized<a       2.63       13
+void at::native::<unnamed>::distribution_eleme          -          0
+   s3 void at::native::<unnamed>::distribution_elementwise_grid_st       5.18        1
+void at::native::elementwise_kernel<               106.30       1347
+   s3 void at::native::elementwise_kernel<(int)128, (int)2, void a     190.22      464
+   s3 void at::native::elementwise_kernel<(int)128, (int)2, void a       1.66        1
+   s3 void at::native::elementwise_kernel<(int)128, (int)2, void a     432.69      104
+   s3 void at::native::elementwise_kernel<(int)128, (int)4, void a       2.21        2
+   s3 void at::native::elementwise_kernel<(int)128, (int)4, void a       6.77       14
+   s3 void at::native::elementwise_kernel<(int)128, (int)4, void a      61.93      904
+   s3 void at::native::elementwise_kernel<(int)128, (int)4, void a       4.74        7
+void at::native::indexFuncLargeIndex<float, lo          -          0
+   s3 void at::native::indexFuncLargeIndex<float, long, unsigned i    4481.24       12
+void at::native::index_elementwise_kernel<              -          0
+   s3 void at::native::index_elementwise_kernel<(int)128, (int)4,        4.51       12
+   s3 void at::native::index_elementwise_kernel<(int)128, (int)4,       57.20       12
+void at::native::reduce_kernel<                     84.67        442
+   s3 void at::native::reduce_kernel<(int)512, (int)1, at::native:     189.66      104
+   s3 void at::native::reduce_kernel<(int)512, (int)1, at::native:      83.30      452
+   s3 void at::native::reduce_kernel<(int)512, (int)1, at::native:      19.74      105
+   s3 void at::native::reduce_kernel<(int)512, (int)1, at::native:       7.07       13
+void at::native::unrolled_elementwise_kernel<a     164.36        890
+   s3 void at::native::unrolled_elementwise_kernel<at::native::dir     155.22      452
+   s3 void at::native::unrolled_elementwise_kernel<at::native::dir       2.51        2
+   s3 void at::native::unrolled_elementwise_kernel<at::native::dir     166.69      474
+void at::native::vectorized_elementwise_kernel      77.95       2637
+   s3 void at::native::vectorized_elementwise_kernel<(int)2, at::n       0.98        2
+   s3 void at::native::vectorized_elementwise_kernel<(int)2, at::n       1.09       14
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n      73.53      904
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n       1.29      110
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n     145.69      452
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n       1.54      454
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n      26.59      107
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n       1.22        1
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n       1.12        1
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n       6.30       27
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n       0.97       14
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n       2.02        1
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n       1.34        2
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n     144.24      452
+   s3 void at::native::vectorized_elementwise_kernel<(int)4, at::n       2.02        1
+   s3 void at::native::vectorized_elementwise_kernel<(int)8, at::n       1.64      198
+   s3 void at::native::vectorized_elementwise_kernel<(int)8, at::n      30.24      265
+   s3 void at::native::vectorized_elementwise_kernel<(int)8, at::n       7.28       10
+   s3 void at::native::vectorized_elementwise_kernel<(int)8, void        1.57       12
+void at::native::vectorized_gather_kernel<              -          0
+   s3 void at::native::vectorized_gather_kernel<(int)16, long>(cha      61.56       14
+void at_cuda_detail::cub::DeviceCompactInitKer          -          0
+   s3 void at_cuda_detail::cub::DeviceCompactInitKernel<at_cuda_de       0.97       36
+void at_cuda_detail::cub::DeviceRadixSortExclu          -          0
+   s3 void at_cuda_detail::cub::DeviceRadixSortExclusiveSumKernel<       1.33        2
+void at_cuda_detail::cub::DeviceRadixSortHisto          -          0
+   s3 void at_cuda_detail::cub::DeviceRadixSortHistogramKernel<at_       4.08        2
+void at_cuda_detail::cub::DeviceRadixSortOnesw          -          0
+   s3 void at_cuda_detail::cub::DeviceRadixSortOnesweepKernel<at_c       9.09       13
+void at_cuda_detail::cub::DeviceReduceSingleTi          -          0
+   s3 void at_cuda_detail::cub::DeviceReduceSingleTileKernel<at_cu       1.73       36
+void at_cuda_detail::cub::DeviceScanInitKernel          -          0
+   s3 void at_cuda_detail::cub::DeviceScanInitKernel<at_cuda_detai       0.99        1
+void at_cuda_detail::cub::DeviceScanKernel<at_          -          0
+   s3 void at_cuda_detail::cub::DeviceScanKernel<at_cuda_detail::c       2.18        1
+void at_cuda_detail::cub::DeviceSelectSweepKer          -          0
+   s3 void at_cuda_detail::cub::DeviceSelectSweepKernel<at_cuda_de       2.52       36
+void cutlass::Kernel2<cutlass_80_simt_sgemm_12      27.73          6
+   s3 void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_a      27.75        7
+void k_cen_ver_dots<                                    -          0
+   s3 void k_cen_ver_dots<(int)1>(KP)                                   10.03       17
+   s3 void k_cen_ver_dots<(int)2>(KP)                                   11.89       17
+   s3 void k_cen_ver_dots<(int)3>(KP)                                   13.71       17
+   s3 void k_cen_ver_dots<(int)4>(KP)                                   16.10       17
+void k_cen_ver_lm_dots<                                 -          0
+   s3 void k_cen_ver_lm_dots<(int)1>(KP, int)                           24.94       17
+   s3 void k_cen_ver_lm_dots<(int)2>(KP, int)                           38.24       17
+   s3 void k_cen_ver_lm_dots<(int)3>(KP, int)                           60.59       17
+   s3 void k_cen_ver_lm_dots<(int)4>(KP, int)                          102.29       17
+void k_cen_ver_select<                                  -          0
+   s3 void k_cen_ver_select<(int)1>(KP)                                 18.52       17
+   s3 void k_cen_ver_select<(int)2>(KP)                                 18.66       17
+   s3 void k_cen_ver_select<(int)3>(KP)                                 19.27       17
+   s3 void k_cen_ver_select<(int)4>(KP)                                 19.30       17
+void k_draft_cen_dots<                                  -          0
+   s3 void k_draft_cen_dots<(int)1>(KP)                                  9.08      214
+   s3 void k_draft_cen_dots<(int)2>(KP)                                  9.80       50
+   s3 void k_draft_cen_dots<(int)3>(KP)                                  9.75       50
+   s3 void k_draft_cen_dots<(int)4>(KP)                                  9.88       50
+void k_draft_eh<                                        -          0
+   s3 void k_draft_eh<(int)1, (bool)0>(KP)                              14.18      100
+   s3 void k_draft_eh<(int)1, (bool)1>(KP)                              13.95       50
+   s3 void k_draft_eh<(int)2, (bool)1>(KP)                              16.32       50
+   s3 void k_draft_eh<(int)3, (bool)1>(KP)                              20.56       50
+   s3 void k_draft_eh<(int)4, (bool)1>(KP)                              22.82       50
+void k_draft_fc_fusion<                                 -          0
+   s3 void k_draft_fc_fusion<(int)1>(KP)                                19.54       50
+   s3 void k_draft_fc_fusion<(int)2>(KP)                                21.63       50
+   s3 void k_draft_fc_fusion<(int)3>(KP)                                25.63       50
+   s3 void k_draft_fc_fusion<(int)4>(KP)                                28.06       50
+void k_draft_mlp_down<                                  -          0
+   s3 void k_draft_mlp_down<(int)1>(KP)                                 15.02      150
+   s3 void k_draft_mlp_down<(int)2>(KP)                                 17.48       50
+   s3 void k_draft_mlp_down<(int)3>(KP)                                 18.45       50
+   s3 void k_draft_mlp_down<(int)4>(KP)                                 19.97       50
+void k_draft_mlp_gu<                                    -          0
+   s3 void k_draft_mlp_gu<(int)1>(KP)                                   20.75      150
+   s3 void k_draft_mlp_gu<(int)2>(KP)                                   23.56       50
+   s3 void k_draft_mlp_gu<(int)3>(KP)                                   26.46       50
+   s3 void k_draft_mlp_gu<(int)4>(KP)                                   31.34       50
+void k_lm_dots<                                    250.69        430
+   s3 void k_lm_dots<(int)1>(KP, int)                                  247.96       81
+   s3 void k_lm_dots<(int)2>(KP, int)                                  374.74       17
+   s3 void k_lm_dots<(int)3>(KP, int)                                  371.23       17
+   s3 void k_lm_dots<(int)4>(KP, int)                                  460.51       17
+void k_lm_red_verify<                                   -          0
+   s3 void k_lm_red_verify<(int)1>(KP, int)                              4.31       98
+   s3 void k_lm_red_verify<(int)2>(KP, int)                              4.73       34
+   s3 void k_lm_red_verify<(int)3>(KP, int)                              4.69       34
+   s3 void k_lm_red_verify<(int)4>(KP, int)                              4.72       34
+void k_mamba_in<                                    17.57       9907
+   s3 void k_mamba_in<(int)1>(KP, int, int)                             22.17      846
+   s3 void k_mamba_in<(int)2>(KP, int, int)                             25.72      782
+   s3 void k_mamba_in<(int)3>(KP, int, int)                             38.90      782
+   s3 void k_mamba_in<(int)4>(KP, int, int)                             47.57      782
+void k_mamba_out<                                    8.93       9907
+   s3 void k_mamba_out<(int)1>(KP, int, int)                            13.04      846
+   s3 void k_mamba_out<(int)2>(KP, int, int)                            13.66      782
+   s3 void k_mamba_out<(int)3>(KP, int, int)                            15.19      782
+   s3 void k_mamba_out<(int)4>(KP, int, int)                            17.40      782
+void k_mamba_scan<                                   3.35       9907
+   s3 void k_mamba_scan<(int)1>(KP, int, int)                            4.79      846
+   s3 void k_mamba_scan<(int)2>(KP, int, int)                           10.12      782
+   s3 void k_mamba_scan<(int)3>(KP, int, int)                           12.40      782
+   s3 void k_mamba_scan<(int)4>(KP, int, int)                           15.13      782
+void k_mla_1<                                        5.67       2585
+   s3 void k_mla_1<(int)1>(KP, int, bool, int)                           5.36      418
+   s3 void k_mla_1<(int)2>(KP, int, bool, int)                           7.23      254
+   s3 void k_mla_1<(int)3>(KP, int, bool, int)                           8.21      254
+   s3 void k_mla_1<(int)4>(KP, int, bool, int)                           9.71      254
+void k_mla_2<                                        6.56       2585
+   s3 void k_mla_2<(int)1>(KP, int, int)                                 6.67      418
+   s3 void k_mla_2<(int)2>(KP, int, int)                                11.28      254
+   s3 void k_mla_2<(int)3>(KP, int, int)                                12.75      254
+   s3 void k_mla_2<(int)4>(KP, int, int)                                15.24      254
+void k_mla_attn<                                     5.84       2585
+   s3 void k_mla_attn<(int)1>(KP, int, int)                              7.13      418
+   s3 void k_mla_attn<(int)2>(KP, int, int)                             10.74      254
+   s3 void k_mla_attn<(int)3>(KP, int, int)                             14.80      254
+   s3 void k_mla_attn<(int)4>(KP, int, int)                             18.63      254
+void k_mla_merge<                                    4.57       2585
+   s3 void k_mla_merge<(int)1>(KP, int, int)                             7.05      418
+   s3 void k_mla_merge<(int)2>(KP, int, int)                            10.30      254
+   s3 void k_mla_merge<(int)3>(KP, int, int)                            13.25      254
+   s3 void k_mla_merge<(int)4>(KP, int, int)                            16.10      254
+void k_mla_o<                                        8.48       2585
+   s3 void k_mla_o<(int)1>(KP, int, __nv_bfloat16 *)                    11.63      418
+   s3 void k_mla_o<(int)2>(KP, int, __nv_bfloat16 *)                    14.37      254
+   s3 void k_mla_o<(int)3>(KP, int, __nv_bfloat16 *)                    15.38      254
+   s3 void k_mla_o<(int)4>(KP, int, __nv_bfloat16 *)                    17.46      254
+void k_moe_expd<                                    10.18       9906
+   s3 void k_moe_expd<(int)1>(KP, int)                                  10.95      846
+   s3 void k_moe_expd<(int)2>(KP, int)                                  18.82      782
+   s3 void k_moe_expd<(int)3>(KP, int)                                  25.71      782
+   s3 void k_moe_expd<(int)4>(KP, int)                                  32.94      782
+void k_moe_expgu<                                   16.68       9906
+   s3 void k_moe_expgu<(int)1, (int)0>(KP, int)                         16.25      846
+   s3 void k_moe_expgu<(int)2, (int)2>(KP, int)                         27.21      782
+   s3 void k_moe_expgu<(int)3, (int)2>(KP, int)                         40.14      782
+   s3 void k_moe_expgu<(int)4, (int)2>(KP, int)                         52.51      782
+void k_moe_l2<                                      11.24       9906
+void k_moe_prep<                                     4.02       9906
+   s3 void k_moe_prep<(int)1>(KP, int)                                   4.79      846
+   s3 void k_moe_prep<(int)2>(KP, int)                                   6.92      782
+   s3 void k_moe_prep<(int)3>(KP, int)                                  10.17      782
+   s3 void k_moe_prep<(int)4>(KP, int)                                  13.69      782
+void k_moe_s1<                                      16.15       9906
+   s3 void k_moe_s1<(int)1>(KP, int, int)                               19.95      846
+   s3 void k_moe_s1<(int)2>(KP, int, int)                               25.81      782
+   s3 void k_moe_s1<(int)3>(KP, int, int)                               27.73      782
+   s3 void k_moe_s1<(int)4>(KP, int, int)                               32.13      782
+void k_moe_shd_l2<                                      -          0
+   s3 void k_moe_shd_l2<(int)1>(KP, int)                                13.75      846
+   s3 void k_moe_shd_l2<(int)2>(KP, int)                                17.91      782
+   s3 void k_moe_shd_l2<(int)3>(KP, int)                                22.70      782
+   s3 void k_moe_shd_l2<(int)4>(KP, int)                                41.95      782
+void k_step_init<                                    4.30        431
+void k_v_init<                                          -          0
+   s3 void k_v_init<(int)1>(KP)                                          3.79       34
+   s3 void k_v_init<(int)2>(KP)                                          4.06       34
+   s3 void k_v_init<(int)3>(KP)                                          4.42       34
+   s3 void k_v_init<(int)4>(KP)                                          5.19       34
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+<modal-run-url>

@@ -1,0 +1,39 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Uploaded <local-path>
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function compare.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+nsys: nsys
+== plain s25 exit 0
+W8 weights loaded in 32.9s | 26.34 GB
+========================================================================================
+S25_FuseShdL2      ( 2p) |  400.0 tok/s (2.500 ms/tok) | max_spill 0B | agree 95.80% | built 28s
+  attrs : mamba_in(77r/0B/3cta), mamba_scan(40r/0B/3cta), mamba_out(64r/0B/4cta), moe_s1(84r/0B/2cta), moe_prep(80r/0B/3cta), moe_shd(78r/0B/3cta), moe_expgu(86r/0B/2cta), moe_expd(62r/0B/2cta), moe_l2(62r/0B/4cta), mla_1(72r/0B/3cta), mla_2(64r/0B/4cta), mla_attn(72r/0B/1cta), mla_merge(72r/0B/1cta), mla_o(64r/0B/4cta), lm_dots(56r/0B/4cta)
+  Mamba : in 17.7 | scan 5.3 | out 7.5 (sum 30.5 us/L)
+  MoE   : s1 17.4 | prep 2.7 | shd 0.0 | expGU 10.6 | expD 17.2 | L2 10.2 (sum 58.0 us/L)
+  MLA   : m1 7.4 | m2 6.8 | attn 6.5 | mg 7.0 | o 6.6 (sum 34.2 us/L)
+  LM    : dots+red 253.4 us 
+ /pkg/modal/_functions.py:2188: UserWarning: The run_stage25 function is executing locally and will not have access to the mounted Volume or NetworkFileSystem data
+  warnings.warn(
+

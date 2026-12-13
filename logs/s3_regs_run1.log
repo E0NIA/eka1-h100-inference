@@ -1,0 +1,141 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Uploaded eka_stage3_spec.py
+└── ✓ Created Function regs.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+kernel                                                        regs     st     ld  cta@256  cta@512
+void k_draft_cen_dots<(int)4>(KP)                               60      0      0        4        2
+void k_draft_eh<(int)4, (bool)0>(KP)                            72      0      0        3        1
+void k_draft_cen_dots<(int)3>(KP)                               60      0      0        4        2
+void k_draft_mlp_down<(int)3>(KP)                               71      0      0        3        1
+void k_draft_mlp_gu<(int)3>(KP)                                 64      0      0        4        2
+void k_draft_eh<(int)3, (bool)0>(KP)                            72      0      0        3        1
+void k_draft_eh<(int)3, (bool)1>(KP)                            72      0      0        3        1
+void k_draft_fc_fusion<(int)3>(KP)                              72      0      0        3        1
+void k_draft_cen_dots<(int)2>(KP)                               60      0      0        4        2
+void k_draft_mlp_down<(int)2>(KP)                               72      0      0        3        1
+void k_draft_mlp_gu<(int)2>(KP)                                 71      0      0        3        1
+void k_draft_eh<(int)2, (bool)0>(KP)                            76      0      0        3        1
+void k_draft_eh<(int)2, (bool)1>(KP)                            76      0      0        3        1
+void k_draft_fc_fusion<(int)2>(KP)                              78      0      0        3        1
+void k_draft_mlp_down<(int)1>(KP)                               72      0      0        3        1
+void k_draft_mlp_gu<(int)1>(KP)                                 86      0      0        2        1
+void k_draft_eh<(int)1, (bool)0>(KP)                            80      0      0        3        1
+void k_moe_expgu<(int)4, (int)0>(KP, int)                      113      0      0        2        1
+void k_moe_expgu<(int)3, (int)0>(KP, int)                      101      0      0        2        1
+void k_moe_expgu<(int)2, (int)0>(KP, int)                       98      0      0        2        1
+void k_lm_red_verify<(int)4>(KP, int)                           28      0      0        8        4
+void k_v_init<(int)4>(KP)                                       32      0      0        8        4
+void k_cen_ver_select<(int)4>(KP)                               32      0      0        8        4
+void k_lm_red_verify<(int)3>(KP, int)                           28      0      0        8        4
+void k_v_init<(int)3>(KP)                                       32      0      0        8        4
+void k_cen_ver_select<(int)3>(KP)                               32      0      0        8        4
+void k_lm_red_verify<(int)2>(KP, int)                           28      0      0        8        4
+void k_v_init<(int)2>(KP)                                       32      0      0        8        4
+void k_cen_ver_select<(int)2>(KP)                               32      0      0        8        4
+void k_v_init<(int)1>(KP)                                       28      0      0        8        4
+void k_cen_ver_select<(int)1>(KP)                               32      0      0        8        4
+void k_lm_red_verify<(int)1>(KP, int)                           30      0      0        8        4
+void k_draft_cen_dots<(int)1>(KP)                               60      0      0        4        2
+void k_draft_mlp_down<(int)4>(KP)                               78      0      0        3        1
+void k_draft_mlp_gu<(int)4>(KP)                                 72      0      0        3        1
+void k_draft_eh<(int)4, (bool)1>(KP)                            72      0      0        3        1
+void k_draft_eh<(int)1, (bool)1>(KP)                            80      0      0        3        1
+void k_draft_fc_fusion<(int)4>(KP)                              72      0      0        3        1
+void k_draft_fc_fusion<(int)1>(KP)                              80      0      0        3        1
+void k_cen_ver_lm_dots<(int)4>(KP, int)                         80      0      0        3        1
+void k_cen_ver_dots<(int)4>(KP)                                 80      0      0        3        1
+void k_lm_dots<(int)4>(KP, int)                                 71      0      0        3        1
+void k_mla_o<(int)4>(KP, int, __nv_bfloat16 *)                  72      0      0        3        1
+void k_mla_merge<(int)4>(KP, int, int)                          83      0      0        2        1
+void k_mla_attn<(int)4>(KP, int, int)                           96      0      0        2        1
+void k_mla_2<(int)4>(KP, int, int)                              72      0      0        3        1
+void k_mla_1<(int)4>(KP, int, bool, int)                        72      0      0        3        1
+void k_moe_shd_l2<(int)4>(KP, int)                              72      0      0        3        1
+void k_moe_expd<(int)4>(KP, int)                                91      0      0        2        1
+void k_moe_expgu<(int)4, (int)2>(KP, int)                      124      0      0        2        1
+void k_moe_prep<(int)4>(KP, int)                                80      0      0        3        1
+void k_moe_s1<(int)4>(KP, int, int)                             80      0      0        3        1
+void k_mamba_out<(int)4>(KP, int, int)                          71      0      0        3        1
+void k_mamba_scan<(int)4>(KP, int, int)                         47      0      0        5        2
+void k_mamba_in<(int)4>(KP, int, int)                           88      0      0        2        1
+void k_cen_ver_lm_dots<(int)3>(KP, int)                         64      0      0        4        2
+void k_cen_ver_dots<(int)3>(KP)                                 72      0      0        3        1
+void k_lm_dots<(int)3>(KP, int)                                 63      0      0        4        2
+void k_mla_o<(int)3>(KP, int, __nv_bfloat16 *)                  72      0      0        3        1
+void k_mla_merge<(int)3>(KP, int, int)                          80      0      0        3        1
+void k_mla_attn<(int)3>(KP, int, int)                           96      0      0        2        1
+void k_mla_2<(int)3>(KP, int, int)                              70      0      0        3        1
+void k_mla_1<(int)3>(KP, int, bool, int)                        72      0      0        3        1
+void k_moe_shd_l2<(int)3>(KP, int)                              71      0      0        3        1
+void k_moe_expd<(int)3>(KP, int)                                87      0      0        2        1
+void k_moe_expgu<(int)3, (int)2>(KP, int)                      107      0      0        2        1
+void k_moe_prep<(int)3>(KP, int)                                80      0      0        3        1
+void k_moe_s1<(int)3>(KP, int, int)                             80      0      0        3        1
+void k_mamba_out<(int)3>(KP, int, int)                          69      0      0        3        1
+void k_mamba_scan<(int)3>(KP, int, int)                         47      0      0        5        2
+void k_mamba_in<(int)3>(KP, int, int)                           88      0      0        2        1
+void k_cen_ver_lm_dots<(int)2>(KP, int)                         71      0      0        3        1
+void k_cen_ver_dots<(int)2>(KP)                                 88      0      0        2        1
+void k_lm_dots<(int)2>(KP, int)                                 71      0      0        3        1
+void k_mla_o<(int)2>(KP, int, __nv_bfloat16 *)                  86      0      0        2        1
+void k_mla_merge<(int)2>(KP, int, int)                          80      0      0        3        1
+void k_mla_attn<(int)2>(KP, int, int)                           79      0      0        3        1
+void k_mla_2<(int)2>(KP, int, int)                              88      0      0        2        1
+void k_mla_1<(int)2>(KP, int, bool, int)                        80      0      0        3        1
+void k_moe_shd_l2<(int)2>(KP, int)                              78      0      0        3        1
+void k_moe_expd<(int)2>(KP, int)                                80      0      0        3        1
+void k_moe_expgu<(int)2, (int)2>(KP, int)                       99      0      0        2        1
+void k_moe_prep<(int)2>(KP, int)                                80      0      0        3        1
+void k_moe_s1<(int)2>(KP, int, int)                            106      0      0        2        1
+void k_mamba_out<(int)2>(KP, int, int)                          86      0      0        2        1
+void k_mamba_scan<(int)2>(KP, int, int)                         48      0      0        5        2
+void k_mamba_in<(int)2>(KP, int, int)                           96      0      0        2        1
+void k_cen_ver_lm_dots<(int)1>(KP, int)                         61      0      0        4        2
+void k_cen_ver_dots<(int)1>(KP)                                 60      0      0        4        2
+void k_lm_dots<(int)1>(KP, int)                                 64      0      0        4        2
+void k_mla_o<(int)1>(KP, int, __nv_bfloat16 *)                  53      0      0        4        2
+void k_mla_merge<(int)1>(KP, int, int)                          72      0      0        3        1
+void k_mla_attn<(int)1>(KP, int, int)                           72      0      0        3        1
+void k_mla_2<(int)1>(KP, int, int)                              56      0      0        4        2
+void k_mla_1<(int)1>(KP, int, bool, int)                        64      0      0        4        2
+void k_moe_shd_l2<(int)1>(KP, int)                              71      0      0        3        1
+void k_moe_expd<(int)1>(KP, int)                                64      0      0        4        2
+void k_moe_expgu<(int)1, (int)0>(KP, int)                       90      0      0        2        1
+void k_moe_prep<(int)1>(KP, int)                                80      0      0        3        1
+void k_moe_s1<(int)1>(KP, int, int)                             84      0      0        2        1
+void k_mamba_out<(int)1>(KP, int, int)                          54      0      0        4        2
+void k_mamba_scan<(int)1>(KP, int, int)                         37      0      0        6        3
+void k_mamba_in<(int)1>(KP, int, int)                           72      0      0        3        1
+k_cen_lm_red(KP, int, int)                                      32      0      0        8        4
+k_cen_lm_dots(KP, int)                                          62      0      0        4        2
+k_cen_select(KP)                                                32      0      0        8        4
+k_mamba_restore(KP, int, int)                                   30      0      0        8        4
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-13T00:30:21+0530 Timed out waiting for final app logs.
+✓ App completed. View run at 
+<modal-run-url>

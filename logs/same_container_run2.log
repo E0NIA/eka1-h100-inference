@@ -1,0 +1,57 @@
+<local-path> DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<local-path> DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+<modal-run-url>
+✓ Created objects.
+├── ✓ Uploaded <local-path>
+├── ✓ Uploaded <local-path>
+├── ✓ Uploaded <local-path>
+└── ✓ Created Function compare.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+nsys: nsys
+== plain s25 exit 0
+W8 weights loaded in 31.0s | 26.34 GB
+========================================================================================
+S25_FuseShdL2      ( 2p) |  399.8 tok/s (2.501 ms/tok) | max_spill 0B | agree 95.61% | built 41s
+  attrs : mamba_in(77r/0B/3cta), mamba_scan(40r/0B/3cta), mamba_out(64r/0B/4cta), moe_s1(84r/0B/2cta), moe_prep(80r/0B/3cta), moe_shd(78r/0B/3cta), moe_expgu(86r/0B/2cta), moe_expd(62r/0B/2cta), moe_l2(62r/0B/4cta), mla_1(72r/0B/3cta), mla_2(64r/0B/4cta), mla_attn(72r/0B/1cta), mla_merge(72r/0B/1cta), mla_o(64r/0B/4cta), lm_dots(56r/0B/4cta)
+  Mamba : in 17.7 | scan 5.3 | out 7.5 (sum 30.5 us/L)
+  MoE   : s1 17.4 | prep 2.6 | shd 0.0 | expGU 10.5 | expD 17.1 | L2 10.3 (sum 57.9 us/L)
+  MLA   : m1 7.1 | m2 6.7 | attn 6.5 | mg 6.9 | o 6.6 (sum 33.8 us/L)
+  LM    : dots+red 253.2 us 
+ 
+[gpu-health] [WARN] GPU-a9ad84f4-d5c8-e103-2750-f8e717aea6c4: XID: NVRM: Xid (PCI:0000:ca:00): 31, pid=3887858, name=gvisor_sentry, channel 0x00000002, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC1 GPCCLIENT_T1_8 faulted @ 0x136d52_a3d97000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+
+== plain s3 exit -11
+Stage 3 Spec loaded (dot) in 34.0s | 27.29 GB
+CUDA extension built in 70.2s | max_spill ver=0B draft=0B | nz=[] 
+ /pkg/modal/_functions.py:2188: UserWarning: The run_stage3_spec function is executing locally and will not have access to the mounted Volume or NetworkFileSystem data
+  warnings.warn(
+
+[gpu-health] [WARN] GPU-a9ad84f4-d5c8-e103-2750-f8e717aea6c4: XID: NVRM: Xid (PCI:0000:ca:00): 31, pid=3887858, name=gvisor_sentry, channel 0x00000002, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC1 GPCCLIENT_T1_8 faulted @ 0x136d45_25d97000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+
+== plain s3b exit -11
+Stage 3 Spec loaded (dot) in 32.6s | 27.29 GB
+CUDA extension built in 71.0s | max_spill ver=0B draft=0B | nz=[] 
+ /pkg/modal/_functions.py:2188: UserWarning: The run_stage3_spec function is executing locally and will not have access to the mounted Volume or NetworkFileSystem data
+  warnings.warn(
+
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+<modal-run-url>
