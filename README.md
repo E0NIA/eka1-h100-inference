@@ -104,6 +104,12 @@ modal run scripts/eka_stage3_spec.py       # speculative engine (add --diag for 
 Each script's docstring states what it measures and its flags. Scripts that reference SPEED-Bench prompts expect
 `/vol/out/eka_sb_refs16.json`, which `eka_sb_refs.py` writes.
 
+## Acknowledgements
+
+- [Soket Labs](https://huggingface.co/soketlabs/EKA-1) for EKA-1 and its vLLM patch. The vLLM baselines use their
+  patch as published, and `scripts/eka_v1_mtp.py` builds on the patch's own model classes.
+- [SPEED-Bench](https://huggingface.co/datasets/nvidia/SPEED-Bench) prompts were used for the decode benchmarks.
+
 ## License
 
 Code: Apache-2.0 (see `LICENSE`). EKA-1's weights are published by Soket Labs under Apache-2.0 and are not included here.
